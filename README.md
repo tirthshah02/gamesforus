@@ -18,6 +18,8 @@ The homepage (`/`) lists the games; each game has its own page at `/<id>/`. Open
 
 - **Same Word**: everyone writes a word at the same time, then the words are revealed. If they differ, each player thinks of a word that links the words just shown, and you go again until everyone writes the same word. A word that's already been said can't be used again. Matching ignores case, spaces, hyphens, accents and a plural "s" (`T-Shirt` = `tshirt`, `ball` = `balls`).
 
+- **Colour Recall**: a colour shows for 5 seconds, for everyone at once, then hides. Each player rebuilds it from memory with hue, colour and light sliders and locks in; guesses are revealed when everyone has. Each guess scores 0–100 by how close it looks (CIE76 ΔE in Lab, `score()` in `server/games/colour.js`). Five colours a game; highest total wins.
+
 ## Adding a game
 
 1. Create `server/games/<id>.js` exporting `id, name, minPlayers, maxPlayers, createGame, act, viewFor`.

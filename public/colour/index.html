@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3eee5">
+  <title>Colour Recall · Games for Us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,200..700,0..100;1,9..144,200..700,0..100&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/games/colour.css">
+</head>
+<body data-game="colour">
+  <main id="app">
+    <section id="lobby" class="panel hidden">
+      <a class="back" href="/">&larr; All games</a>
+      <div class="lobby-grid">
+        <div>
+          <p class="cr-mono kicker">A memory game &middot; 2&ndash;8 players</p>
+          <h1 class="cr-display">Colour<br><em>Recall</em></h1>
+          <p class="lede">A colour appears for five seconds, for everyone at once. Then it&rsquo;s gone. Mix it again from memory&thinsp;&mdash;&thinsp;the closest eye wins. Five colours a game.</p>
+          <label class="field"><span>Your name</span><input id="name" maxlength="20" autocomplete="nickname" placeholder="What should we call you?"></label>
+          <div id="gameList" class="game-list"></div>
+          <span class="join-label">Or join a room</span>
+          <form id="joinForm" class="join">
+            <input id="joinCode" placeholder="CODE" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Room code">
+            <button>Join</button>
+          </form>
+          <p id="lobbyError" class="error" role="alert"></p>
+        </div>
+        <div class="fan" aria-hidden="true">
+          <div class="chip" style="--n:0;--h:8"><span>CR&nbsp;001</span><b>Vermilion</b></div>
+          <div class="chip" style="--n:1;--h:38;--l:58%"><span>CR&nbsp;038</span><b>Amber</b></div>
+          <div class="chip" style="--n:2;--h:96;--s:45%;--l:48%"><span>CR&nbsp;096</span><b>Moss</b></div>
+          <div class="chip" style="--n:3;--h:178;--s:55%;--l:40%"><span>CR&nbsp;178</span><b>Teal</b></div>
+          <div class="chip" style="--n:4;--h:222;--l:52%"><span>CR&nbsp;222</span><b>Azure</b></div>
+          <div class="chip" style="--n:5;--h:276;--s:48%;--l:50%"><span>CR&nbsp;276</span><b>Violet</b></div>
+          <div class="chip" style="--n:6;--h:338;--s:78%;--l:70%"><span>CR&nbsp;338</span><b>Pink</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="waiting" class="panel hidden"></section>
+    <section id="game" class="hidden"></section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/games/colour.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

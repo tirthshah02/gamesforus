@@ -10,6 +10,7 @@ const { Server } = require('socket.io');
 const GAMES = {
   leastcount: require('./games/leastcount'),
   samemind: require('./games/samemind'),
+  colour: require('./games/colour'),
 };
 
 const app = express();
