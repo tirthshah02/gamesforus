@@ -22,6 +22,8 @@ The homepage (`/`) lists the games; each game has its own page at `/<id>/`. Open
 
 - **Sweet Spot**: a target hides on a dial between two opposites (say Freezing and Boiling). One player sees it and gives a clue; the others turn the dial, live for everyone, and lock in. Landing in the bands scores 4, 3 or 2. Two or three players play together: seven cards, plus one for each bullseye. With four or more you can split into teams: first to 10, the other team can win a point by picking which side of the needle the target is on, and a bullseye that leaves you behind earns another go. Cards are in `server/content/sweetspot.txt`.
 
+- **Tile for Tile**: a wall of tiles, each with a symbol and a colour, shows for a few seconds, then the tiles fall off. Each player puts them back from memory and locks in; walls are revealed when everyone has. A tile scores half for its symbol and half for its colour, only in the right place, and each wall is marked out of 100. Five walls a game, from 4 tiles on 3×3 to 11 on 5×5 (`LEVELS` in `server/games/tiles.js`); highest total wins.
+
 ## Adding a game
 
 1. Create `server/games/<id>.js` exporting `id, name, minPlayers, maxPlayers, createGame, act, viewFor`.

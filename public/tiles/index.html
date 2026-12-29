@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#bfe0d0">
+  <title>Tile for Tile · Games for Us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rethink+Sans:wght@500;700&display=swap">
+  <link rel="stylesheet" href="/games/tiles.css">
+</head>
+<body data-game="tiles">
+  <main id="app">
+    <section id="lobby" class="page hidden">
+      <header class="bar"><a href="/">&larr; All games</a></header>
+      <div class="split">
+        <h1 class="wall sign" style="--n:4" aria-label="Tile for Tile">
+          <span class="cell"><span class="tile c0">T</span></span><span class="cell"><span class="tile c2">I</span></span><span class="cell"><span class="tile c1">L</span></span><span class="cell"><span class="tile c3">E</span></span>
+          <span class="cell"><span class="tile c3">F</span></span><span class="cell"><span class="tile c4">O</span></span><span class="cell"><span class="tile c0">R</span></span><span class="cell"></span>
+          <span class="cell"><span class="tile c1">T</span></span><span class="cell"><span class="tile c3">I</span></span><span class="cell"><span class="tile c4">L</span></span><span class="cell"><span class="tile c2">E</span></span>
+        </h1>
+        <div class="panel">
+          <p class="lede">Study the wall. A few seconds later, the tiles fall off. Put every one back where it was.</p>
+          <label for="name">Your name</label>
+          <input id="name" maxlength="20" autocomplete="nickname">
+          <div id="gameList"></div>
+          <label for="joinCode">Or join a room</label>
+          <form id="joinForm">
+            <input id="joinCode" placeholder="CODE" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false">
+            <button class="plain">Join</button>
+          </form>
+          <p id="lobbyError" role="alert"></p>
+        </div>
+      </div>
+    </section>
+    <section id="waiting" class="page hidden"></section>
+    <section id="game" class="hidden"></section>
+  </main>
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/games/tiles.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

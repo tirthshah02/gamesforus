@@ -11,6 +11,7 @@ const GAMES = {
   leastcount: require('./games/leastcount'),
   samemind: require('./games/samemind'),
   colour: require('./games/colour'),
+  tiles: require('./games/tiles'),
   sweetspot: require('./games/sweetspot'),
 };
 
