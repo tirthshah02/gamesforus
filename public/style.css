@@ -37,6 +37,9 @@ main { max-width: 640px; }
 .game-card small { margin-left: 6px; color: #555; }
 .players { padding-left: 20px; }
 
+.code-row { align-items: center; }
+.room-code { font-size: 1.5em; letter-spacing: .12em; }
+
 /* Cards */
 .card {
   display: block; flex: none; width: 80px; height: 116px; padding: 0; margin: 0;

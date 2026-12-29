@@ -84,6 +84,9 @@ button.cell:focus-visible { z-index: 2; }
 #gameList button, #startSpot button { width: 100%; }
 label { font-weight: 700; margin-bottom: -8px; }
 #joinForm, .row { display: flex; gap: 8px; }
+.code-label { font-weight: 700; margin-bottom: -8px; }
+.code-row { align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.code-row .big { letter-spacing: .04em; }
 #joinForm input { text-transform: uppercase; }
 #lobbyError { min-height: 1.4em; color: #a31708; font-weight: 700; }
 #startSpot { display: grid; gap: 12px; margin-top: 6px; }

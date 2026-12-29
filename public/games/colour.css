@@ -104,7 +104,9 @@ button { font: inherit; color: inherit; }
 #waiting > p { color: var(--ink-2); }
 #waiting .row { display: flex; gap: 8px; }
 #waiting .row input { flex: 1; min-width: 0; font-family: var(--mono); font-size: 14px; }
-#waiting #copy { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); padding: 0 22px; }
+#waiting .code-row { align-items: center; gap: 20px; }
+#waiting .room-code { font: 500 44px/1 var(--mono); letter-spacing: .14em; }
+#waiting #copy, #waiting #copyCode { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); padding: 0 22px; }
 .players { list-style: none; padding: 0; margin: 0 0 28px; display: flex; flex-wrap: wrap; gap: 8px; }
 .players li {
   display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border-radius: 999px;

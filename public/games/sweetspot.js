@@ -299,14 +299,17 @@ window.GameUIs.sweetspot = (() => {
     root.querySelector('.ss-page').append(button('Play again', () => send({ type: 'restart' })));
   }
 
-  function renderWaiting(root, room, { link, copy, start }) {
+  function renderWaiting(root, room, { link, copy, copyCode, start }) {
     const host = room.hostId === room.me, enough = room.players.length > 1;
     root.innerHTML = `<a class="ss-back" href="/">All games</a><h1>${enough ? 'Ready when you are' : 'Send the link'}</h1>
-      <p class="ss-lede">Anyone who opens it joins this room. The code is ${esc(room.code)}.</p>
+      <p class="ss-lede">Anyone who opens it joins this room.</p>
       <div class="ss-link"><input readonly aria-label="Room link" value="${esc(link)}"></div>
+      <p>Or give them the room code.</p>
+      <div class="ss-code"><strong>${esc(room.code)}</strong></div>
       <h2>Who’s here</h2>
       <ul class="ss-people">${room.players.map(p => `<li class="${p.online ? '' : 'off'}">${esc(p.name)}${p.id === room.me ? ' (you)' : ''}${p.online ? '' : ', offline'}</li>`).join('')}</ul>`;
-    root.querySelector('.ss-link').append(button('Copy', copy, true));
+    root.querySelector('.ss-link').append(button('Copy link', copy, true));
+    root.querySelector('.ss-code').append(button('Copy code', copyCode, true));
     if (host && enough) root.append(button('Start game', start));
     else {
       const p = document.createElement('p');

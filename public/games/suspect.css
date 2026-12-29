@@ -23,8 +23,8 @@ button:disabled { cursor: default; }
   min-height: 52px; padding: 0 26px; background: var(--lamp); color: var(--ink); font-weight: 700; font-size: 18px;
 }
 .front button:hover, .ps form button:hover, .ps-accuse:hover:enabled, [data-again]:hover { background: #ffe28e; }
-.front button.quiet, .front #copy, button.quiet { background: var(--velvet-up); color: var(--paper); }
-.front button.quiet:hover, .front #copy:hover, button.quiet:hover:enabled { background: #7a1d35; }
+.front button.quiet, .front #copy, .front #copyCode, button.quiet { background: var(--velvet-up); color: var(--paper); }
+.front button.quiet:hover, .front #copy:hover, .front #copyCode:hover, button.quiet:hover:enabled { background: #7a1d35; }
 button.quiet:disabled { opacity: .45; }
 input { height: 52px; padding: 0 16px; background: var(--paper); color: var(--ink); font-size: 18px; width: 100%; }
 input::placeholder { color: #80656a; opacity: 1; }
@@ -43,6 +43,9 @@ input::placeholder { color: #80656a; opacity: 1; }
 #demo .ps-map { width: min(100%, 78svh); margin: 0 auto; }
 #waiting { max-width: 620px; padding-top: 12vh; }
 #waiting > p { margin: 20px 0 8px; }
+#waiting .row button { flex: none; }
+#waiting .code-row { align-items: center; gap: 20px; }
+#waiting .room-code { font: 400 52px/1 var(--display); letter-spacing: .08em; color: var(--lamp); }
 #waiting h2 { font-size: 26px; margin: 34px 0 12px; }
 .players { list-style: none; padding: 0; margin-bottom: 28px; display: grid; gap: 6px; font-size: 20px; }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 10; background: var(--paper); color: var(--ink); padding: 12px 18px; border-radius: 4px; max-width: calc(100vw - 32px); }

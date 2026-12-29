@@ -148,7 +148,7 @@ window.GameUIs.samemind = (() => {
   }
 
   // Waiting room: you in one circle, whoever joins in the other.
-  function renderWaiting(root, room, { link, start, copy }) {
+  function renderWaiting(root, room, { link, start, copy, copyCode }) {
     const host = room.hostId === room.me;
     const others = room.players.filter(p => p.id !== room.me);
     const mine = room.players.find(p => p.id === room.me);
@@ -161,14 +161,16 @@ window.GameUIs.samemind = (() => {
         <div class="c c0" style="--cx:-.5"><div class="txt"><div class="who">You</div><ul class="names">${name(mine)}</ul></div></div>
         <div class="c c1" style="--cx:.5"><div class="txt">${others.length
           ? `<div class="who">Playing with</div><ul class="names">${others.map(name).join('')}</ul><button class="link" id="copy">Copy link</button>`
-          : `<div class="who">Room code</div><div class="code">${esc(room.code)}</div><button id="copy">Copy link</button>`}</div></div>
+          : `<div class="who">Room code</div><div class="code">${esc(room.code)}</div><button id="copyCode">Copy code</button><button class="link" id="copy">Copy link</button>`}</div></div>
         <div class="lens" style="--cx:-.5"></div>
         <div class="mid">${host
           ? `<button id="start"${others.length ? '' : ' disabled'}>Start</button>`
           : `<p>Waiting for ${esc(hostName)} to start</p>`}</div>
       </div></div>
+      ${others.length ? `<p class="room">Room code <strong>${esc(room.code)}</strong> <button class="link" id="copyCode">Copy code</button></p>` : ''}
       <p class="trail">${esc(link)}</p>`;
     root.querySelector('#copy').onclick = copy;
+    root.querySelector('#copyCode').onclick = copyCode;
     if (host) root.querySelector('#start').onclick = start;
   }
 

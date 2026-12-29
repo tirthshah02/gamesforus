@@ -62,7 +62,7 @@ window.GameUIs.tiles = (() => {
   }
 
   // --- waiting room: every player is a tile on the wall --------------------
-  function renderWaiting(root, room, { link, copy, start }) {
+  function renderWaiting(root, room, { link, copy, copyCode, start }) {
     const isHost = room.hostId === room.me;
     root.innerHTML = `
       <header class="bar"><a href="/">&larr; All games</a></header>
@@ -72,13 +72,15 @@ window.GameUIs.tiles = (() => {
           return `<li class="cell${p && !p.online ? ' away' : ''}">${p ? `${tile((i * 7) % 25)}<b>${esc(p.name)}</b>` : ''}</li>`;
         }).join('')}</ul>
         <div class="panel">
-          <h1 class="big">Room ${room.code}</h1>
-          <label for="shareLink">Send this link to play together</label>
-          <div class="row"><input id="shareLink" readonly value="${esc(link)}"><button class="plain" id="copy">Copy</button></div>
+          <p class="code-label">Room code</p>
+          <div class="row code-row"><h1 class="big">${room.code}</h1><button class="plain" id="copyCode">Copy code</button></div>
+          <label for="shareLink">Or send the link</label>
+          <div class="row"><input id="shareLink" readonly value="${esc(link)}"><button class="plain" id="copy">Copy link</button></div>
           <div id="startSpot"></div>
         </div>
       </div>`;
     root.querySelector('#copy').onclick = copy;
+    root.querySelector('#copyCode').onclick = copyCode;
     const spot = root.querySelector('#startSpot');
     if (!isHost) spot.append(el('p', 'lede', 'Waiting for the host to start.'));
     else {

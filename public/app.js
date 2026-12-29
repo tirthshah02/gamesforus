@@ -73,19 +73,26 @@
     show('waiting');
     const link = location.origin + roomUrl(r.code);
     const isHost = r.hostId === r.me;
-    const copy = () => { navigator.clipboard.writeText(link); toast('Link copied'); };
+    const copyText = async (text, done) => {
+      try { await navigator.clipboard.writeText(text); toast(done); } catch { toast('Couldn’t copy. Select it and copy by hand.'); }
+    };
+    const copy = () => copyText(link, 'Link copied');
+    const copyCode = () => copyText(r.code, 'Code copied');
     // A game can draw its own waiting room.
     const ui = window.GameUIs[r.gameId];
-    if (ui.renderWaiting) { ui.renderWaiting($('waiting'), r, { link, copy, start: () => call('start') }); return; }
+    if (ui.renderWaiting) { ui.renderWaiting($('waiting'), r, { link, copy, copyCode, start: () => call('start') }); return; }
     $('waiting').innerHTML = `
       <h1>${r.gameName}</h1>
       <p>Send this link to play together:</p>
-      <div class="row"><input readonly value="${link}" id="shareLink"><button id="copy">Copy</button></div>
+      <div class="row"><input readonly value="${link}" id="shareLink"><button id="copy">Copy link</button></div>
+      <p>Or give them the room code:</p>
+      <div class="row code-row"><strong class="room-code">${r.code}</strong><button id="copyCode">Copy code</button></div>
       <h2>Players</h2>
       <ul class="players">${r.players.map(p =>
         `<li>${p.name.replace(/</g, '&lt;')}${p.id === r.hostId ? ' <small>(host)</small>' : ''}${p.online ? '' : ' <small>(offline)</small>'}</li>`).join('')}</ul>
       ${isHost ? '<button id="start">Start game</button>' : '<p>Waiting for the host to start…</p>'}`;
     $('copy').onclick = copy;
+    $('copyCode').onclick = copyCode;
     if (isHost) $('start').onclick = () => call('start');
   }
 

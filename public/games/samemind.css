@@ -80,6 +80,10 @@ input::placeholder { color: #7b7083; }
 .names { list-style: none; padding: 0; font-size: clamp(22px, calc(var(--d) * .07), 42px); font-weight: 800; line-height: 1.1; overflow-wrap: anywhere; }
 .code { font-size: clamp(34px, calc(var(--d) * .13), 84px); font-weight: 800; line-height: 1; letter-spacing: .04em; }
 
+.room { text-align: center; }
+.room .link { color: inherit; padding: 0 6px; }
+.room strong { font-size: 28px; font-weight: 800; letter-spacing: .08em; margin: 0 4px; vertical-align: -3px; }
+
 /* Playing */
 .who { font-size: clamp(15px, calc(var(--d) * .032), 21px); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .word { width: 100%; max-height: calc(var(--d) * .36); font-weight: 800; line-height: 1; overflow-wrap: normal; text-wrap: balance; }
