@@ -1,8 +1,13 @@
 # Ballpark questions, one per line:
 #   question | answer | unit | how to get there, or where the number comes from
-# Rules for new ones: the answer must be a plain number that won't drift (give the year
-# if it can change), be checked against a source, and be hard to know but possible to reason out.
-# Everyone's guess is scored by how many times off it is, so avoid answers under about 30.
+# What makes a good one: it's odd or easy to picture, and two friends could argue their way to
+# an answer. "How many steps would a staircase to the space station have?", not "How tall is the
+# Burj Khalifa?": if you either know it or you don't, leave it out. Everyday life, bodies, animals,
+# food, India, TV and silly comparisons all work well. No plain sizes, distances, counts of
+# stations or restaurants, or record figures.
+# Also: the answer must be a plain number that won't drift (give the year if it can change) and
+# be checked against a source. Everyone's guess is scored by how many times off it is, so avoid
+# answers under about 30.
 
 # --- The body
 How many times does a resting heart beat in a day? | 100800 | beats | About 70 beats a minute × 1,440 minutes.
@@ -11,8 +16,6 @@ How many times do you blink in a day, if you're awake for 16 hours? | 14400 | bl
 How many litres of blood does a resting heart pump in a day? | 7200 | litres | About 5 litres a minute × 1,440 minutes. The same 5 litres go round and round.
 How many bones are in your two hands and two feet put together? | 106 | bones | 27 in each hand and 26 in each foot: more than half of your 206.
 How many hairs are on a typical human head? | 100000 | hairs | The usual estimate. Blondes tend to have more, redheads fewer.
-How many cells are in a human body, not counting bacteria? | 30000000000000 | cells | About 30 trillion, by a 2016 estimate. Most of them are red blood cells.
-How many neurons are in a human brain? | 86000000000 | neurons | About 86 billion, counted in 2009 by dissolving brains into an even soup.
 How many hours does someone sleep in 80 years, at 8 hours a night? | 233760 | hours | 29,220 nights × 8 hours. That's nearly 27 years.
 How many weeks are in an 80-year life? | 4174 | weeks | 29,220 days ÷ 7.
 How many babies are born in the world each day? | 362000 | babies | About 132 million births a year ÷ 365 (UN estimate for 2024).
@@ -24,74 +27,43 @@ How many trees are there on Earth? | 3000000000000 | trees | About 3 trillion, b
 How many chickens are alive in the world at any moment? | 26000000000 | chickens | About 26 billion, from UN farming figures: around three for every person.
 How many days is an African elephant pregnant for? | 660 | days | About 22 months, the longest of any land mammal.
 How many tigers live wild in India, by the 2022 count? | 3682 | tigers | The 2022 tiger census average. About three quarters of all wild tigers.
-How many elephants live wild in Africa, by the 2016 survey? | 415000 | elephants | From the 2016 African Elephant Status Report.
 How many kilometres does an Arctic tern fly in a year? | 71000 | km | Trackers in a 2010 study averaged 70,900 km, from Greenland to Antarctica and back.
 How many kilometres did a bar-tailed godwit fly without stopping, in the record flight of 2022? | 13560 | km | Alaska to Tasmania in 11 days, with no food, water or landing.
-How many neurons does an octopus have? | 500000000 | neurons | About 500 million, similar to a dog. Most of them are in its arms.
-How many species of beetle have been named? | 400000 | species | About 400,000: roughly a quarter of all named animals.
 How many saffron flowers does it take to make 1 kg of saffron? | 150000 | flowers | Three threads per flower, all picked by hand.
 How many eggs does a farmed hen lay in a year? | 300 | eggs | Nearly one a day. Her wild ancestors laid about a dozen.
 How many times does a hummingbird flap its wings in a minute of hovering? | 3000 | flaps | About 50 flaps a second × 60, for a ruby-throated hummingbird.
 
 # --- Earth
-How many kilometres is it around the equator? | 40075 | km | The metre was first defined so that pole to equator was 10,000 km, so all the way round is close to 40,000.
-How many metres deep is the deepest point in the ocean? | 10935 | metres | Challenger Deep, in the Mariana Trench. Everest would vanish with 2 km to spare.
-How many islands does Indonesia have? | 17500 | islands | About 17,500 by the usual count. Only around 6,000 have people on them.
 How many islands does Sweden have? | 267570 | islands | The most of any country. Fewer than 1,000 have people on them.
-How many square kilometres is the Sahara? | 9200000 | km² | About 9.2 million, nearly three Indias.
-How many square kilometres is the Pacific Ocean? | 165000000 | km² | About 165 million: bigger than all the land on Earth put together.
-How many kilometres long is the Nile? | 6650 | km | About 6,650, from its furthest source to the Mediterranean.
-How many cubic metres of water does the Amazon pour into the sea each second? | 209000 | m³ | On average, about 209,000: an Olympic pool every 80th of a second.
 How many times does lightning flash around the world in a day? | 3800000 | flashes | About 44 flashes a second × 86,400 seconds, measured by NASA satellites.
-How hot is a bolt of lightning, in °C? | 30000 | °C | About 30,000 °C, five times hotter than the surface of the Sun.
 How many years ago did the big dinosaurs die out? | 66000000 | years | An asteroid hit what is now Mexico 66 million years ago.
-How many languages are spoken in the world today? | 7100 | languages | About 7,100, by Ethnologue's count. Around 840 are in Papua New Guinea alone.
 How many people were alive in 1900? | 1600000000 | people | About 1.6 billion: a fifth of today's number.
 
 # --- Space
-How many kilometres away is the Moon, on average? | 384400 | km | Every other planet in the solar system would fit in the gap, just about.
-How many kilometres away is the Sun, on average? | 149600000 | km | Light takes about 499 seconds at 300,000 km a second.
 How many seconds does sunlight take to reach Earth? | 499 | seconds | 149.6 million km ÷ 299,792 km a second: about 8 minutes 19 seconds.
 How many Earths would fit inside the Sun, by volume? | 1300000 | Earths | The Sun is about 109 Earths across, and 109 × 109 × 109 is 1.3 million.
-How many kilometres are in a light-year? | 9460000000000 | km | 299,792 km a second × 31.6 million seconds.
-How many Earth days does Neptune take to go round the Sun? | 60190 | days | About 165 years. It has gone round once since it was found in 1846.
-How many kilometres per hour does the International Space Station travel? | 27600 | km/h | About 7.7 km a second, so it circles Earth every 90 minutes.
-How many kilograms of Moon rock did the Apollo missions bring back? | 382 | kg | Six landings, 1969 to 1972.
 How many minutes did the Apollo 11 lander spend on the Moon? | 1296 | minutes | 21 hours 36 minutes. They were outside for only about two and a half hours of it.
-How many kilometres per hour is Voyager 1 moving away from the Sun? | 61000 | km/h | About 17 km a second × 3,600 seconds.
 How many days would it take to drive to the Moon at 100 km/h, without stopping? | 160 | days | 384,400 km ÷ 100 km/h is 3,844 hours.
 
 # --- Buildings and places
 How many rivets hold the Eiffel Tower together? | 2500000 | rivets | 2.5 million, joining about 18,000 iron parts.
-How many steps go to the top of the Eiffel Tower? | 1665 | steps | Visitors can only walk the first 674. The rest is by lift.
 How many blocks of stone are in the Great Pyramid of Giza? | 2300000 | blocks | About 2.3 million. Over 20 years that's one every four or five minutes, day and night.
-How many metres tall is the Burj Khalifa? | 828 | metres | Two and a half Eiffel Towers.
 How many kilometres long is the Great Wall of China, counting every branch? | 21196 | km | From a Chinese survey published in 2012, covering walls from every dynasty.
 How many kilometres of wire are in the two main cables of the Golden Gate Bridge? | 129000 | km | 27,572 thin wires in each 2.3 km cable: enough to circle the Earth three times.
 How many people worked on building the Taj Mahal? | 20000 | people | The traditional figure, over about 20 years, with 1,000 elephants.
-How many people visited the Louvre in 2024? | 8700000 | visitors | The museum's own count: about 28,000 on each day it was open.
-How many people does the Narendra Modi Stadium in Ahmedabad hold? | 132000 | people | The biggest cricket ground in the world.
 How many square centimetres is the Mona Lisa? | 4081 | cm² | 77 cm × 53 cm: smaller than most people expect.
 How many kilograms does the bell called Big Ben weigh? | 13700 | kg | 13.7 tonnes. Sixteen horses pulled it across London in 1858.
-How many stations does the London Underground have? | 272 | stations | 272, on 11 lines. More than half the track is above ground.
-How many stations does the New York City subway have? | 472 | stations | The most of any metro system in the world.
 
 # --- India
-How many square kilometres is India? | 3287263 | km² | About 3.3 million, the seventh largest country.
 How many people voted in India's 2024 general election? | 642000000 | people | 642 million, over seven phases and six weeks.
-How many people lived in Mumbai at the 2011 census? | 12442373 | people | The city alone, not the suburbs beyond it.
 How many people rode Indian Railways each day in 2023–24? | 19000000 | people | 6.9 billion journeys that year ÷ 365.
-How many railway stations does India have? | 7300 | stations | About 7,300, on nearly 69,000 km of route.
 How many rupees did Chandrayaan-3 cost? | 6150000000 | rupees | ₹615 crore, less than many Hollywood films set in space.
 How many runs did Sachin Tendulkar score in international cricket? | 34357 | runs | 15,921 in Tests, 18,426 in one-day matches and 10 in T20.
 
 # --- Sport and games
 How many balls are bowled in a full five-day Test match, at 90 overs a day? | 2700 | balls | 5 days × 90 overs × 6 balls.
-How many runs did Don Bradman score in Test cricket? | 6996 | runs | In just 52 matches. Four more runs would have made his average exactly 100.
 How many tennis balls are used at Wimbledon each year? | 55000 | balls | About 55,000, kept at 20 °C until they're needed.
 How many minutes did the longest tennis match ever last? | 665 | minutes | Isner beat Mahut at Wimbledon in 2010: 11 hours 5 minutes, over three days.
-How many metres are in a marathon? | 42195 | metres | Set at the 1908 London Olympics, to finish in front of the royal box.
-How many square metres is a full-size football pitch? | 7140 | m² | 105 m × 68 m.
 How many squares of every size are on a chessboard? | 204 | squares | 64 small ones, 49 of 2×2, 36 of 3×3, and so on down to 1 big one.
 How many different positions can a chess game be in after each player has moved once? | 400 | positions | 20 possible first moves × 20 replies.
 How many different five-card hands can you be dealt from a pack of 52? | 2598960 | hands | 52 × 51 × 50 × 49 × 48, ÷ 120 because the order doesn't matter.
@@ -102,11 +74,6 @@ How many dots are on a full double-six domino set? | 168 | dots | 28 tiles. Each
 
 # --- Books, films and history
 How many words are in all seven Harry Potter books? | 1084170 | words | From 77,000 in the first to 257,000 in Order of the Phoenix.
-How many words are in The Lord of the Rings? | 481000 | words | All three volumes, not counting The Hobbit.
-How many words did Shakespeare write, in all his plays and poems? | 884647 | words | Counted across his complete works.
-How many episodes of Friends are there? | 236 | episodes | Ten seasons of about 24.
-How many dollars did Avatar make in cinemas? | 2920000000 | dollars | About $2.92 billion for the 2009 film, including later re-releases.
-How many people were on board the Titanic? | 2224 | people | The usual estimate. About 1,500 died.
 How many minutes did the Titanic take to sink? | 160 | minutes | It hit the iceberg at 11:40 pm and was gone by 2:20 am.
 How many minutes did the shortest war in history last? | 38 | minutes | Britain against Zanzibar, 1896. Estimates run from 38 to 45.
 How many metres did the Wright brothers' first flight cover? | 37 | metres | 12 seconds in the air: shorter than a jumbo jet is long.
@@ -116,18 +83,12 @@ How many calories are in a 750 g jar of Nutella? | 4040 | calories | About 539 c
 How many grains of rice are in 1 kg? | 50000 | grains | A grain weighs about 0.02 g.
 How many litres of water does it take to produce 1 kg of beef? | 15400 | litres | Nearly all of it is rain that grows the animal's feed (Water Footprint Network).
 How many litres of water does it take to make one cotton T-shirt? | 2700 | litres | About what one person drinks in three years (WWF).
-How many McDonald's restaurants were there at the end of 2024? | 43477 | restaurants | From the company's own count, in over 100 countries.
-How many emails were sent each day in 2024? | 361600000000 | emails | Radicati's estimate: about 45 for every person alive.
 How many hours of video are uploaded to YouTube in a day? | 720000 | hours | About 500 hours every minute × 1,440 minutes.
-How many transistors are on Apple's M1 chip? | 16000000000 | transistors | 16 billion, on a chip the size of a fingernail.
 How many 1.44 MB floppy disks would you need to hold 1 terabyte? | 694444 | disks | 1,000,000 MB ÷ 1.44. At 3.3 mm each, that's a stack over 2 km tall.
 How many separate parts are in a Boeing 747? | 6000000 | parts | About 6 million, by Boeing's count. Half are fasteners.
-How many litres of fuel does a Boeing 747-400 hold? | 216840 | litres | Enough to fill about 1,400 baths.
-How many kilograms can an Airbus A380 weigh at take-off? | 575000 | kg | 575 tonnes. Over 40% of it can be fuel.
 How many strings are inside a piano? | 230 | strings | 88 keys, but most notes have three strings each.
 
 # --- Work it out
-How many seconds are in a year? | 31536000 | seconds | 60 × 60 × 24 × 365.
 How many years is a trillion seconds? | 31700 | years | A trillion ÷ 31.5 million. That's back in the last ice age.
 How many kilograms does a million dollars weigh, in $1 notes? | 1000 | kg | Every US note weighs about 1 gram.
 How many metres tall is a stack of $100 notes worth a billion dollars? | 1090 | metres | 10 million notes × 0.109 mm.
@@ -141,3 +102,64 @@ How many tennis balls would fill an Olympic swimming pool? | 10200000 | balls | 
 How many golf balls fit in a box one metre on each side? | 15700 | balls | Each is 40.7 cm³, and about 64% of the box is ball.
 If you could fold a sheet of paper 42 times, how many kilometres thick would it be? | 439800 | km | 0.1 mm doubled 42 times: further than the Moon.
 Put 1 grain of rice on a chessboard's first square, 2 on the next, then 4, and so on. How many grains in total? | 18446744073709551615 | grains | 2 × 2 × 2… 64 times, less one: centuries of the world's rice harvests.
+
+# --- Your life
+How many people in the world share your birthday? | 22500000 | people | 8.2 billion people ÷ 365 days. Sorry if you're 29 February: only about 5.6 million.
+How many metres of fingernail do you grow in 80 years, all ten added together? | 34 | metres | About 3.5 mm a month × 10 fingers × 960 months.
+How many metres of hair does your whole head grow in a year, if you add up every strand? | 15000 | metres | 100,000 hairs × 15 cm each: about 40 metres a day.
+How many words does a person say out loud in a day? | 16000 | words | A 2007 study recorded 396 people. Women averaged 16,215 and men 15,669.
+How many times a day do people touch their phone? | 2617 | touches | A 2016 study logged every tap and swipe by 94 people. The heaviest users passed 5,400.
+How many days of your life go on your phone, at 4 hours a day for 60 years? | 3650 | days | A sixth of every day × 60 years: ten whole years, with no sleep.
+How many kilometres would you walk in 70 years, at 7,000 steps a day? | 125000 | km | About 0.7 m a step is 4.9 km a day. That's three times round the Earth.
+How many kilometres does the Earth carry you around the Sun during 8 hours of sleep? | 858000 | km | Earth moves at 29.8 km a second × 28,800 seconds. That's to the Moon and back, and more.
+How many mosquitoes would it take to drink all your blood? | 1000000 | mosquitoes | 5 litres of blood ÷ about 5 millionths of a litre a bite.
+How many hours does a cat sleep in a 15-year life? | 71000 | hours | About 13 hours a day × 5,479 days. That's eight solid years.
+
+# --- Everyone at once
+If everyone on Earth stood together, four to a square metre, how many square kilometres would they fill? | 2050 | km² | 8.2 billion ÷ 4 million people a km². That's about the size of Mauritius.
+How many Olympic swimming pools would all the human blood in the world fill? | 16400 | pools | 8.2 billion people × 5 litres ÷ 2.5 million litres a pool.
+How many people could squeeze onto a football pitch, packed like a busy train at six to a square metre? | 42800 | people | 105 m × 68 m is 7,140 m², × 6.
+At a party of 50 people, how many handshakes does it take for everyone to shake hands with everyone else? | 1225 | handshakes | 50 people × 49 others, ÷ 2 because each handshake covers two people.
+How many hugs would it take for all 500 guests at a wedding to hug each other once? | 124750 | hugs | 500 × 499 ÷ 2. At 3 seconds each, one after another, that's over four days.
+How many different orders can 10 people stand in a queue? | 3628800 | orders | 10 × 9 × 8 × 7 × 6 × 5 × 4 × 3 × 2 × 1. Trying one a second would take six weeks.
+How many 70 kg people weigh as much as the Eiffel Tower? | 144000 | people | The tower weighs about 10,100 tonnes, ÷ 70 kg.
+How many 70 kg people weigh as much as one big blue whale? | 2140 | people | A big one is about 150 tonnes, ÷ 70 kg.
+
+# --- Silly journeys
+If a staircase went up to the International Space Station, how many steps would it have? | 2350000 | steps | 400 km up ÷ 17 cm a step. Climbing without a break would take about a month.
+How many times would you climb a 3-metre flight of stairs to match the height of Everest? | 2950 | flights | 8,849 m ÷ 3 m.
+How many days would a passenger jet take to fly to the Sun? | 6930 | days | 149.6 million km ÷ 900 km/h is 166,000 hours: about 19 years.
+If sound could travel through space, how many hours would your shout take to reach the Moon? | 311 | hours | 384,400 km ÷ 1,235 km/h, the speed of sound. That's 13 days.
+How many minutes would a garden snail take to cross a football pitch, end to end? | 1750 | minutes | 105 m at about 1 mm a second. That's 29 hours, with no stops for lettuce.
+How many rolls of toilet paper would you need to unroll all the way to the Moon? | 19200000 | rolls | 384,400 km ÷ about 20 m a roll.
+How many helium party balloons would it take to lift a 70 kg person off the ground? | 7000 | balloons | A normal 11-inch balloon lifts about 10 g.
+How many iPhones, stacked flat, would be as tall as the Burj Khalifa? | 106000 | iPhones | 828 m ÷ 7.8 mm, the thickness of an iPhone 16.
+
+# --- Food
+How many grains of rice does it take to feed a wedding of 500 people? | 1875000 | grains | 75 g of dry rice each × 50 grains a gram × 500 guests.
+How many strands of spaghetti are in a 500 g packet? | 525 | strands | Each strand weighs just under a gram. End to end they'd stretch about 135 m.
+How many pieces of popcorn would fill a bedroom, 4 m × 3 m and 2.5 m high? | 5000000 | pieces | 30 m³ ÷ about 6 cm³ a piece, gaps included.
+How many glasses of wine are in one oak barrel? | 1500 | glasses | A standard barrel holds 225 litres, ÷ 150 ml a glass.
+How many licks does it take to get to the middle of a Tootsie Pop lollipop? | 364 | licks | Students at Purdue University built a licking machine. It averaged 364.
+How many servings of instant noodles did the world eat in 2024? | 123300000000 | servings | 123.3 billion, by the noodle makers' own count: about 15 for every person alive.
+How many times a day does a giant panda poo? | 50 | times | About 50. Bamboo is such poor food that pandas eat for 12 hours a day.
+
+# --- India again
+How many laddus did the Tirupati temple sell in 2025? | 135200000 | laddus | 13.52 crore: about 3.7 lakh a day, by the temple's own figures.
+How many UPI payments were made every second in December 2025? | 8080 | payments | 21.63 billion payments that month ÷ 2.68 million seconds.
+How many people can the Golden Temple's free kitchen feed in a day? | 100000 | people | Up to about 100,000, mostly cooked and served by volunteers.
+
+# --- TV, music and screens
+How many cups of coffee do the six Friends drink in all 236 episodes? | 1154 | cups | A fan watched every episode and counted. Phoebe drank the most, 227, and Rachel the least, 138.
+How many deaths are shown on screen in all of Game of Thrones? | 6887 | deaths | The Washington Post counted. Over 4,500 of them are in the last season.
+How many people went to Taylor Swift's Eras Tour? | 10168008 | people | 149 shows × about 68,000 people a night.
+How many hours would it take to type out all seven Harry Potter books, at 40 words a minute? | 452 | hours | 1,084,170 words ÷ 40 is 27,100 minutes. That's 11 weeks of full-time work.
+How many years would it take to watch every video uploaded to YouTube in one day? | 82 | years | About 500 hours go up every minute, so 720,000 hours a day.
+How many years would it take to listen to 100 million songs, about as many as Spotify has? | 570 | years | At 3 minutes each, that's 5 million hours without a break.
+How many possible passwords are there with exactly 8 lowercase letters? | 208827064576 | passwords | 26 multiplied by itself 8 times. A fast computer can try them all in seconds.
+
+# --- Bigger than you think
+How many kilograms does an ordinary fluffy white cloud weigh? | 500000 | kg | 1 km³ of cloud with half a gram of water in each m³ (US Geological Survey). About 100 elephants.
+How many drips from a tap would fill a 150-litre bath? | 600000 | drips | About 4,000 drips a litre. At one a second, the bath takes a week.
+If 1 cm of rain falls on a football pitch, how many 10-litre buckets would it fill? | 7140 | buckets | 1 cm of rain is 10 litres on every square metre, so one bucket each.
+How many years would it take to spend a billion rupees, at ₹1,000 a day? | 2740 | years | A million days. Start when Rome was founded and you'd be finishing about now.
