@@ -12,7 +12,6 @@ Harmless | Deadly
 Cheap | Expensive
 Worth it | Waste of money
 Ugly | Beautiful
-Boring hobby | Exciting hobby
 Easy to spell | Hard to spell
 Easy to draw | Hard to draw
 Needs one person | Needs a crowd
@@ -25,7 +24,6 @@ Soft | Hard
 Smooth | Rough
 Light | Heavy
 Slow | Fast
-Dry | Wet
 Round | Pointy
 Tiny | Gigantic
 Fragile | Indestructible
@@ -40,16 +38,12 @@ Worst pizza topping | Best pizza topping
 Healthy | Junk
 Sad song | Happy song
 Song for crying | Song for dancing
-Terrible singer | Brilliant singer
-Bad film | Masterpiece
 Film for one | Film for a full cinema
 Better as a book | Better as a film
 Villain | Hero
 Weak superpower | Amazing superpower
 Would lose a fight | Would win a fight
 Bad pet | Perfect pet
-Ugly animal | Cute animal
-Stupid animal | Clever animal
 Tame | Wild
 Lives alone | Lives in a group
 Scary | Comforting
@@ -70,7 +64,6 @@ Weekday | Weekend
 Indoors | Outdoors
 City | Countryside
 Beach | Mountains
-Terrible holiday | Dream holiday
 Tourist trap | Hidden gem
 Small talk | Deep conversation
 Rude | Polite
@@ -78,7 +71,6 @@ Fine to say to a boss | Never say to a boss
 Fine in public | Only at home
 Normal to own one | Normal to own many
 Easy to lose | Impossible to lose
-Bad gift | Perfect gift
 Practical gift | Romantic gift
 Unromantic | Romantic
 Green flag | Red flag
@@ -89,14 +81,11 @@ Should be illegal | Should be compulsory
 Petty | Justified
 Casual | Formal
 Never in fashion | Always in fashion
-Comfortable clothes | Uncomfortable clothes
 Cool | Uncool
 Nerdy | Sporty
 Introvert | Extrovert
 Cat person | Dog person
-Bad habit | Good habit
 Childish | Mature
-Bad job | Dream job
 Underpaid | Overpaid
 Job for a robot | Job for a human
 Unimportant job | Important job
@@ -105,35 +94,23 @@ Fad | Here for ever
 Temporary | Permanent
 Common | Rare
 Natural | Man-made
-Plain | Colourful
-Straight | Curvy
-Empty | Full
 Clean | Filthy
-Safe | Dangerous
 Simple | Complicated
 Makes sense | Makes no sense
 Fact | Opinion
 Definitely real | Definitely made up
 Unlikely | Certain
-Bad invention | Greatest invention
 Invented too early | Invented too late
 Couldn't live without | Wouldn't miss it
 Useful in a zombie attack | Useless in a zombie attack
-Bad on a desert island | Vital on a desert island
 Fits in a pocket | Needs a lorry
-Bad ice cream flavour | Best ice cream flavour
-Bad sandwich filling | Great sandwich filling
 Tea | Coffee
-Hard to eat neatly | Easy to eat neatly
 Never share it | Always share it
 Bad name for a dog | Great name for a dog
-Bad name for a band | Great name for a band
 Bad tattoo | Great tattoo
-Bad party theme | Great party theme
 Quiet night in | Big night out
 Unfunny | Hilarious
 Dad joke | Dark humour
-Annoying sound | Soothing sound
 Annoying | Charming
 Mildly irritating | Makes me furious
 Tiny problem | End of the world
@@ -141,14 +118,8 @@ An alien would get it | An alien would never get it
 Things your gran loves | Things your gran hates
 Famous | Unknown
 Famous for no reason | Deserves the fame
-Bad role model | Great role model
-Would be a bad flatmate | Would be a great flatmate
 Underdressed | Overdressed
-Bad advice | Good advice
 Secret | Public knowledge
-Boring topic | Fascinating topic
-Bad at school | Star pupil
-Useless school subject | Vital school subject
 Body part you'd miss least | Body part you'd miss most
 Nice to touch | Horrible to touch
 Doesn't age well | Ages well
@@ -158,27 +129,64 @@ Low-tech | High-tech
 Planned | Spontaneous
 Saving money | Splashing out
 Worst way to wake up | Best way to wake up
-Soggy chips | Perfect chips
-Awful time for a nap | Perfect time for a nap
 Better by text | Better in person
-Bad pub snack | Great pub snack
-Bad on toast | Brilliant on toast
-Awful road trip song | Perfect road trip song
 Quick game | Takes all evening
 Embarrassing to be caught doing | Proud to be caught doing
-Terrible to share a bed with | Lovely to share a bed with
-Dreadful on a long flight | Great on a long flight
-Can't finish one episode | Binge it in a night
 Sequel ruined it | Sequel improved it
-Wedding speech disaster | Wedding speech triumph
 Better fresh | Better the next day
-Annoying to watch | Satisfying to watch
-Lazy Sunday | Productive Sunday
-Burns the toast | Could win a baking show
 Awkward silence | Comfortable silence
 Too clingy | Too distant
 Replies in a week | Replies instantly
 Packs light | Packs everything
-Do it now | Put it off
 Terrible at keeping secrets | Takes it to the grave
 Hoarder | Minimalist
+Would tell my mum | Would never tell my mum
+Worth getting up at 5am for | Not worth leaving bed for
+Turn-on | Turn-off
+Sexy job | Unsexy job
+One is plenty | A hundred isn't enough
+First date topic | Tenth anniversary topic
+Fixes a bad day | Ruins a good day
+Would eat it for a dare | Would eat it every day
+Sounds fun but isn't | Sounds awful but is fun
+Harder than it looks | Easier than it looks
+Nobody admits to it | Everybody brags about it
+Everyone lies about it | Nobody lies about it
+Better sober | Better drunk
+Better with friends | Better with strangers
+Funny straight away | Funny in ten years
+Worth queuing for | Wouldn't cross the road for it
+Fine on a first date | Wait at least a year
+Break up over it | Love them more for it
+Tiny crime | Straight to prison
+Forgotten by tomorrow | Mentioned at your funeral
+Belongs in a museum | Belongs in the bin
+Belongs at a wedding | Belongs at a funeral
+Wear it to bed | Wear it to a wedding
+Tidy people love it | Messy people love it
+Kids are better at it | Adults are better at it
+A baby could do it | Needs a manual
+Barely hurts | Agony
+Good for the body | Good for the soul
+Buy the cheap one | Buy the posh one
+Do it in silence | Do it with music on
+Gets you a hug | Gets you a slap
+Whisper it | Shout it
+Would do it for free | Not for a million
+Invite them to dinner | Hide when you see them
+Big spoon | Little spoon
+Sends a thumbs up | Sends ten voice notes
+First to leave the party | Last to leave the party
+Main character | Background extra
+Trust with your phone | Trust with your life
+Loses their keys daily | Knows where everything is
+Shocking twist | Saw it coming
+Tastes better stolen | Tastes better home-made
+Smells like childhood | Smells like a hospital
+Haunted | Cosy
+A cat would do it | A dog would do it
+Medieval problem | Modern problem
+Very five years old | Very ninety-five years old
+Fine to borrow | Get your own
+Needs a warning label | Deserves a medal
+Looks clever | Is clever
