@@ -1,0 +1,29 @@
+{
+  "name": "gamesforus",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test 'server/**/*.test.js'",
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tirthshah02/gamesforus.git"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/tirthshah02/gamesforus/issues"
+  },
+  "homepage": "https://github.com/tirthshah02/gamesforus#readme",
+  "dependencies": {
+    "express": "^4.22.3",
+    "socket.io": "^4.8.4"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
+  }
+}

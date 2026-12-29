@@ -1,0 +1,27 @@
+# Games for Us
+
+A small private site of online multiplayer games. One Node server keeps each game's state and pushes updates live over WebSockets (socket.io). Players never receive each other's cards.
+
+## Run locally
+
+```sh
+npm install
+npm run dev        # http://localhost:3000
+npm test
+```
+
+Open it in two browser windows. Create a room in one and paste the room link into the other.
+
+## Games
+
+- **Least Score**: you're dealt 5 cards. On your turn, throw something, then pick up the top of the deck or one of the cards the last player threw. You can declare whenever you like. You can throw a single card, a pair, four of a kind, a same-suit run of 3 or 5 (ace counts low), or a flush of 5. If your count is the lowest at the table (ties count for you), everyone else gains their count minus yours. If someone is lower, you gain 20 plus the difference between your count and the lowest. Anyone who reaches 100 is out. A = 1, J/Q/K = 10. All of these numbers are in `DEFAULT_OPTIONS` in `server/games/leastcount.js`.
+
+## Adding a game
+
+1. Create `server/games/<id>.js` exporting `id, name, minPlayers, maxPlayers, createGame, act, viewFor`.
+2. Register it in `GAMES` in `server/index.js`.
+3. Create `public/games/<id>.js` defining `window.GameUIs[<id>].render(root, room, send)`, and add a script tag for it in `public/index.html`.
+
+## Notes
+
+Rooms live in memory, so restarting the server ends any game in progress.

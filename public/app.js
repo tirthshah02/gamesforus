@@ -1,0 +1,107 @@
+// Lobby, rooms and routing. A room lives at /?room=CODE so you can just send the link.
+(() => {
+  const socket = io();
+  const $ = id => document.getElementById(id);
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  };
+  let room = null;
+
+  $('name').value = store.get('name') || '';
+  $('name').addEventListener('input', e => store.set('name', e.target.value));
+
+  function show(id) {
+    for (const s of ['lobby', 'waiting', 'game']) $(s).classList.toggle('hidden', s !== id);
+  }
+  function toast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.remove('hidden');
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => t.classList.add('hidden'), 3000);
+  }
+  function call(event, payload) {
+    return new Promise(res => socket.emit(event, payload, r => { if (!r.ok) toast(r.error); res(r); }));
+  }
+
+  async function enterRoom(code, extra = {}) {
+    const token = store.get(`token:${code}`);
+    const r = await call('join', { code, name: $('name').value, token, ...extra });
+    if (!r.ok) { $('lobbyError').textContent = r.error; history.replaceState(null, '', '/'); show('lobby'); return; }
+    store.set(`token:${r.code}`, r.token);
+    history.replaceState(null, '', `/?room=${r.code}`);
+  }
+
+  // Lobby
+  fetch('/api/games').then(r => r.json()).then(games => {
+    $('gameList').innerHTML = '';
+    for (const g of games) {
+      const b = document.createElement('button');
+      b.className = 'game-card';
+      b.innerHTML = `<strong>${g.name}</strong><small>${g.minPlayers}–${g.maxPlayers} players</small>`;
+      b.onclick = async () => {
+        const r = await call('create', { name: $('name').value, gameId: g.id });
+        if (r.ok) { store.set(`token:${r.code}`, r.token); history.replaceState(null, '', `/?room=${r.code}`); }
+      };
+      $('gameList').append(b);
+    }
+  });
+  $('joinForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const code = $('joinCode').value.trim().toUpperCase();
+    if (code) enterRoom(code);
+  });
+
+  // Room updates from the server
+  socket.on('room', r => {
+    room = r;
+    document.title = r.gameName;
+    if (!r.started) renderWaiting(r);
+    else {
+      show('game');
+      window.GameUIs[r.gameId].render($('game'), r, action => call('action', action));
+    }
+  });
+
+  function renderWaiting(r) {
+    show('waiting');
+    const link = `${location.origin}/?room=${r.code}`;
+    const isHost = r.hostId === r.me;
+    $('waiting').innerHTML = `
+      <h1>${r.gameName}</h1>
+      <p>Send this link to play together:</p>
+      <div class="row"><input readonly value="${link}" id="shareLink"><button id="copy">Copy</button></div>
+      <h2>Players</h2>
+      <ul class="players">${r.players.map(p =>
+        `<li>${p.name.replace(/</g, '&lt;')}${p.id === r.hostId ? ' <small>(host)</small>' : ''}${p.online ? '' : ' <small>(offline)</small>'}</li>`).join('')}</ul>
+      ${isHost ? '<button id="start">Start game</button>' : '<p>Waiting for the host to start…</p>'}`;
+    $('copy').onclick = () => { navigator.clipboard.writeText(link); toast('Link copied'); };
+    if (isHost) $('start').onclick = () => call('start');
+  }
+
+  window.App = {
+    rematch: () => call('rematch'),
+    refresh: () => room && enterRoom(room.code),
+  };
+
+  // Joining via link: ask for a name first if we don't have one and no token.
+  function boot() {
+    const code = new URLSearchParams(location.search).get('room');
+    if (!code) { show('lobby'); return; }
+    const up = code.toUpperCase();
+    if (!store.get(`token:${up}`) && !$('name').value.trim()) {
+      show('lobby');
+      $('joinCode').value = up;
+      $('lobbyError').textContent = 'Enter your name, then press Join.';
+      $('name').focus();
+      return;
+    }
+    enterRoom(up);
+  }
+
+  // Re-attach to the room after a reconnect (wifi blip, server restart, phone sleep).
+  socket.on('connect', () => {
+    if (room) enterRoom(room.code); else boot();
+  });
+})();

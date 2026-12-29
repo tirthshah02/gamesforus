@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Games for Us</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="app">
+    <section id="lobby" class="panel hidden">
+      <h1>Pick a game</h1>
+      <label>Your name <input id="name" maxlength="20" autocomplete="nickname"></label>
+      <div id="gameList" class="game-list"></div>
+      <hr>
+      <h2>Join a room</h2>
+      <form id="joinForm" class="row">
+        <input id="joinCode" placeholder="CODE" maxlength="4" autocapitalize="characters">
+        <button>Join</button>
+      </form>
+      <p id="lobbyError" class="error"></p>
+    </section>
+
+    <section id="waiting" class="panel hidden"></section>
+    <section id="game" class="hidden"></section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/cards.js"></script>
+  <script src="/games/leastcount.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

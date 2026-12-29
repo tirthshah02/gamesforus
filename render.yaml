@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: gamesforus
+    runtime: node
+    plan: free            # change to "starter" ($7/mo) to stay awake and never lose a game to sleep
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true      # redeploys every push to main

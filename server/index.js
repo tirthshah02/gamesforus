@@ -1,0 +1,144 @@
+// gamesforus server: rooms + realtime play over socket.io.
+// Each game module (server/games/*.js) exposes createGame / act / viewFor.
+
+const path = require('path');
+const http = require('http');
+const crypto = require('crypto');
+const express = require('express');
+const { Server } = require('socket.io');
+
+const GAMES = {
+  leastcount: require('./games/leastcount'),
+};
+
+const app = express();
+app.use(express.static(path.join(__dirname, '..', 'public')));
+app.get('/api/games', (_req, res) => {
+  res.json(Object.values(GAMES).map(g => ({ id: g.id, name: g.name, minPlayers: g.minPlayers, maxPlayers: g.maxPlayers })));
+});
+app.get('/healthz', (_req, res) => res.send('ok'));
+
+const server = http.createServer(app);
+const io = new Server(server);
+
+/** rooms[code] = { code, gameId, hostId, players: [{id, name, sockets:Set}], state } */
+const rooms = new Map();
+
+function newCode() {
+  const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+  let code;
+  do {
+    code = Array.from({ length: 4 }, () => letters[crypto.randomInt(letters.length)]).join('');
+  } while (rooms.has(code));
+  return code;
+}
+
+function publicRoom(room, playerId) {
+  const game = GAMES[room.gameId];
+  return {
+    code: room.code,
+    gameId: room.gameId,
+    gameName: game.name,
+    hostId: room.hostId,
+    me: playerId,
+    players: room.players.map(p => ({ id: p.id, name: p.name, online: p.sockets.size > 0 })),
+    started: !!room.state,
+    view: room.state ? game.viewFor(room.state, playerId) : null,
+  };
+}
+
+function broadcast(room) {
+  for (const p of room.players) {
+    for (const sid of p.sockets) io.to(sid).emit('room', publicRoom(room, p.id));
+  }
+}
+
+function cleanName(name) {
+  const n = String(name || '').trim().slice(0, 20);
+  if (!n) throw new Error('Enter a name');
+  return n;
+}
+
+io.on('connection', socket => {
+  let current = null; // { room, player }
+
+  const attach = (room, player) => {
+    if (current) current.player.sockets.delete(socket.id);
+    current = { room, player };
+    player.sockets.add(socket.id);
+    broadcast(room);
+  };
+
+  const handle = (fn) => (payload, ack = () => {}) => {
+    try { ack({ ok: true, ...(fn(payload || {}) || {}) }); }
+    catch (e) { ack({ ok: false, error: e.message }); }
+  };
+
+  socket.on('create', handle(({ name, gameId }) => {
+    if (!GAMES[gameId]) throw new Error('Unknown game');
+    const player = { id: crypto.randomUUID(), name: cleanName(name), sockets: new Set() };
+    const room = { code: newCode(), gameId, hostId: player.id, players: [player], state: null, touched: Date.now() };
+    rooms.set(room.code, room);
+    attach(room, player);
+    return { code: room.code, token: player.id };
+  }));
+
+  socket.on('join', handle(({ code, name, token }) => {
+    const room = rooms.get(String(code || '').toUpperCase());
+    if (!room) throw new Error('Room not found');
+    room.touched = Date.now();
+    let player = token && room.players.find(p => p.id === token);
+    if (!player) {
+      if (room.state) throw new Error('Game already started');
+      if (room.players.length >= GAMES[room.gameId].maxPlayers) throw new Error('Room is full');
+      player = { id: crypto.randomUUID(), name: cleanName(name), sockets: new Set() };
+      room.players.push(player);
+    }
+    attach(room, player);
+    return { code: room.code, token: player.id };
+  }));
+
+  socket.on('start', handle(() => {
+    if (!current) throw new Error('Not in a room');
+    const { room, player } = current;
+    const game = GAMES[room.gameId];
+    if (player.id !== room.hostId) throw new Error('Only the host can start');
+    if (room.players.length < game.minPlayers) throw new Error(`Need at least ${game.minPlayers} players`);
+    room.state = game.createGame(room.players.map(p => ({ id: p.id, name: p.name })));
+    game.act(room.state, player.id, { type: 'deal' });
+    broadcast(room);
+  }));
+
+  socket.on('action', handle((action) => {
+    if (!current || !current.room.state) throw new Error('No game in progress');
+    const { room, player } = current;
+    room.touched = Date.now();
+    GAMES[room.gameId].act(room.state, player.id, action);
+    broadcast(room);
+  }));
+
+  socket.on('rematch', handle(() => {
+    if (!current) throw new Error('Not in a room');
+    const { room, player } = current;
+    if (player.id !== room.hostId) throw new Error('Only the host can restart');
+    room.state = null;
+    broadcast(room);
+  }));
+
+  socket.on('disconnect', () => {
+    if (!current) return;
+    current.player.sockets.delete(socket.id);
+    broadcast(current.room);
+  });
+});
+
+// Drop rooms nobody has touched in 24 hours.
+setInterval(() => {
+  const cutoff = Date.now() - 24 * 60 * 60 * 1000;
+  for (const [code, room] of rooms) {
+    if (room.touched < cutoff && room.players.every(p => p.sockets.size === 0)) rooms.delete(code);
+  }
+}, 60 * 60 * 1000).unref();
+
+const PORT = process.env.PORT || 3000;
+server.listen(PORT, () => console.log(`gamesforus listening on http://localhost:${PORT}`));
