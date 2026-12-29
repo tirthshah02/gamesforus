@@ -1,0 +1,159 @@
+# Sweet Spot cards: the two ends of the dial, one card per line.
+# Add more anywhere; `npm test` checks for repeats and ends too long to fit.
+Freezing | Boiling
+Useless | Useful
+Bad first date | Great first date
+Overrated | Underrated
+Quiet | Loud
+Snack | Meal
+Tastes awful | Tastes amazing
+Smells terrible | Smells wonderful
+Harmless | Deadly
+Cheap | Expensive
+Worth it | Waste of money
+Ugly | Beautiful
+Boring hobby | Exciting hobby
+Easy to spell | Hard to spell
+Easy to draw | Hard to draw
+Needs one person | Needs a crowd
+For kids | For grown-ups
+Old-fashioned | Futuristic
+Forgettable | Unforgettable
+Guilty pleasure | Openly loved
+Ordinary | Strange
+Soft | Hard
+Smooth | Rough
+Light | Heavy
+Slow | Fast
+Dry | Wet
+Round | Pointy
+Tiny | Gigantic
+Fragile | Indestructible
+Bitter | Sweet
+Bland | Spicy
+Crunchy | Squishy
+Breakfast food | Dinner food
+Eat with hands | Eat with cutlery
+Better cold | Better hot
+Fancy food | Street food
+Worst pizza topping | Best pizza topping
+Healthy | Junk
+Sad song | Happy song
+Song for crying | Song for dancing
+Terrible singer | Brilliant singer
+Bad film | Masterpiece
+Film for one | Film for a full cinema
+Better as a book | Better as a film
+Villain | Hero
+Weak superpower | Amazing superpower
+Would lose a fight | Would win a fight
+Bad pet | Perfect pet
+Ugly animal | Cute animal
+Stupid animal | Clever animal
+Tame | Wild
+Lives alone | Lives in a group
+Scary | Comforting
+Not a phobia | Very reasonable phobia
+Low effort | High effort
+Takes a minute | Takes a lifetime
+Learned in a day | Learned over years
+Skill | Luck
+Talent | Practice
+Art | Science
+Sport | Game
+Relaxing | Stressful
+Do it alone | Do it together
+Do it daily | Do it once in a lifetime
+Morning thing | Late-night thing
+Summer | Winter
+Weekday | Weekend
+Indoors | Outdoors
+City | Countryside
+Beach | Mountains
+Terrible holiday | Dream holiday
+Tourist trap | Hidden gem
+Small talk | Deep conversation
+Rude | Polite
+Fine to say to a boss | Never say to a boss
+Fine in public | Only at home
+Normal to own one | Normal to own many
+Easy to lose | Impossible to lose
+Bad gift | Perfect gift
+Practical gift | Romantic gift
+Unromantic | Romantic
+Green flag | Red flag
+Forgivable | Unforgivable
+Little white lie | Terrible lie
+Innocent | Guilty
+Should be illegal | Should be compulsory
+Petty | Justified
+Casual | Formal
+Never in fashion | Always in fashion
+Comfortable clothes | Uncomfortable clothes
+Cool | Uncool
+Nerdy | Sporty
+Introvert | Extrovert
+Cat person | Dog person
+Bad habit | Good habit
+Childish | Mature
+Bad job | Dream job
+Underpaid | Overpaid
+Job for a robot | Job for a human
+Unimportant job | Important job
+Easy to quit | Addictive
+Fad | Here for ever
+Temporary | Permanent
+Common | Rare
+Natural | Man-made
+Plain | Colourful
+Straight | Curvy
+Empty | Full
+Clean | Filthy
+Safe | Dangerous
+Simple | Complicated
+Makes sense | Makes no sense
+Fact | Opinion
+Definitely real | Definitely made up
+Unlikely | Certain
+Bad invention | Greatest invention
+Invented too early | Invented too late
+Couldn't live without | Wouldn't miss it
+Useful in a zombie attack | Useless in a zombie attack
+Bad on a desert island | Vital on a desert island
+Fits in a pocket | Needs a lorry
+Bad ice cream flavour | Best ice cream flavour
+Bad sandwich filling | Great sandwich filling
+Tea | Coffee
+Hard to eat neatly | Easy to eat neatly
+Never share it | Always share it
+Bad name for a dog | Great name for a dog
+Bad name for a band | Great name for a band
+Bad tattoo | Great tattoo
+Bad party theme | Great party theme
+Quiet night in | Big night out
+Unfunny | Hilarious
+Dad joke | Dark humour
+Annoying sound | Soothing sound
+Annoying | Charming
+Mildly irritating | Makes me furious
+Tiny problem | End of the world
+An alien would get it | An alien would never get it
+Things your gran loves | Things your gran hates
+Famous | Unknown
+Famous for no reason | Deserves the fame
+Bad role model | Great role model
+Would be a bad flatmate | Would be a great flatmate
+Underdressed | Overdressed
+Bad advice | Good advice
+Secret | Public knowledge
+Boring topic | Fascinating topic
+Bad at school | Star pupil
+Useless school subject | Vital school subject
+Body part you'd miss least | Body part you'd miss most
+Nice to touch | Horrible to touch
+Doesn't age well | Ages well
+Best when new | Best when old
+Peaceful | Chaotic
+Low-tech | High-tech
+Planned | Spontaneous
+Saving money | Splashing out

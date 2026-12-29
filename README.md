@@ -20,6 +20,8 @@ The homepage (`/`) lists the games; each game has its own page at `/<id>/`. Open
 
 - **Colour Recall**: a colour shows for 5 seconds, for everyone at once, then hides. Each player rebuilds it from memory with hue, colour and light sliders and locks in; guesses are revealed when everyone has. Each guess scores 0–100 by how close it looks (CIE76 ΔE in Lab, `score()` in `server/games/colour.js`). Five colours a game; highest total wins.
 
+- **Sweet Spot**: a target hides on a dial between two opposites (say Freezing and Boiling). One player sees it and gives a clue; the others turn the dial, live for everyone, and lock in. Landing in the bands scores 4, 3 or 2. Two or three players play together: seven cards, plus one for each bullseye. With four or more you can split into teams: first to 10, the other team can win a point by picking which side of the needle the target is on, and a bullseye that leaves you behind earns another go. Cards are in `server/content/sweetspot.txt`.
+
 ## Adding a game
 
 1. Create `server/games/<id>.js` exporting `id, name, minPlayers, maxPlayers, createGame, act, viewFor`.

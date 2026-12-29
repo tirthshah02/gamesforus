@@ -4,7 +4,7 @@
   --red: #eb2a14;
   --blue: #2436ff;
   --ink: #1d0b2e;
-  --w: clamp(150px, min(17.5vw, 33vh), 330px);
+  --w: clamp(150px, min(16vw, 33vh), 330px);
   --out: cubic-bezier(.2, .9, .25, 1.15);
 }
 * { box-sizing: border-box; margin: 0; }
@@ -55,7 +55,7 @@ h1 svg { position: absolute; left: 0; top: 0; width: 100px; height: 100px; trans
   position: absolute; left: 50%; top: 0; width: var(--w); aspect-ratio: 5 / 7;
   margin-left: calc(var(--w) / -2);
   transform:
-    translate(calc(var(--i) * var(--w) * .86), calc(var(--i) * var(--i) * var(--w) * .035))
+    translate(calc(var(--i) * var(--w) * .98), calc(var(--i) * var(--i) * var(--w) * .035))
     rotate(calc(var(--i) * 4deg));
 }
 .slot.live { z-index: 2; }
@@ -88,6 +88,7 @@ h1 svg { position: absolute; left: 0; top: 0; width: 100px; height: 100px; trans
 /* Games you can play */
 .face { background: #fff; padding: 8%; display: flex; flex-direction: column; container-type: inline-size; }
 .face.yellow { background: #ffbe0b; }
+.face.green { background: #0a6b45; color: #fff; }
 .face.blue { background: var(--blue); color: #fff; }
 .blue .play { background: #fff; color: var(--ink); }
 .live:hover .blue .play { background: var(--red); color: #fff; }
