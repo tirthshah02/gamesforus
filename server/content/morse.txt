@@ -1,0 +1,199 @@
+# Words and phrases for Morse Decode, one per line. Letters A to Z and spaces only.
+# Short words have 2 or 3 letters, long words 4 to 6, phrases 2 or 3 short words.
+
+[short]
+tea
+sun
+sea
+map
+hat
+cat
+dog
+fox
+owl
+bee
+ant
+pig
+cow
+hen
+egg
+jam
+pie
+nut
+fig
+ice
+sky
+fog
+mud
+zoo
+van
+bus
+jet
+key
+pen
+box
+cup
+bed
+rug
+toy
+joy
+hug
+run
+hop
+nap
+yes
+no
+go
+up
+we
+us
+me
+hi
+ox
+new
+old
+big
+red
+six
+two
+ten
+win
+wow
+gym
+ink
+[long]
+moon
+star
+rain
+snow
+wind
+lake
+river
+ocean
+island
+beach
+forest
+garden
+flower
+tree
+bird
+tiger
+zebra
+panda
+rabbit
+monkey
+kitten
+puppy
+horse
+whale
+apple
+mango
+lemon
+banana
+cherry
+peach
+bread
+pizza
+butter
+honey
+sugar
+coffee
+juice
+cookie
+candle
+pillow
+window
+bridge
+castle
+rocket
+planet
+camera
+guitar
+piano
+violin
+dance
+music
+movie
+story
+letter
+secret
+signal
+train
+ticket
+travel
+summer
+winter
+autumn
+spring
+orange
+purple
+yellow
+green
+silver
+golden
+happy
+funny
+quiet
+brave
+clever
+sleepy
+friend
+family
+sister
+kite
+drum
+jump
+quiz
+jazz
+wave
+ship
+boat
+home
+love
+wish
+king
+queen
+magic
+wizard
+dragon
+[phrase]
+see you soon
+come home
+good night
+good luck
+well done
+call me
+miss you
+love you
+hello there
+on my way
+be right back
+run for it
+tea for two
+time to go
+not today
+lost at sea
+man the sails
+full moon
+hot soup
+more cake
+send help
+bring snacks
+who is there
+up all night
+rain or shine
+let it snow
+happy new year
+best day ever
+dance with me
+ship ahoy
+follow me
+look up
+stay warm
+sleep tight
+same time
+one more go
+i win again
+you and me
+meet at noon
+all is well

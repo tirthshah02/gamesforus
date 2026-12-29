@@ -18,6 +18,7 @@ const GAMES = {
   sweetspot: require('./games/sweetspot'),
   fridge: require('./games/fridge'),
   ballpark: require('./games/ballpark'),
+  morse: require('./games/morse'),
 };
 
 const app = express();

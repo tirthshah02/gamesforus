@@ -30,6 +30,8 @@ The homepage (`/`) lists the games; each game has its own page at `/<id>/`. Open
 
 - **Ballpark**: everyone guesses the same hard-to-know number in secret, in the style of Fermi.gg. You score how many times off you were (half and double are both 2×), capped at 10× a question; lowest average over five questions wins. The guess box does sums (`60 × 24`, `1.5M`). Questions, answers and workings are in `server/content/ballpark.txt`; each browser remembers the ones it has had, so new rooms pick others first.
 
+- **Morse Decode**: learn Morse by racing to decode it. A signal beeps and prints on a paper tape for both players at once; the first right answer scores 50 to 100 points by speed, less for replays, peeking at the chart and wrong tries. The other player then gets 10 seconds to finish for their own progress. Getting 8 of your last 10 rounds right first time unlocks the next level, from eight letters up to phrases. Levels are kept in each player's browser, and races use the highest level both have. In secret messages, players take turns sending each other words and share a score. Letters, levels and timing are in `public/games/morse-code.js`; words are in `server/content/morse.txt`.
+
 ## Adding a game
 
 1. Create `server/games/<id>.js` exporting `id, name, minPlayers, maxPlayers, createGame, act, viewFor`. A game with a clock also exports `deadline` and `tick`; one with fast messages, such as pen strokes, exports `live`.

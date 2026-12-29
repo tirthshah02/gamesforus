@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#c9b8ff">
+  <title>Morse Decode · Games for Us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&display=swap">
+  <link rel="stylesheet" href="/games/morse.css">
+</head>
+<body data-game="morse">
+  <main id="app">
+    <section id="lobby" class="page hidden">
+      <header class="bar"><a href="/">&larr; All games</a></header>
+      <h1 class="title">Morse Decode</h1>
+      <div id="heroTape"></div>
+      <div class="body">
+        <p class="lede">Learn Morse, one beep at a time. A signal plays for you both, and the first to decode it scores.</p>
+        <div class="entry">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" maxlength="20" autocomplete="nickname">
+            <div id="gameList"></div>
+          </div>
+          <form id="joinForm" class="field">
+            <label for="joinCode">Or join a room</label>
+            <input id="joinCode" placeholder="CODE" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false">
+            <button class="plain">Join</button>
+          </form>
+        </div>
+        <p id="lobbyError" role="alert"></p>
+      </div>
+    </section>
+    <section id="waiting" class="page hidden"></section>
+    <section id="game" class="hidden"></section>
+  </main>
+  <div id="toast" class="hidden" role="status"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/games/morse-code.js"></script>
+  <script src="/games/morse.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

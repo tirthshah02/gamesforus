@@ -4,7 +4,7 @@
   --red: #eb2a14;
   --blue: #2436ff;
   --ink: #1d0b2e;
-  --w: clamp(98px, min(11.9vw, 33vh), 330px);
+  --w: clamp(98px, min(10.6vw, 33vh), 330px);
   --out: cubic-bezier(.2, .9, .25, 1.15);
 }
 * { box-sizing: border-box; margin: 0; }
@@ -55,8 +55,8 @@ h1 svg { position: absolute; left: 0; top: 0; width: 100px; height: 100px; trans
   position: absolute; left: 50%; top: 0; width: var(--w); aspect-ratio: 5 / 7;
   margin-left: calc(var(--w) / -2);
   transform:
-    translate(calc(var(--i) * var(--w) * .98), calc(var(--i) * var(--i) * var(--w) * .02))
-    rotate(calc(var(--i) * 3.4deg));
+    translate(calc(var(--i) * var(--w) * .98), calc(var(--i) * var(--i) * var(--w) * .016))
+    rotate(calc(var(--i) * 3deg));
 }
 .slot.live { z-index: 2; }
 .slot:hover, .slot:focus-within { z-index: 3; }
@@ -91,6 +91,7 @@ h1 svg { position: absolute; left: 0; top: 0; width: 100px; height: 100px; trans
 .face.green { background: #0a6b45; color: #fff; }
 .face.sky { background: #7ccbf0; }
 .face.orange { background: #ff8a1f; }
+.face.lilac { background: #c9b8ff; }
 .face.dark { background: var(--ink); color: #fff; }
 .face.red { background: var(--red); color: #fff; }
 .red .play { background: #fff; color: var(--ink); }
@@ -119,7 +120,7 @@ h1 svg { position: absolute; left: 0; top: 0; width: 100px; height: 100px; trans
 .scales .pattern { background-image: radial-gradient(circle at 50% 100%, #eb2a14 22%, #fff 23% 44%, #2436ff 45% 68%, #0000 69%); background-size: 33.34% 16.67%; }
 
 /* Phones and narrow windows: the hand becomes a row you swipe. */
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   :root { --w: min(60vw, 36svh); }
   header { flex-direction: column; align-items: flex-start; }
   form { width: 100%; flex-wrap: wrap; }
@@ -135,6 +136,9 @@ h1 svg { position: absolute; left: 0; top: 0; width: 100px; height: 100px; trans
   .live .lift { transform: none; }
   @keyframes deal { from { transform: translateX(110vw) rotate(40deg); } }
 }
+
+/* Nine cards across a small window: no room for the button, and the whole card is a link. */
+@media (min-width: 961px) and (max-width: 1280px) { .play { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   .lift { animation: none; }
