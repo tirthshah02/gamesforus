@@ -1,0 +1,587 @@
+# Fridge Art words, one per line. Add more anywhere; `npm test` checks for repeats and length.
+cat
+dog
+cow
+pig
+duck
+lion
+tiger
+elephant
+giraffe
+monkey
+snake
+spider
+butterfly
+bee
+ant
+snail
+octopus
+shark
+whale
+dolphin
+crab
+jellyfish
+starfish
+penguin
+owl
+parrot
+peacock
+flamingo
+ostrich
+eagle
+bat
+rabbit
+mouse
+squirrel
+hedgehog
+fox
+bear
+panda
+koala
+kangaroo
+camel
+horse
+zebra
+rhino
+hippo
+crocodile
+turtle
+frog
+dinosaur
+unicorn
+dragon
+mermaid
+goat
+sheep
+chicken
+caterpillar
+ladybird
+scorpion
+seahorse
+swan
+apple
+banana
+mango
+pineapple
+watermelon
+grapes
+strawberry
+cherry
+lemon
+coconut
+carrot
+potato
+onion
+tomato
+corn
+mushroom
+chilli
+broccoli
+garlic
+pumpkin
+avocado
+bread
+toast
+cheese
+egg
+pizza
+burger
+hot dog
+sandwich
+chips
+popcorn
+noodles
+spaghetti
+sushi
+taco
+samosa
+biryani
+dosa
+soup
+salad
+ice cream
+cake
+cupcake
+doughnut
+biscuit
+chocolate
+lollipop
+pancake
+honey
+milk
+coffee
+tea bag
+milkshake
+juice box
+ice cube
+birthday cake
+fried egg
+lunch box
+chewing gum
+candyfloss
+sun
+moon
+star
+cloud
+rain
+rainbow
+lightning
+snowflake
+snowman
+tornado
+volcano
+mountain
+river
+waterfall
+island
+beach
+desert
+forest
+cave
+tree
+palm tree
+cactus
+sunflower
+rose
+leaf
+grass
+mud
+puddle
+wave
+earthquake
+sunset
+planet
+comet
+black hole
+campfire
+iceberg
+full moon
+bird nest
+spider web
+beehive
+house
+castle
+igloo
+tent
+lighthouse
+windmill
+bridge
+pyramid
+skyscraper
+temple
+hospital
+school
+library
+museum
+cinema
+airport
+train station
+petrol station
+swimming pool
+playground
+farm
+zoo
+prison
+lift
+stairs
+escalator
+chimney
+balcony
+garden
+fence
+door
+window
+roof
+treehouse
+haunted house
+bus stop
+car park
+sandcastle
+graveyard
+Taj Mahal
+Eiffel Tower
+car
+bus
+train
+lorry
+tractor
+bicycle
+motorbike
+scooter
+auto rickshaw
+helicopter
+aeroplane
+rocket
+hot air balloon
+boat
+sailing boat
+submarine
+pirate ship
+ambulance
+fire engine
+police car
+skateboard
+roller skates
+sledge
+cable car
+traffic light
+wheel
+seat belt
+traffic jam
+flat tyre
+parachute
+spaceship
+shopping trolley
+wheelchair
+pram
+chair
+table
+sofa
+bed
+pillow
+blanket
+lamp
+candle
+clock
+alarm clock
+mirror
+wardrobe
+bookshelf
+television
+remote control
+fridge
+oven
+microwave
+toaster
+kettle
+frying pan
+washing machine
+vacuum cleaner
+broom
+bucket
+bath
+shower
+toilet
+toilet roll
+toothbrush
+toothpaste
+soap
+towel
+comb
+hairdryer
+tap
+plug
+light bulb
+fan
+key
+doorbell
+bin
+curtain
+carpet
+photo frame
+ladder
+hammer
+nail
+screwdriver
+saw
+spanner
+paintbrush
+umbrella
+scissors
+needle
+button
+spoon
+fork
+chopsticks
+teapot
+bottle
+straw
+wine glass
+clothes peg
+coat hanger
+washing line
+iron
+matchstick
+magnet
+hat
+crown
+helmet
+glasses
+sunglasses
+scarf
+gloves
+socks
+shoe
+high heels
+flip flops
+boots
+dress
+skirt
+jeans
+shorts
+T-shirt
+tie
+bow tie
+belt
+pocket
+zip
+ring
+necklace
+earring
+watch
+handbag
+backpack
+suitcase
+wallet
+perfume
+lipstick
+swimsuit
+pyjamas
+raincoat
+sari
+turban
+apron
+phone
+laptop
+keyboard
+headphones
+camera
+printer
+calculator
+robot
+battery
+satellite
+microphone
+speaker
+radio
+telescope
+microscope
+binoculars
+torch
+drone
+game controller
+selfie stick
+computer mouse
+charger
+password
+email
+wifi
+eye
+ear
+nose
+mouth
+tooth
+tongue
+hand
+foot
+finger
+thumb
+knee
+elbow
+beard
+moustache
+eyebrow
+ponytail
+brain
+heart
+bone
+skeleton
+skull
+muscle
+belly button
+freckles
+footprint
+fingerprint
+shadow
+tattoo
+doctor
+dentist
+nurse
+chef
+waiter
+teacher
+farmer
+firefighter
+police officer
+pilot
+astronaut
+scientist
+artist
+singer
+dancer
+clown
+magician
+king
+queen
+knight
+pirate
+ninja
+cowboy
+wizard
+witch
+vampire
+zombie
+ghost
+alien
+angel
+superhero
+baby
+grandma
+twins
+bride
+thief
+hairdresser
+postman
+judge
+Santa Claus
+Batman
+scarecrow
+football
+cricket bat
+tennis racket
+basketball
+golf
+bowling
+boxing
+archery
+darts
+chess
+snooker
+table tennis
+badminton
+surfing
+skiing
+ice skating
+weightlifting
+yoga
+karate
+fishing
+trophy
+medal
+whistle
+trampoline
+seesaw
+swing
+slide
+kite
+yo-yo
+balloon
+teddy bear
+doll
+jigsaw
+dice
+playing cards
+spinning top
+skipping rope
+Rubik's cube
+bubbles
+water fight
+goalkeeper
+finish line
+tug of war
+hopscotch
+roller coaster
+bouncy castle
+Ferris wheel
+guitar
+piano
+violin
+drum
+trumpet
+flute
+tabla
+harp
+disco ball
+music note
+book
+pencil
+rubber
+ruler
+crayon
+paint
+newspaper
+envelope
+stamp
+map
+compass
+globe
+calendar
+flag
+present
+treasure chest
+coin
+money
+piggy bank
+shopping bag
+ticket
+anchor
+telephone box
+sword
+shield
+bow and arrow
+cannon
+bomb
+fireworks
+lantern
+crystal ball
+magic wand
+magic carpet
+genie
+handcuffs
+wishing well
+time machine
+message in a bottle
+diya
+rangoli
+sleeping
+snoring
+crying
+laughing
+sneezing
+dancing
+swimming
+running
+jumping
+climbing
+cooking
+singing
+reading
+shouting
+whispering
+hugging
+kissing
+proposing
+driving
+daydreaming
+sunbathing
+gardening
+camping
+shopping
+hide and seek
+pillow fight
+sleepwalking
+brain freeze
+bad hair day
+sunburn
+hiccups
+hangover
+nightmare
+first date
+wedding
+honeymoon
+birthday party
+picnic
+barbecue
+sleepover
+road trip
+movie night
+breakfast in bed
+love letter
+broken heart
+third wheel
+long queue
+power cut
+lost luggage
+group photo
+snowball fight
+karaoke

@@ -69,6 +69,9 @@
     }
   });
 
+  // Fast messages that skip the whole-room update, such as pen strokes.
+  socket.on('live', m => { const ui = window.GameUIs[GAME_ID]; if (ui.live) ui.live(m); });
+
   function renderWaiting(r) {
     show('waiting');
     const link = location.origin + roomUrl(r.code);
@@ -80,7 +83,7 @@
     const copyCode = () => copyText(r.code, 'Code copied');
     // A game can draw its own waiting room.
     const ui = window.GameUIs[r.gameId];
-    if (ui.renderWaiting) { ui.renderWaiting($('waiting'), r, { link, copy, copyCode, start: () => call('start') }); return; }
+    if (ui.renderWaiting) { ui.renderWaiting($('waiting'), r, { link, copy, copyCode, start: opts => call('start', opts instanceof Event ? undefined : opts) }); return; }
     $('waiting').innerHTML = `
       <h1>${r.gameName}</h1>
       <p>Send this link to play together:</p>
@@ -98,6 +101,7 @@
 
   window.App = {
     rematch: () => call('rematch'),
+    live: m => new Promise(res => { if (socket.connected) socket.emit('live', m, res); else res({ ok: false }); }),
     refresh: () => room && enterRoom(room.code),
   };
 
@@ -118,6 +122,9 @@
 
   // Re-attach to the room after a reconnect (wifi blip, server restart, phone sleep).
   socket.on('connect', () => {
-    if (room) enterRoom(room.code); else boot();
+    if (!room) { boot(); return; }
+    const ui = window.GameUIs[GAME_ID];
+    if (ui.reconnect) ui.reconnect();
+    enterRoom(room.code);
   });
 })();

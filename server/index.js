@@ -1,5 +1,7 @@
 // gamesforus server: rooms + realtime play over socket.io.
 // Each game module (server/games/*.js) exposes createGame / act / viewFor.
+// Optional: deadline + tick (a game with a clock), live (fast messages that skip
+// the whole-room update, such as pen strokes), presence (who is connected).
 
 const path = require('path');
 const http = require('http');
@@ -14,6 +16,8 @@ const GAMES = {
   tiles: require('./games/tiles'),
   suspect: require('./games/suspect'),
   sweetspot: require('./games/sweetspot'),
+  fridge: require('./games/fridge'),
+  ballpark: require('./games/ballpark'),
 };
 
 const app = express();
@@ -58,7 +62,24 @@ function publicRoom(room, playerId) {
   };
 }
 
+// Games with a clock say when they next need waking. The clock stops while
+// nobody is connected, and catches up when someone returns.
+function schedule(room) {
+  clearTimeout(room.timer);
+  const game = GAMES[room.gameId];
+  if (!room.state || !game.deadline || room.players.every(p => p.sockets.size === 0)) return;
+  const at = game.deadline(room.state);
+  if (at == null) return;
+  room.timer = setTimeout(() => {
+    game.tick(room.state);
+    broadcast(room);
+  }, Math.max(0, at - Date.now()));
+}
+
 function broadcast(room) {
+  const game = GAMES[room.gameId];
+  if (room.state && game.presence) game.presence(room.state, room.players.filter(p => p.sockets.size > 0).map(p => p.id));
+  schedule(room);
   for (const p of room.players) {
     for (const sid of p.sockets) io.to(sid).emit('room', publicRoom(room, p.id));
   }
@@ -109,13 +130,13 @@ io.on('connection', socket => {
     return { code: room.code, token: player.id };
   }));
 
-  socket.on('start', handle(() => {
+  socket.on('start', handle((options) => {
     if (!current) throw new Error('Not in a room');
     const { room, player } = current;
     const game = GAMES[room.gameId];
     if (player.id !== room.hostId) throw new Error('Only the host can start');
     if (room.players.length < game.minPlayers) throw new Error(`Need at least ${game.minPlayers} players`);
-    room.state = game.createGame(room.players.map(p => ({ id: p.id, name: p.name })));
+    room.state = game.createGame(room.players.map(p => ({ id: p.id, name: p.name })), options);
     game.act(room.state, player.id, { type: 'deal' });
     broadcast(room);
   }));
@@ -126,6 +147,19 @@ io.on('connection', socket => {
     room.touched = Date.now();
     GAMES[room.gameId].act(room.state, player.id, action);
     broadcast(room);
+  }));
+
+  socket.on('live', handle((message) => {
+    if (!current || !current.room.state) throw new Error('No game in progress');
+    const { room, player } = current;
+    const game = GAMES[room.gameId];
+    if (!game.live) throw new Error('Unknown action');
+    const { reply, relay } = game.live(room.state, player.id, message);
+    if (relay) {
+      room.touched = Date.now();
+      for (const p of room.players) for (const sid of p.sockets) if (sid !== socket.id) io.to(sid).emit('live', relay);
+    }
+    return reply;
   }));
 
   socket.on('rematch', handle(() => {

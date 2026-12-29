@@ -26,9 +26,13 @@ The homepage (`/`) lists the games; each game has its own page at `/<id>/`. Open
 
 - **Prime Suspect**: a murder mystery on a grid, in the style of Murdoku. Everyone gives one true clue about where they were. Put one person in every row and column; the one alone in a room with the victim is the killer. Play one shared map together (or solo), or race with a map each. Cases are generated on the spot, 5×5 to 8×8, and only used if a solver reaches the single answer by elimination (`server/games/suspect-cases.js`), so there's no list of cases to top up.
 
+- **Fridge Art**: a draw-and-guess game in the style of skribbl.io. One player picks a word and draws it, live for everyone; the rest type guesses. A guess earns 20 to 100 points depending on how fast it was, and the artist earns the average of the guessers' points (so two players always share one score). Letters are given away as time runs down. At the end every drawing goes on the fridge, where it can be saved. The host sets turns, drawing time and their own words. Words are in `server/content/fridge.txt`. The server only passes on pen strokes; `public/games/fridge-paper.js` turns them into pixels itself, so fills look the same on every device.
+
+- **Ballpark**: everyone guesses the same hard-to-know number in secret, in the style of Fermi.gg. You score how many times off you were (half and double are both 2×), capped at 10× a question; lowest average over five questions wins. The guess box does sums (`60 × 24`, `1.5M`). Questions, answers and workings are in `server/content/ballpark.txt`; each browser remembers the ones it has had, so new rooms pick others first.
+
 ## Adding a game
 
-1. Create `server/games/<id>.js` exporting `id, name, minPlayers, maxPlayers, createGame, act, viewFor`.
+1. Create `server/games/<id>.js` exporting `id, name, minPlayers, maxPlayers, createGame, act, viewFor`. A game with a clock also exports `deadline` and `tick`; one with fast messages, such as pen strokes, exports `live`.
 2. Register it in `GAMES` in `server/index.js`.
 3. Create `public/games/<id>.js` defining `window.GameUIs[<id>].render(root, room, send)`.
 4. Copy `public/leastcount/index.html` to `public/<id>/index.html`, set `data-game="<id>"` on `<body>`, swap the title and the game script tag.
