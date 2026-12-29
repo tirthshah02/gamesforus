@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Same Word · Games for Us</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/games/samemind.css">
+</head>
+<body data-game="samemind">
+  <main id="app">
+    <section id="lobby" class="panel hidden">
+      <p class="back"><a href="/">&larr; All games</a></p>
+      <h1>Same Word</h1>
+      <p>Two of you write a word at the same time. Different words? Each of you thinks of a word that links the two, and you go again until you both write the same word.</p>
+      <label>Your name <input id="name" maxlength="20" autocomplete="nickname"></label>
+      <div id="gameList" class="game-list"></div>
+      <hr>
+      <h2>Join a room</h2>
+      <form id="joinForm" class="row">
+        <input id="joinCode" placeholder="CODE" maxlength="4" autocapitalize="characters">
+        <button>Join</button>
+      </form>
+      <p id="lobbyError" class="error"></p>
+    </section>
+
+    <section id="waiting" class="panel hidden"></section>
+    <section id="game" class="hidden"></section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/games/samemind.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

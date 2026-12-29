@@ -16,6 +16,8 @@ The homepage (`/`) lists the games; each game has its own page at `/<id>/`. Open
 
 - **Least Score**: you're dealt 5 cards. On your turn, throw something, then pick up the top of the deck or one of the cards the last player threw. You can declare whenever you like. You can throw a single card, a pair, four of a kind, a same-suit run of 3 or 5 (ace counts low), or a flush of 5. If your count is the lowest at the table (ties count for you), everyone else gains their count minus yours. If someone is lower, you gain 20 plus the difference between your count and the lowest. Anyone who reaches 100 is out. A = 1, J/Q/K = 10. All of these numbers are in `DEFAULT_OPTIONS` in `server/games/leastcount.js`.
 
+- **Same Word**: everyone writes a word at the same time, then the words are revealed. If they differ, each player thinks of a word that links the words just shown, and you go again until everyone writes the same word. A word that's already been said can't be used again. Matching ignores case, spaces, hyphens, accents and a plural "s" (`T-Shirt` = `tshirt`, `ball` = `balls`).
+
 ## Adding a game
 
 1. Create `server/games/<id>.js` exporting `id, name, minPlayers, maxPlayers, createGame, act, viewFor`.

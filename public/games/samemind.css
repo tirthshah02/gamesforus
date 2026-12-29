@@ -1,0 +1,14 @@
+/* Same Word */
+.sw-round { font-weight: bold; margin-bottom: 4px; }
+.sw-hint { margin: 4px 0 10px; color: #555; }
+.sw-words { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 1.6em; font-weight: bold; margin: 8px 0 18px; }
+.sw-words i { font-style: normal; color: #999; font-weight: normal; }
+.sw-form input { font: inherit; font-size: 1.1em; padding: 4px 6px; }
+.sw-btn { font: inherit; padding: 3px 14px; }
+.sw-mine { margin: 8px 0; }
+.sw-status { margin-top: 14px; }
+.sw-big { font-size: 2em; font-weight: bold; margin: 12px 0 4px; }
+.sw-win p { margin-top: 4px; }
+.sw-table { min-width: 0; }
+.sw-table td, .sw-table th { width: auto !important; padding: 3px 10px; }
+.sw-table td:first-child { color: #777; }
