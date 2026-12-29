@@ -1,14 +1,180 @@
-/* Same Word */
-.sw-round { font-weight: bold; margin-bottom: 4px; }
-.sw-hint { margin: 4px 0 10px; color: #555; }
-.sw-words { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 1.6em; font-weight: bold; margin: 8px 0 18px; }
-.sw-words i { font-style: normal; color: #999; font-weight: normal; }
-.sw-form input { font: inherit; font-size: 1.1em; padding: 4px 6px; }
-.sw-btn { font: inherit; padding: 3px 14px; }
-.sw-mine { margin: 8px 0; }
-.sw-status { margin-top: 14px; }
-.sw-big { font-size: 2em; font-weight: bold; margin: 12px 0 4px; }
-.sw-win p { margin-top: 4px; }
-.sw-table { min-width: 0; }
-.sw-table td, .sw-table th { width: auto !important; padding: 3px 10px; }
-.sw-table td:first-child { color: #777; }
+/* Same Word: two circles, and the word that goes where they overlap.
+   --d is a circle's diameter; --g is how far apart the centres are, in diameters.
+   Animating --g alone moves the circles, the overlap and the text together. */
+@property --g { syntax: '<number>'; inherits: true; initial-value: .6; }
+:root {
+  --yellow: #ffbe0b; --blue: #2436ff; --red: #e02410; --ink: #1d0b2e;
+  --stage: max(330px, calc(100svh - 215px));
+  --slide: cubic-bezier(.3, 1.25, .5, 1);
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--yellow); }
+body {
+  background: var(--yellow); color: var(--ink); overflow-x: clip;
+  font: 600 17px/1.3 "Baloo 2", "Baloo Bhai 2", "Arial Rounded MT Bold", sans-serif;
+}
+.hidden { display: none !important; }
+:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+a { color: inherit; text-underline-offset: 3px; }
+button, input { font: inherit; color: var(--ink); height: 48px; border: 0; border-radius: 24px; min-width: 0; }
+button { background: var(--ink); color: #fff; padding: 2px 22px 0; font-weight: 800; cursor: pointer; white-space: nowrap; }
+button:hover:not(:disabled) { background: #fff; color: var(--ink); }
+button:disabled { opacity: .45; cursor: default; }
+input { background: #fff; padding: 2px 14px 0; text-align: center; font-weight: 800; }
+input::placeholder { color: #7b7083; }
+
+.screen { min-height: 100svh; display: flex; flex-direction: column; }
+.bar { position: relative; padding: 14px 24px 0; text-align: center; }
+.bar > a { position: absolute; left: 24px; top: 18px; }
+.bar > .round { position: absolute; right: 24px; top: 18px; }
+.prompt { font-size: clamp(28px, 3.4vw, 46px); font-weight: 800; line-height: 1.1; text-wrap: balance; padding: 0 130px; }
+.sub { max-width: 46ch; margin: 2px auto 0; text-wrap: balance; }
+
+/* The circles */
+.stage { flex: 1; display: grid; place-items: center; padding: 14px 0; }
+.venn {
+  --d: min(var(--stage), 58vw); --g: .6; --k: 1;
+  position: relative; width: 100%; height: var(--d);
+  transition: --g .75s var(--slide), scale .5s ease-out;
+}
+.c, .lens {
+  position: absolute; left: 50%; top: 50%; width: var(--d); height: var(--d);
+  margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); border-radius: 50%;
+  --cy: 0;
+  transform: translate(calc(var(--cx) * var(--g) * var(--d)), calc(var(--cy) * var(--g) * var(--d)));
+}
+.c { background: var(--bg); color: var(--fg, var(--ink)); }
+.c0 { --bg: var(--blue); --fg: #fff; }
+.c1 { --bg: #fff; }
+.c2 { --bg: #ffb0d8; }
+.c3 { --bg: var(--ink); --fg: #fff; }
+.c4 { --bg: #19c08a; }
+.c5 { --bg: #ff8a3d; }
+/* The overlap: a red copy of circle two, clipped by circle one. */
+.lens { overflow: hidden; pointer-events: none; }
+.lens::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--red);
+  transform: translate(calc(var(--cx) * -2 * var(--g) * var(--d)), calc(var(--cy) * -2 * var(--g) * var(--d)));
+}
+/* Text sits in the part of its circle that doesn't overlap. */
+.txt {
+  position: absolute; left: 50%; top: 50%; width: calc(var(--d) * .5);
+  display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
+  transform: translate(-50%, -50%)
+    translate(calc(var(--cx) * max(0, 1 - var(--g)) * var(--k) * var(--d)), calc(var(--cy) * max(0, 1 - var(--g)) * var(--k) * var(--d)));
+}
+.txt h2 { font-size: clamp(24px, calc(var(--d) * .07), 44px); font-weight: 800; line-height: 1.05; }
+.mid {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: calc(var(--d) * .32); color: #fff;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
+}
+.mid input { width: 100%; }
+
+/* Lobby and waiting room */
+.c0 .txt button:hover:not(:disabled) { background: var(--yellow); }
+.c1 .txt button:hover:not(:disabled) { background: var(--blue); color: #fff; }
+#joinForm { display: flex; gap: 8px; width: 100%; justify-content: center; }
+#joinCode { width: 104px; box-shadow: inset 0 0 0 3px var(--ink); text-transform: uppercase; }
+#lobbyError { min-height: 48px; padding: 0 16px 20px; text-align: center; font-weight: 800; }
+.names { list-style: none; padding: 0; font-size: clamp(22px, calc(var(--d) * .07), 42px); font-weight: 800; line-height: 1.1; overflow-wrap: anywhere; }
+.code { font-size: clamp(34px, calc(var(--d) * .13), 84px); font-weight: 800; line-height: 1; letter-spacing: .04em; }
+
+/* Playing */
+.who { font-size: clamp(15px, calc(var(--d) * .032), 21px); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.word { width: 100%; max-height: calc(var(--d) * .36); font-weight: 800; line-height: 1; overflow-wrap: normal; text-wrap: balance; }
+/* Before the first reveal the name takes the word's place. */
+.blank .word { display: none; }
+.blank .who { font-size: clamp(22px, calc(var(--d) * .08), 48px); font-weight: 800; line-height: 1.15; }
+.nb { white-space: nowrap; }
+.state { padding: 4px 12px 2px; border-radius: 20px; font-size: 15px; line-height: 1.3; }
+.ready .state { background: var(--fg, var(--ink)); color: var(--bg); animation: pop .35s var(--slide); }
+@keyframes pop { from { scale: .4; } }
+#guess { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+#guess input { height: 58px; border-radius: 29px; }
+.locked { width: 100%; text-align: center; }
+.locked .word { max-height: calc(var(--d) * .3); }
+.link { background: none; text-decoration: underline; text-underline-offset: 3px; height: 40px; font-weight: 600; }
+.c .link { color: inherit; }
+.mid .link:hover { background: none !important; color: var(--yellow) !important; }
+
+/* Reveal: the circles part, then both words land at once. */
+.reveal { --g: 1.04; scale: .82; }
+.reveal .mid { visibility: hidden; }
+.reveal .state { visibility: hidden; }
+.reveal .word { animation: land .45s .55s var(--slide) backwards; }
+@keyframes land { from { scale: 0; } }
+
+/* Match: two circles become one. */
+.won { --g: 0; }
+.won .txt { visibility: hidden; }
+.won .mid { width: calc(var(--d) * .7); animation: land .5s .4s var(--slide) backwards; }
+.won .mid p { text-wrap: balance; }
+.won .mid button { margin-top: 8px; }
+.won::before, .won::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: var(--d); height: var(--d);
+  margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); border-radius: 50%; background: var(--blue);
+  animation: ripple 1.3s .35s ease-out both; pointer-events: none;
+}
+.won::after { background: #fff; animation-delay: .55s; z-index: -1; }
+.won::before { z-index: -1; }
+.venn { z-index: 0; }
+@keyframes ripple { from { scale: .9; opacity: 1; } to { scale: 3; opacity: 0; } }
+
+/* Three or more: a ring of circles around a red one. */
+.many { --d: calc(var(--s) * var(--size)); --s: min(var(--stage), 96vw); height: var(--s); --k: .3; }
+.many .txt { width: calc(var(--d) * .56); gap: 2px; }
+.many .word { max-height: calc(var(--d) * .4); }
+.many .lens { display: none; }
+.many .mid { width: max(150px, calc(var(--s) * .38)); aspect-ratio: 1; border-radius: 50%; background: var(--red); justify-content: center; padding: 0 max(12px, 4%); }
+.many .state { font-size: 13px; padding: 2px 8px 0; }
+.many.reveal { --g: .68; scale: .92; }
+.many.won .mid { width: calc(var(--s) * .72); padding: 7%; }
+
+/* Every pair so far */
+.trail { list-style: none; padding: 0 20px 22px; min-height: 60px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; }
+.trail li { display: flex; align-items: center; }
+.trail span { padding: 4px 16px 2px; border-radius: 20px; font-size: 16px; background: var(--bg); color: var(--fg, var(--ink)); overflow-wrap: anywhere; }
+.trail span + span { margin-left: -7px; }
+.trail .hit span { background: var(--red); color: #fff; }
+
+.toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 9;
+  background: var(--ink); color: #fff; padding: 10px 20px 8px; border-radius: 24px;
+  width: max-content; max-width: calc(100% - 32px); text-align: center;
+}
+
+/* Portrait: stack the circles, so the overlap is wide enough to type in. */
+@media (max-aspect-ratio: 1/1) {
+  :root { --stage: max(400px, calc(100svh - 190px)); }
+  .bar { padding: 48px 16px 0; }
+  .bar > a { left: 16px; top: 12px; }
+  .bar > .round { right: 16px; top: 12px; }
+  .prompt { padding: 0; }
+  .sub { font-size: 15px; }
+  .venn:not(.many) { --d: min(calc(var(--stage) / 1.64), 94vw); --g: .64; height: calc(var(--d) * 1.64); }
+  .venn:not(.many) :is(.c, .lens) { --cy: var(--cx) !important; }
+  .venn:not(.many) :is(.c, .lens) {
+    transform: translateY(calc(var(--cy) * var(--g) * var(--d)));
+  }
+  .venn:not(.many) .lens::before { transform: translateY(calc(var(--g) * var(--d))); }
+  .venn:not(.many) .txt {
+    width: calc(var(--d) * .72); gap: 3px;
+    transform: translate(-50%, -50%) translateY(calc(var(--cy) * max(0, 1 - var(--g)) * var(--d)));
+  }
+  .venn:not(.many) .word { max-height: calc(var(--d) * .27); }
+  .venn:not(.many):not(.won) .mid { width: calc(var(--d) * .62); gap: 2px; }
+  #lobby .venn:not(.many) .mid { width: calc(var(--d) * .46); }
+  .venn:not(.many) #guess { flex-direction: row; gap: 6px; }
+  .venn:not(.many) #guess input { height: 48px; flex: 1; }
+  .venn:not(.many) #guess button { padding: 2px 15px 0; }
+  .venn:not(.many):not(.won) .locked .word { max-height: calc(var(--d) * .14); }
+  .venn.reveal:not(.many) { --g: 1.02; scale: .8; }
+  .venn.won:not(.many) { --g: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .venn { transition: none; }
+  .venn *, .venn::before, .venn::after { animation: none !important; }
+  .won::before, .won::after { display: none; }
+}

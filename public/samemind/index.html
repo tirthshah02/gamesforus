@@ -3,32 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffbe0b">
   <title>Same Word · Games for Us</title>
-  <link rel="stylesheet" href="/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Baloo+Bhai+2:wght@600;800&display=swap">
   <link rel="stylesheet" href="/games/samemind.css">
 </head>
 <body data-game="samemind">
   <main id="app">
-    <section id="lobby" class="panel hidden">
-      <p class="back"><a href="/">&larr; All games</a></p>
-      <h1>Same Word</h1>
-      <p>Two of you write a word at the same time. Different words? Each of you thinks of a word that links the two, and you go again until you both write the same word.</p>
-      <label>Your name <input id="name" maxlength="20" autocomplete="nickname"></label>
-      <div id="gameList" class="game-list"></div>
-      <hr>
-      <h2>Join a room</h2>
-      <form id="joinForm" class="row">
-        <input id="joinCode" placeholder="CODE" maxlength="4" autocapitalize="characters">
-        <button>Join</button>
-      </form>
-      <p id="lobbyError" class="error"></p>
+    <section id="lobby" class="screen hidden">
+      <header class="bar">
+        <a href="/">&larr; All games</a>
+        <h1 class="prompt">Same Word</h1>
+        <p class="sub">Write a word each. Find the word that links them. Repeat until you both write the same one.</p>
+      </header>
+      <div class="stage">
+        <div class="venn">
+          <div class="c c0" style="--cx:-.5"><div class="txt">
+            <h2>Start a room</h2>
+            <div id="gameList"></div>
+          </div></div>
+          <div class="c c1" style="--cx:.5"><div class="txt">
+            <h2>Join a room</h2>
+            <form id="joinForm">
+              <input id="joinCode" aria-label="Room code" placeholder="CODE" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false">
+              <button>Join</button>
+            </form>
+          </div></div>
+          <div class="lens" style="--cx:-.5"></div>
+          <div class="mid"><label for="name">Your name</label><input id="name" maxlength="20" autocomplete="nickname"></div>
+        </div>
+      </div>
+      <p id="lobbyError" role="alert"></p>
     </section>
-
-    <section id="waiting" class="panel hidden"></section>
-    <section id="game" class="hidden"></section>
+    <section id="waiting" class="screen hidden"></section>
+    <section id="game" class="screen hidden"></section>
   </main>
-
-  <div id="toast" class="toast hidden"></div>
+  <div id="toast" class="toast hidden" role="status"></div>
 
   <script src="/socket.io/socket.io.js"></script>
   <script src="/games/samemind.js"></script>

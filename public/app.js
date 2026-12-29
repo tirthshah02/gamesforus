@@ -73,6 +73,10 @@
     show('waiting');
     const link = location.origin + roomUrl(r.code);
     const isHost = r.hostId === r.me;
+    const copy = () => { navigator.clipboard.writeText(link); toast('Link copied'); };
+    // A game can draw its own waiting room.
+    const ui = window.GameUIs[r.gameId];
+    if (ui.renderWaiting) { ui.renderWaiting($('waiting'), r, { link, copy, start: () => call('start') }); return; }
     $('waiting').innerHTML = `
       <h1>${r.gameName}</h1>
       <p>Send this link to play together:</p>
@@ -81,7 +85,7 @@
       <ul class="players">${r.players.map(p =>
         `<li>${p.name.replace(/</g, '&lt;')}${p.id === r.hostId ? ' <small>(host)</small>' : ''}${p.online ? '' : ' <small>(offline)</small>'}</li>`).join('')}</ul>
       ${isHost ? '<button id="start">Start game</button>' : '<p>Waiting for the host to start…</p>'}`;
-    $('copy').onclick = () => { navigator.clipboard.writeText(link); toast('Link copied'); };
+    $('copy').onclick = copy;
     if (isHost) $('start').onclick = () => call('start');
   }
 
