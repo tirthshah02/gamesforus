@@ -24,7 +24,7 @@ The homepage (`/`) lists the games; each game has its own page at `/<id>/`. Open
 2. Register it in `GAMES` in `server/index.js`.
 3. Create `public/games/<id>.js` defining `window.GameUIs[<id>].render(root, room, send)`.
 4. Copy `public/leastcount/index.html` to `public/<id>/index.html`, set `data-game="<id>"` on `<body>`, swap the title and the game script tag.
-5. Replace a "Coming soon" tile in `public/index.html` with a link to `/<id>/`.
+5. In `public/index.html`, turn one of the face-down cards into a link to `/<id>/`, using the Least Score card as the pattern. Homepage styles and motion are in `public/home.css` and `public/home.js`; keep a new game's own look in its own stylesheet, as Same Word does.
 
 ## Notes
 

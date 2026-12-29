@@ -3,24 +3,92 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffb0d8">
   <title>Games for Us</title>
-  <link rel="stylesheet" href="/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&display=swap">
+  <link rel="stylesheet" href="/home.css">
 </head>
 <body>
-  <main class="home">
-    <h1>Games for Us</h1>
-    <p class="tagline">Pick a game, make a room, send the link.</p>
-    <div class="home-games">
-      <a class="home-game" href="/leastcount/">
-        <strong>Least Score</strong>
-        <span>Card game · 2+ players. Keep your count lowest and declare at the right moment.</span>
-      </a>
-      <div class="home-game soon"><strong>Coming soon</strong><span>Another game is on the way.</span></div>
-      <div class="home-game soon"><strong>Coming soon</strong><span>Another game is on the way.</span></div>
-      <div class="home-game soon"><strong>Coming soon</strong><span>Another game is on the way.</span></div>
-      <div class="home-game soon"><strong>Coming soon</strong><span>Another game is on the way.</span></div>
-      <div class="home-game soon"><strong>Coming soon</strong><span>Another game is on the way.</span></div>
-    </div>
+  <header>
+    <p>Pick a card. Send the link. Play.</p>
+    <form action="/" id="join">
+      <label for="code">Got a room code?</label>
+      <input id="code" name="room" maxlength="4" minlength="4" required placeholder="ABCD" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <button>Join</button>
+      <span id="joinError" role="alert"></span>
+    </form>
+  </header>
+  <main>
+    <h1 id="title" aria-label="Games for us">
+      <span class="line" aria-hidden="true">Games</span>
+      <span class="line" aria-hidden="true">for&#9829;us</span>
+    </h1>
+    <ul class="hand" aria-label="Games">
+      <li class="slot live" style="--i:-.6;--d:5">
+        <a class="lift" href="/leastcount/" aria-label="Play Least Score, a card game for 2 to 8 players">
+          <span class="card">
+            <span class="side face">
+              <svg viewBox="0 0 200 128" aria-hidden="true">
+                <g fill="#1d0b2e"><rect x="0" y="0" width="34" height="128" rx="6"/><rect x="41.5" y="24" width="34" height="104" rx="6"/><rect x="83" y="48" width="34" height="80" rx="6"/><rect x="124.5" y="70" width="34" height="58" rx="6"/></g>
+                <rect x="166" y="90" width="34" height="38" rx="6" fill="#eb2a14"/>
+                <path fill="#fff" d="M183 118c-7-5-10-8-10-12a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 12z"/>
+              </svg>
+              <span class="name">Least<br>Score</span>
+              <span class="foot"><span>2&ndash;8 players</span><span class="play">Play</span></span>
+            </span>
+          </span>
+        </a>
+      </li>
+      <li class="slot live" style="--i:.6;--d:6">
+        <a class="lift" href="/samemind/" aria-label="Play Same Word, a word game for 2 to 6 players">
+          <span class="card">
+            <span class="side face yellow">
+              <svg viewBox="0 0 200 128" aria-hidden="true">
+                <circle cx="64" cy="64" r="64" fill="#2436ff"/><circle cx="136" cy="64" r="64" fill="#fff"/>
+                <path fill="#eb2a14" d="M100 11.1a64 64 0 0 1 0 105.8a64 64 0 0 1 0-105.8z"/>
+              </svg>
+              <span class="name">Same<br>Word</span>
+              <span class="foot"><span>2&ndash;6 players</span><span class="play">Play</span></span>
+            </span>
+          </span>
+        </a>
+      </li>
+      <li class="slot" style="--i:-2.5;--d:1">
+        <button class="lift flip checker" type="button" aria-pressed="false" aria-label="Game 3, face down. Turn over">
+          <span class="card">
+            <span class="side back"><span class="pattern"></span></span>
+            <span class="side front"><span class="rank">3</span><span class="soon">Still being made</span></span>
+          </span>
+        </button>
+      </li>
+      <li class="slot" style="--i:-1.5;--d:2">
+        <button class="lift flip rings" type="button" aria-pressed="false" aria-label="Game 4, face down. Turn over">
+          <span class="card">
+            <span class="side back"><span class="pattern"></span></span>
+            <span class="side front"><span class="rank">4</span><span class="soon">Still being made</span></span>
+          </span>
+        </button>
+      </li>
+      <li class="slot" style="--i:1.5;--d:4">
+        <button class="lift flip dots" type="button" aria-pressed="false" aria-label="Game 5, face down. Turn over">
+          <span class="card">
+            <span class="side back"><span class="pattern"></span></span>
+            <span class="side front"><span class="rank">5</span><span class="soon">Still being made</span></span>
+          </span>
+        </button>
+      </li>
+      <li class="slot" style="--i:2.5;--d:5">
+        <button class="lift flip scales" type="button" aria-pressed="false" aria-label="Game 6, face down. Turn over">
+          <span class="card">
+            <span class="side back"><span class="pattern"></span></span>
+            <span class="side front"><span class="rank">6</span><span class="soon">Still being made</span></span>
+          </span>
+        </button>
+      </li>
+    </ul>
   </main>
+  <script src="/home.js"></script>
 </body>
 </html>

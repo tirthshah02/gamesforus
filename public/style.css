@@ -105,17 +105,4 @@ button.card { cursor: pointer; }
   .ls-score { min-width: 0; width: 100%; font-size: 14px; }
 }
 
-/* Homepage */
 .back { margin: 0 0 4px; font-size: 14px; }
-.home h1 { font-size: 1.5em; margin-bottom: 4px; }
-.home .tagline { margin-top: 0; color: #555; }
-.home-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-top: 20px; }
-.home-game {
-  display: block; padding: 14px; border: 1px solid var(--border); border-radius: 6px;
-  color: inherit; text-decoration: none; min-height: 96px;
-}
-a.home-game:hover { border-color: #888; background: #fafafa; }
-.home-game strong { display: block; font-size: 1.05em; margin-bottom: 4px; }
-.home-game span { font-size: 14px; color: #555; }
-.home-game.soon { border-style: dashed; color: #999; }
-.home-game.soon span { color: #aaa; }
