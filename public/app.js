@@ -1,4 +1,4 @@
-// Lobby, rooms and routing. A room lives at /?room=CODE so you can just send the link.
+// Lobby, rooms and routing for one game page. A room lives at /<gameId>/?room=CODE so you can just send the link.
 (() => {
   const socket = io();
   const $ = id => document.getElementById(id);
@@ -7,6 +7,9 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch {} },
   };
   let room = null;
+  const GAME_ID = document.body.dataset.game;
+  const BASE = `/${GAME_ID}/`;
+  const roomUrl = code => `${BASE}?room=${code}`;
 
   $('name').value = store.get('name') || '';
   $('name').addEventListener('input', e => store.set('name', e.target.value));
@@ -28,21 +31,21 @@
   async function enterRoom(code, extra = {}) {
     const token = store.get(`token:${code}`);
     const r = await call('join', { code, name: $('name').value, token, ...extra });
-    if (!r.ok) { $('lobbyError').textContent = r.error; history.replaceState(null, '', '/'); show('lobby'); return; }
+    if (!r.ok) { $('lobbyError').textContent = r.error; history.replaceState(null, '', BASE); show('lobby'); return; }
     store.set(`token:${r.code}`, r.token);
-    history.replaceState(null, '', `/?room=${r.code}`);
+    history.replaceState(null, '', roomUrl(r.code));
   }
 
   // Lobby
   fetch('/api/games').then(r => r.json()).then(games => {
     $('gameList').innerHTML = '';
-    for (const g of games) {
+    for (const g of games.filter(g => g.id === GAME_ID)) {
       const b = document.createElement('button');
       b.className = 'game-card';
       b.textContent = 'Create room';
       b.onclick = async () => {
         const r = await call('create', { name: $('name').value, gameId: g.id });
-        if (r.ok) { store.set(`token:${r.code}`, r.token); history.replaceState(null, '', `/?room=${r.code}`); }
+        if (r.ok) { store.set(`token:${r.code}`, r.token); history.replaceState(null, '', roomUrl(r.code)); }
       };
       $('gameList').append(b);
     }
@@ -55,6 +58,8 @@
 
   // Room updates from the server
   socket.on('room', r => {
+    // A link to another game's room: go to that game's page.
+    if (r.gameId !== GAME_ID) { location.replace(`/${r.gameId}/?room=${r.code}`); return; }
     room = r;
     document.title = r.gameName;
     if (!r.started) renderWaiting(r);
@@ -66,7 +71,7 @@
 
   function renderWaiting(r) {
     show('waiting');
-    const link = `${location.origin}/?room=${r.code}`;
+    const link = location.origin + roomUrl(r.code);
     const isHost = r.hostId === r.me;
     $('waiting').innerHTML = `
       <h1>${r.gameName}</h1>

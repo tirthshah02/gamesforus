@@ -10,7 +10,7 @@ npm run dev        # http://localhost:3000
 npm test
 ```
 
-Open it in two browser windows. Create a room in one and paste the room link into the other.
+The homepage (`/`) lists the games; each game has its own page at `/<id>/`. Open a game in two browser windows, create a room in one and paste the room link into the other.
 
 ## Games
 
@@ -20,7 +20,9 @@ Open it in two browser windows. Create a room in one and paste the room link int
 
 1. Create `server/games/<id>.js` exporting `id, name, minPlayers, maxPlayers, createGame, act, viewFor`.
 2. Register it in `GAMES` in `server/index.js`.
-3. Create `public/games/<id>.js` defining `window.GameUIs[<id>].render(root, room, send)`, and add a script tag for it in `public/index.html`.
+3. Create `public/games/<id>.js` defining `window.GameUIs[<id>].render(root, room, send)`.
+4. Copy `public/leastcount/index.html` to `public/<id>/index.html`, set `data-game="<id>"` on `<body>`, swap the title and the game script tag.
+5. Replace a "Coming soon" tile in `public/index.html` with a link to `/<id>/`.
 
 ## Notes
 

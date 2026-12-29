@@ -12,6 +12,12 @@ const GAMES = {
 };
 
 const app = express();
+// Old room links were /?room=CODE: send them to that room's game page.
+app.get('/', (req, res, next) => {
+  const room = req.query.room && rooms.get(String(req.query.room).toUpperCase());
+  if (!room) return next();
+  res.redirect(`/${room.gameId}/?room=${room.code}`);
+});
 app.use(express.static(path.join(__dirname, '..', 'public')));
 app.get('/api/games', (_req, res) => {
   res.json(Object.values(GAMES).map(g => ({ id: g.id, name: g.name, minPlayers: g.minPlayers, maxPlayers: g.maxPlayers })));
