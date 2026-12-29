@@ -158,7 +158,7 @@ window.GameUIs.leastcount = (() => {
         page.append(b);
       }
     } else {
-      const b = el('button', 'ls-deal', `Deal (${v.handNo + 1})`);
+      const b = el('button', 'ls-deal', 'Deal');
       b.onclick = () => send({ type: 'deal' });
       page.append(b);
     }
