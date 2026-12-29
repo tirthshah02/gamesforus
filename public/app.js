@@ -39,7 +39,7 @@
     for (const g of games) {
       const b = document.createElement('button');
       b.className = 'game-card';
-      b.innerHTML = `<strong>${g.name}</strong><small>${g.minPlayers}–${g.maxPlayers} players</small>`;
+      b.textContent = 'Create room';
       b.onclick = async () => {
         const r = await call('create', { name: $('name').value, gameId: g.id });
         if (r.ok) { store.set(`token:${r.code}`, r.token); history.replaceState(null, '', `/?room=${r.code}`); }
