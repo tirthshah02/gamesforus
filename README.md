@@ -24,6 +24,8 @@ The homepage (`/`) lists the games; each game has its own page at `/<id>/`. Open
 
 - **Tile for Tile**: a wall of tiles, each with a symbol and a colour, shows for a few seconds, then the tiles fall off. Each player puts them back from memory and locks in; walls are revealed when everyone has. A tile scores half for its symbol and half for its colour, only in the right place, and each wall is marked out of 100. Five walls a game, from 4 tiles on 3×3 to 11 on 5×5 (`LEVELS` in `server/games/tiles.js`); highest total wins.
 
+- **Prime Suspect**: a murder mystery on a grid, in the style of Murdoku. Everyone gives one true clue about where they were. Put one person in every row and column; the one alone in a room with the victim is the killer. Play one shared map together (or solo), or race with a map each. Cases are generated on the spot, 5×5 to 8×8, and only used if a solver reaches the single answer by elimination (`server/games/suspect-cases.js`), so there's no list of cases to top up.
+
 ## Adding a game
 
 1. Create `server/games/<id>.js` exporting `id, name, minPlayers, maxPlayers, createGame, act, viewFor`.

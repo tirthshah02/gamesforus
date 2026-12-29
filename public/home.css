@@ -90,6 +90,8 @@ h1 svg { position: absolute; left: 0; top: 0; width: 100px; height: 100px; trans
 .face.yellow { background: #ffbe0b; }
 .face.green { background: #0a6b45; color: #fff; }
 .face.dark { background: var(--ink); color: #fff; }
+.face.red { background: var(--red); color: #fff; }
+.red .play { background: #fff; color: var(--ink); }
 .face.blue { background: var(--blue); color: #fff; }
 .blue .play { background: #fff; color: var(--ink); }
 .live:hover .blue .play { background: var(--red); color: #fff; }

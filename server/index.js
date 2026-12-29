@@ -12,6 +12,7 @@ const GAMES = {
   samemind: require('./games/samemind'),
   colour: require('./games/colour'),
   tiles: require('./games/tiles'),
+  suspect: require('./games/suspect'),
   sweetspot: require('./games/sweetspot'),
 };
 
