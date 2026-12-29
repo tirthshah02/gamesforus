@@ -63,6 +63,7 @@ test('guessing scores, hides the answer, and ends the turn when everyone has it'
   say(s, 'c', 'butterfly');
   assert.equal(s.phase, 'reveal');
   assert.deepEqual(s.players.map(p => p.score), [80, 100, 60]);
+  assert.ok(s.endsAt - Date.now() <= 2000); // no waiting once everyone has it
 });
 
 test('someone who dropped off does not hold up the turn', () => {

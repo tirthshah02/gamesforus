@@ -11,6 +11,7 @@ const WORDS = fs.readFileSync(path.join(__dirname, '..', 'content', 'fridge.txt'
 
 const CHOOSE_MS = 15000;
 const REVEAL_MS = 7000;
+const GOT_IT_MS = 2000; // everyone guessed it: a glance at the score, then on
 const ROUNDS = [1, 2, 3, 5];
 const SECONDS = [60, 80, 120];
 const WORD_MAX = 24;
@@ -174,7 +175,7 @@ function guess(game, playerId, text) {
     const left = Math.max(0, game.endsAt - Date.now()) / (game.seconds * 1000);
     t.got[playerId] = 20 + Math.round(80 * left);
     say(game, { by: playerId, kind: 'got' });
-    if (game.players.every(p => p.id === t.drawer || p.id in t.got || !game.online.has(p.id))) reveal(game);
+    if (game.players.every(p => p.id === t.drawer || p.id in t.got || !game.online.has(p.id))) reveal(game, GOT_IT_MS);
   } else if (result === 'inside') {
     say(game, { by: playerId, text: s, only: playerId, kind: 'inside' });
   } else {
@@ -184,7 +185,7 @@ function guess(game, playerId, text) {
   return game;
 }
 
-function reveal(game) {
+function reveal(game, ms = REVEAL_MS) {
   const t = game.turn;
   const guessers = game.players.length - 1;
   const total = Object.values(t.got).reduce((a, b) => a + b, 0);
@@ -195,7 +196,7 @@ function reveal(game) {
   if (t.ops.length) game.pictures.push({ word: t.word, by: t.drawer, got: Object.keys(t.got).length, ops: t.ops });
   say(game, { kind: 'word', text: t.word });
   game.phase = 'reveal';
-  game.endsAt = Date.now() + REVEAL_MS;
+  game.endsAt = Date.now() + ms;
 }
 
 // Only when the artist has dropped off, so nobody sits through an empty page.

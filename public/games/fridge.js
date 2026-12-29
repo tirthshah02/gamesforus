@@ -239,6 +239,7 @@ window.GameUIs.fridge = (() => {
     if (!synced) sync();
 
     ends = Date.now() + v.left;
+    b.clock.style.visibility = v.phase === 'reveal' ? 'hidden' : ''; // it only counts down for people
     if (!ringing) ringing = setInterval(ring, 200);
     ring();
 
