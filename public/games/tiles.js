@@ -84,10 +84,7 @@ window.GameUIs.tiles = (() => {
     const spot = root.querySelector('#startSpot');
     if (!isHost) spot.append(el('p', 'lede', 'Waiting for the host to start.'));
     else {
-      const b = button('Start game', start);
-      b.disabled = room.players.length < 2;
-      spot.append(b);
-      if (b.disabled) spot.append(el('p', 'hint', 'You need one more player.'));
+      spot.append(button(room.players.length === 1 ? 'Play by yourself' : 'Start game', start));
     }
   }
 

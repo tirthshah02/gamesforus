@@ -111,7 +111,7 @@
       <h2>Players</h2>
       <ul class="players">${r.players.map(p =>
         `<li>${p.name.replace(/</g, '&lt;')}${p.id === r.hostId ? ' <small>(host)</small>' : ''}${p.online ? '' : ' <small>(offline)</small>'}</li>`).join('')}</ul>
-      ${isHost ? '<button id="start">Start game</button>' : '<p>Waiting for the host to start…</p>'}`;
+      ${isHost ? `<button id="start">${r.solo && r.players.length === 1 ? 'Play by yourself' : 'Start game'}</button>` : '<p>Waiting for the host to start…</p>'}`;
     $('copy').onclick = copy;
     $('copyCode').onclick = copyCode;
     if (isHost) $('start').onclick = () => call('start');

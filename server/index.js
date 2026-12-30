@@ -58,6 +58,7 @@ function publicRoom(room, playerId) {
     code: room.code,
     gameId: room.gameId,
     gameName: game.name,
+    solo: !!game.solo,
     hostId: room.hostId,
     me: playerId,
     players: room.players.map(p => ({ id: p.id, name: p.name, online: p.sockets.size > 0 })),
@@ -146,7 +147,7 @@ io.on('connection', socket => {
     const { room, player } = current;
     const game = GAMES[room.gameId];
     if (player.id !== room.hostId) throw new Error('Only the host can start');
-    if (room.players.length < game.minPlayers) throw new Error(`Need at least ${game.minPlayers} players`);
+    if (room.players.length < (game.solo ? 1 : game.minPlayers)) throw new Error(`Need at least ${game.minPlayers} players`);
     room.state = game.createGame(room.players.map(p => ({ id: p.id, name: p.name })), options);
     game.act(room.state, player.id, { type: 'deal' });
     broadcast(room);
