@@ -4,7 +4,7 @@
   --red: #eb2a14;
   --blue: #2436ff;
   --ink: #1d0b2e;
-  --w: clamp(88px, min(9.5vw, 33vh), 330px);
+  --w: clamp(70px, min(95vw / var(--n, 12), 33vh), 330px); /* --n is the number of cards, from home.js */
   --out: cubic-bezier(.2, .9, .25, 1.15);
 }
 * { box-sizing: border-box; margin: 0; }
@@ -55,8 +55,8 @@ h1 svg { position: absolute; left: 0; top: 0; width: 100px; height: 100px; trans
   position: absolute; left: 50%; top: 0; width: var(--w); aspect-ratio: 5 / 7;
   margin-left: calc(var(--w) / -2);
   transform:
-    translate(calc(var(--i) * var(--w) * .98), calc(var(--i) * var(--i) * var(--w) * .01))
-    rotate(calc(var(--i) * 2.3deg));
+    translate(calc(var(--i) * var(--w) * .98), calc(var(--i) * var(--i) * var(--w) * .05 / var(--n, 12)))
+    rotate(calc(var(--i) * 20deg / var(--n, 12)));
 }
 .slot.live { z-index: 2; }
 .slot:hover, .slot:focus-within { z-index: 3; }
@@ -82,7 +82,7 @@ h1 svg { position: absolute; left: 0; top: 0; width: 100px; height: 100px; trans
   box-shadow: 0 0 0 2px var(--ink), 0 10px 18px -6px rgb(29 11 46 / .45);
 }
 @media (hover: hover) {
-  .slot:hover .lift { transform: translateY(-13%) rotate(calc(var(--i) * -2.3deg)); }
+  .slot:hover .lift { transform: translateY(-13%) rotate(calc(var(--i) * -20deg / var(--n, 12))); }
 }
 
 /* Games you can play */
@@ -93,6 +93,7 @@ h1 svg { position: absolute; left: 0; top: 0; width: 100px; height: 100px; trans
 .face.orange { background: #ff8a1f; }
 .face.lilac { background: #c9b8ff; }
 .face.manila { background: #dba869; }
+.face.teal { background: #2cc9b8; }
 .face.dark { background: var(--ink); color: #fff; }
 .face.red { background: var(--red); color: #fff; }
 .red .play { background: #fff; color: var(--ink); }
@@ -140,8 +141,8 @@ h1 svg { position: absolute; left: 0; top: 0; width: 100px; height: 100px; trans
   @keyframes deal { from { transform: translateX(110vw) rotate(40deg); } }
 }
 
-/* Ten cards across a small window: no room for the button, and the whole card is a link. */
-@media (min-width: 961px) and (max-width: 1420px) { .play { display: none; } }
+/* Small cards have no room for the button or tagline, and the whole card is a link. */
+@container (max-width: 118px) { .play, .tag { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   .lift { animation: none; }

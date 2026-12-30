@@ -19,6 +19,8 @@ const GAMES = {
   fridge: require('./games/fridge'),
   ballpark: require('./games/ballpark'),
   morse: require('./games/morse'),
+  taboo: require('./games/taboo'),
+  bomb: require('./games/bomb'),
   duet: require('./games/duet'),
 };
 

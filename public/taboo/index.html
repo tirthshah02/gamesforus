@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#2cc9b8">
+  <title>Taboo · Games for Us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;700;800&family=Permanent+Marker&family=Shrikhand&display=swap">
+  <link rel="stylesheet" href="/games/taboo.css">
+</head>
+<body data-game="taboo">
+  <main id="app">
+    <section id="lobby" class="tb-front hidden">
+      <a class="tb-back" href="/">All games</a>
+      <div class="tb-hero"><h1 id="heroMouth">Taboo</h1><p class="tb-tape">Say it without saying it.</p></div>
+      <p class="tb-lede">One of you gets a word and five more you’re not allowed to use. The other has to guess it. You have a minute.</p>
+      <div class="tb-entry">
+        <div class="tb-field">
+          <label for="name">Your name</label>
+          <input id="name" maxlength="20" autocomplete="nickname">
+          <div id="gameList"></div>
+        </div>
+        <form id="joinForm" class="tb-field">
+          <label for="joinCode">Or join a room</label>
+          <input id="joinCode" placeholder="CODE" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false">
+          <button class="tb-plain">Join</button>
+        </form>
+      </div>
+      <p id="lobbyError" role="alert"></p>
+    </section>
+    <section id="waiting" class="tb-front hidden"></section>
+    <section id="game" class="hidden"></section>
+  </main>
+  <div id="toast" class="hidden" role="status"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/games/taboo.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
