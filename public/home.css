@@ -111,6 +111,7 @@ h1.ready { font-size: 128px; }
 .face.lilac { background: #c9b8ff; }
 .face.manila { background: #dba869; }
 .face.teal { background: #2cc9b8; }
+.face.indigo { background: #1e2a78; color: #fff; }
 .face.dark { background: var(--ink); color: #fff; }
 .face.red { background: var(--red); color: #fff; }
 .red .play { background: #fff; color: var(--ink); }

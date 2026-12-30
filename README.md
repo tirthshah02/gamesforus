@@ -38,6 +38,8 @@ The homepage (`/`) lists the games; each game has its own page at `/<id>/`. Open
 
 - **Bomb Defusal**: a co-op game for exactly two, on two screens. The Defuser sees a bomb with wires, symbols and keypads on it; the Expert sees only the manual. Solve every module before the timer runs out; a third strike sets it off. Roles swap each round. The bomb is built from a seed that never leaves the server: the Defuser is sent the bomb without the answers or manual, and the Expert the manual without a word about the bomb. Best times are kept in each player's browser. To add a module, follow `server/games/bomb-modules/index.js`: one server file for the generator, solution and manual page, and one in `public/games/bomb/` that draws it.
 
+- **Bluff**: the card game also called Cheat, for up to 8, with two decks shuffled together (8 of every rank). Whoever starts puts cards face down and names a rank; going round, everyone adds cards said to be that rank, or passes. Anyone can call bluff on the last cards until the next ones go down: a caught liar takes the pile and the caller starts, a wrong caller takes it and the honest player starts. If everyone passes, the pile leaves the game and the last to play starts again. First to get rid of every card wins, once everyone else has had the chance to call. Two players get 26 cards each and the other 52 stay out, since otherwise each would know the other's hand.
+
 ## Adding a game
 
 1. Create `server/games/<id>.js` exporting `id, name, minPlayers, maxPlayers, createGame, act, viewFor`. A game with a clock also exports `deadline` and `tick`; one with fast messages, such as pen strokes, exports `live`; `solo: true` adds a "Play by yourself" button to a game that otherwise needs two.
