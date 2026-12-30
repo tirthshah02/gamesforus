@@ -35,15 +35,49 @@ function toLab([r, g, b]) {
   return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
 }
 
-// How far apart two colours look to the eye (CIE76 ΔE).
+// A quick measure of how far apart two colours are (CIE76 ΔE), used to keep
+// a game's colours different. Scoring uses the fairer one below.
 function distance(hexA, hexB) {
   const a = toLab(fromHex(hexA)), b = toLab(fromHex(hexB));
   return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 }
 
-// 100 = exact. About 75 for a near miss, under 30 for the wrong colour.
+// How far apart two colours look to the eye (CIEDE2000 ΔE). Unlike CIE76 it
+// doesn't exaggerate the gap between two vivid colours.
+function lookDistance(hexA, hexB) {
+  const [L1, a1, b1] = toLab(fromHex(hexA)), [L2, a2, b2] = toLab(fromHex(hexB));
+  return ciede2000(L1, a1, b1, L2, a2, b2);
+}
+
+function ciede2000(L1, a1, b1, L2, a2, b2) {
+  const rad = Math.PI / 180;
+  const pow7 = c => Math.sqrt(c ** 7 / (c ** 7 + 25 ** 7));
+  const stretch = 1 + 0.5 * (1 - pow7((Math.hypot(a1, b1) + Math.hypot(a2, b2)) / 2));
+  a1 *= stretch; a2 *= stretch;
+  const c1 = Math.hypot(a1, b1), c2 = Math.hypot(a2, b2);
+  const hue = (a, b) => (Math.atan2(b, a) / rad + 360) % 360;
+  const h1 = hue(a1, b1), h2 = hue(a2, b2);
+  let dh = 0, h = h1 + h2; // a grey has no hue, so no hue gap
+  if (c1 * c2) {
+    dh = h2 - h1;
+    if (dh > 180) dh -= 360;
+    if (dh < -180) dh += 360;
+    h = Math.abs(h1 - h2) <= 180 ? h / 2 : h < 360 ? (h + 360) / 2 : (h - 360) / 2;
+  }
+  const l = (L1 + L2) / 2, c = (c1 + c2) / 2;
+  const t = 1 - 0.17 * Math.cos((h - 30) * rad) + 0.24 * Math.cos(2 * h * rad)
+    + 0.32 * Math.cos((3 * h + 6) * rad) - 0.2 * Math.cos((4 * h - 63) * rad);
+  const dL = (L2 - L1) / (1 + 0.015 * (l - 50) ** 2 / Math.sqrt(20 + (l - 50) ** 2));
+  const dC = (c2 - c1) / (1 + 0.045 * c);
+  const dH = 2 * Math.sqrt(c1 * c2) * Math.sin(dh / 2 * rad) / (1 + 0.015 * c * t);
+  const twist = -2 * pow7(c) * Math.sin(60 * Math.exp(-(((h - 275) / 25) ** 2)) * rad);
+  return Math.sqrt(dL ** 2 + dC ** 2 + dH ** 2 + twist * dC * dH);
+}
+
+// 100 = exact. Gentle on near misses (ΔE 10 is about 74), then falls away fast:
+// clearly the wrong colour (ΔE 35 and up) is under 15.
 function score(hexGuess, hexTarget) {
-  return Math.round(100 * Math.exp(-distance(hexGuess, hexTarget) / 35));
+  return Math.round(100 * Math.exp(-((lookDistance(hexGuess, hexTarget) / 22) ** 1.5)));
 }
 
 // Any colour at random, but never a lookalike of one already used this game.
@@ -160,6 +194,7 @@ module.exports = {
   hslToRgb,
   hex,
   distance,
+  ciede2000,
   score,
   randomTarget,
   MIN_APART,

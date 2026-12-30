@@ -118,3 +118,17 @@ test('names arrive with the finished round, not before', () => {
   assert.equal(r.names[r.guesses.b], 'White');
   assert.ok(r.names[r.target]);
 });
+
+test('scoring matches how close colours look', () => {
+  // Published CIEDE2000 check values (Sharma et al.)
+  const near = (args, want) => assert.ok(Math.abs(g.ciede2000(...args) - want) < 0.0001, `${g.ciede2000(...args)} ≠ ${want}`);
+  near([50, 2.6772, -79.7751, 50, 0, -82.7485], 2.0425);
+  near([50, 2.5, 0, 73, 25, -18], 27.1492);
+  near([50, 2.5, 0, 50, 0, -2.5], 4.3065);
+  near([60.2574, -34.0099, 36.2677, 60.4626, -34.1751, 39.4387], 1.2644);
+  // a visible but near miss on a vivid pink; it used to get 49
+  const pink = g.score('#d60a96', '#e123ce');
+  assert.ok(pink >= 70 && pink <= 80, String(pink));
+  assert.ok(g.score('#7a3fa0', '#e123ce') < 55);
+  assert.ok(g.score('#33a0a0', '#3366cc') < 20);
+});
