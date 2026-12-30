@@ -22,6 +22,7 @@ const GAMES = {
   taboo: require('./games/taboo'),
   bomb: require('./games/bomb'),
   duet: require('./games/duet'),
+  poker: require('./games/poker'),
   bluff: require('./games/bluff'),
 };
 
