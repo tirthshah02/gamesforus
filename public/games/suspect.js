@@ -65,8 +65,9 @@ window.GameUIs.suspect = (() => {
       e.preventDefault();
       const btn = $('form button');
       btn.disabled = true;
+      btn.textContent = 'Opening…';
       const res = await send({ type: 'open', ...choice });
-      if (!res.ok) btn.disabled = false;
+      if (!res.ok) { btn.disabled = false; btn.textContent = 'Open the case'; }
     };
   }
 

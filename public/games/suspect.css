@@ -6,7 +6,7 @@
   --display: Limelight, "Bodoni 72", serif;
 }
 * { box-sizing: border-box; margin: 0; }
-html { background: var(--velvet); }
+html { background: var(--velvet); touch-action: manipulation; }
 body {
   min-height: 100svh; background: var(--velvet); color: var(--paper);
   font: 500 17px/1.4 Jost, "Century Gothic", "Avenir Next", sans-serif;
@@ -22,7 +22,7 @@ button:disabled { cursor: default; }
 .front button, .ps form button, .ps-accuse, [data-again] {
   min-height: 52px; padding: 0 26px; background: var(--lamp); color: var(--ink); font-weight: 700; font-size: 18px;
 }
-.front button:hover, .ps form button:hover, .ps-accuse:hover:enabled, [data-again]:hover { background: #ffe28e; }
+.front button:hover, .ps form button:hover:enabled, .ps-accuse:hover:enabled, [data-again]:hover { background: #ffe28e; }
 .front button.quiet, .front #copy, .front #copyCode, button.quiet { background: var(--velvet-up); color: var(--paper); }
 .front button.quiet:hover, .front #copy:hover, .front #copyCode:hover, button.quiet:hover:enabled { background: #7a1d35; }
 button.quiet:disabled { opacity: .45; }
