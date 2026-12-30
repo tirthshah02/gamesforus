@@ -19,6 +19,7 @@ const GAMES = {
   fridge: require('./games/fridge'),
   ballpark: require('./games/ballpark'),
   morse: require('./games/morse'),
+  duet: require('./games/duet'),
 };
 
 const app = express();

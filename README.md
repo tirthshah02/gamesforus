@@ -32,6 +32,8 @@ The homepage (`/`) lists the games; each game has its own page at `/<id>/`. Open
 
 - **Morse Decode**: learn Morse by racing to decode it. A signal beeps and prints on a paper tape for both players at once; the first right answer scores 50 to 100 points by speed, less for replays, peeking at the chart and wrong tries. The other player then gets 10 seconds to finish for their own progress. Getting 8 of your last 10 rounds right first time unlocks the next level, from eight letters up to phrases. Levels are kept in each player's browser, and races use the highest level both have. In secret messages, players take turns sending each other words and share a score. Letters, levels and timing are in `public/games/morse-code.js`; words are in `server/content/morse.txt`.
 
+- **Codenames Duet**: a co-op word game for exactly two. There are 25 words and each player has a private key with 9 agents and 2 assassins; the keys overlap, making 15 agents and 3 assassins in all. Take turns giving a one-word clue and a number for the agents on your own key while the other guesses. An agent lets you go on, a neutral word ends the turn (it may still be an agent on the other key), and an assassin loses the game. Find everyone in nine turns. The other key only leaves the server when the game is over. Word packs are the JSON files in `server/content/duet/` (`{ "name", "words" }`); rooms use `classic.json` unless the start options name another, such as `{ pack: 'us' }` for `us.json`.
+
 ## Adding a game
 
 1. Create `server/games/<id>.js` exporting `id, name, minPlayers, maxPlayers, createGame, act, viewFor`. A game with a clock also exports `deadline` and `tick`; one with fast messages, such as pen strokes, exports `live`.

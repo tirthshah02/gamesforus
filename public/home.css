@@ -4,7 +4,7 @@
   --red: #eb2a14;
   --blue: #2436ff;
   --ink: #1d0b2e;
-  --w: clamp(98px, min(10.6vw, 33vh), 330px);
+  --w: clamp(88px, min(9.5vw, 33vh), 330px);
   --out: cubic-bezier(.2, .9, .25, 1.15);
 }
 * { box-sizing: border-box; margin: 0; }
@@ -55,8 +55,8 @@ h1 svg { position: absolute; left: 0; top: 0; width: 100px; height: 100px; trans
   position: absolute; left: 50%; top: 0; width: var(--w); aspect-ratio: 5 / 7;
   margin-left: calc(var(--w) / -2);
   transform:
-    translate(calc(var(--i) * var(--w) * .98), calc(var(--i) * var(--i) * var(--w) * .016))
-    rotate(calc(var(--i) * 3deg));
+    translate(calc(var(--i) * var(--w) * .98), calc(var(--i) * var(--i) * var(--w) * .01))
+    rotate(calc(var(--i) * 2.3deg));
 }
 .slot.live { z-index: 2; }
 .slot:hover, .slot:focus-within { z-index: 3; }
@@ -82,7 +82,7 @@ h1 svg { position: absolute; left: 0; top: 0; width: 100px; height: 100px; trans
   box-shadow: 0 0 0 2px var(--ink), 0 10px 18px -6px rgb(29 11 46 / .45);
 }
 @media (hover: hover) {
-  .slot:hover .lift { transform: translateY(-13%) rotate(calc(var(--i) * -3deg)); }
+  .slot:hover .lift { transform: translateY(-13%) rotate(calc(var(--i) * -2.3deg)); }
 }
 
 /* Games you can play */
@@ -92,6 +92,7 @@ h1 svg { position: absolute; left: 0; top: 0; width: 100px; height: 100px; trans
 .face.sky { background: #7ccbf0; }
 .face.orange { background: #ff8a1f; }
 .face.lilac { background: #c9b8ff; }
+.face.manila { background: #dba869; }
 .face.dark { background: var(--ink); color: #fff; }
 .face.red { background: var(--red); color: #fff; }
 .red .play { background: #fff; color: var(--ink); }
@@ -100,6 +101,8 @@ h1 svg { position: absolute; left: 0; top: 0; width: 100px; height: 100px; trans
 .live:hover .blue .play { background: var(--red); color: #fff; }
 .face svg { width: 100%; flex: 1; min-height: 0; }
 .name { font-size: 25cqw; font-weight: 900; font-stretch: 78%; line-height: .88; text-transform: uppercase; margin: 7cqw 0 6cqw; }
+.name.long { font-size: 18cqw; margin-bottom: 4cqw; }
+.tag { font-size: max(11px, 6.6cqw); font-stretch: 80%; line-height: 1.15; margin-bottom: 5cqw; }
 .foot { display: flex; align-items: center; justify-content: space-between; font-size: max(12px, 6.6cqw); font-stretch: 85%; white-space: nowrap; }
 .play { background: var(--red); color: #fff; font-weight: 800; padding: .4em .8em; border-radius: 8px; transition: background .2s; }
 .live:hover .play { background: var(--blue); }
@@ -137,8 +140,8 @@ h1 svg { position: absolute; left: 0; top: 0; width: 100px; height: 100px; trans
   @keyframes deal { from { transform: translateX(110vw) rotate(40deg); } }
 }
 
-/* Nine cards across a small window: no room for the button, and the whole card is a link. */
-@media (min-width: 961px) and (max-width: 1280px) { .play { display: none; } }
+/* Ten cards across a small window: no room for the button, and the whole card is a link. */
+@media (min-width: 961px) and (max-width: 1420px) { .play { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   .lift { animation: none; }
