@@ -2,7 +2,7 @@
 // outfield marked 1, 10, 100, 1,000… with a flag planted at the real answer.
 window.GameUIs = window.GameUIs || {};
 (() => {
-  const { calc, words, digits, short, times } = window.BallparkCalc;
+  const { calc, notes, plain, words, digits, short, times } = window.BallparkCalc;
   const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -23,6 +23,13 @@ window.GameUIs = window.GameUIs || {};
 
   let screen = ''; // what's drawn now; a repeat update for the same screen only touches the small parts
   let send, room, view;
+  let padOpen = innerWidth > 860; // on a phone the notepad waits behind its heading
+
+  // Notes survive a refresh, for the question they were written on.
+  const PAD = 'ballpark:notes';
+  const padKey = () => `${room.code}:${view.question.id}`;
+  function savedNotes() { try { const n = JSON.parse(sessionStorage.getItem(PAD)); return n?.key === padKey() ? n.text : ''; } catch { return ''; } }
+  function saveNotes(text) { try { sessionStorage.setItem(PAD, JSON.stringify({ key: padKey(), text })); } catch {} }
 
   const nameOf = id => (id === room.me ? 'You' : view.players.find(p => p.id === id).name);
   const header = right => `<header class="bp-top"><a href="/" class="bp-back">All games</a><span>${right}</span></header>`;
@@ -56,7 +63,17 @@ window.GameUIs = window.GameUIs || {};
     remember(view.question.id);
     root.innerHTML = `${header(`Question ${view.roundNo} of ${view.total}`)}
       <div class="bp-ask">
-        <h1 class="bp-q">${esc(view.question.q)}</h1>
+        <div class="bp-think">
+          <h1 class="bp-q">${esc(view.question.q)}</h1>
+          <details class="bp-pad" ${padOpen ? 'open' : ''}>
+            <summary>Notepad</summary>
+            <div class="bp-paper">
+              <textarea id="notes" aria-label="Notepad" aria-describedby="padHelp" wrap="off" maxlength="1500" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="people = 1.4 billion&#10;cups a day = 2&#10;people × cups a day"></textarea>
+              <div id="sums"></div>
+            </div>
+            <p id="padHelp">Only you can see this. Tap a result to use it as your guess.</p>
+          </details>
+        </div>
         <div class="bp-swing">
           <div class="bp-board">
             <div id="plates"></div>
@@ -95,14 +112,37 @@ window.GameUIs = window.GameUIs || {};
       const n = calc(input.value);
       if (n > 0) send({ type: 'guess', value: n });
     };
-    if (view.myGuess) input.value = String(view.myGuess);
+    const pad = root.querySelector('#notes');
+    pad.value = savedNotes();
+    pad.oninput = () => { saveNotes(pad.value); padSums(root); };
+    root.querySelector('.bp-pad').ontoggle = e => { padOpen = e.target.open; };
+    root.querySelector('#sums').onclick = e => {
+      if (!e.target.dataset.v) return;
+      input.value = e.target.dataset.v;
+      show();
+      root.querySelector('.bp-board').scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+    };
+    if (view.myGuess) input.value = plain(view.myGuess);
     show();
     if (!view.myGuess) input.focus({ preventScroll: true });
+  }
+
+  // Each line's result, level with the line. Once you're locked in they're just for reading.
+  function padSums(root) {
+    const pad = root.querySelector('#notes');
+    const results = notes(pad.value);
+    pad.rows = Math.max(innerWidth > 860 ? 5 : 4, results.length);
+    root.querySelector('#sums').innerHTML = results.map(v => {
+      if (v == null) return '<span></span>';
+      const text = Math.abs(v) < 1 ? String(+v.toPrecision(3)) : short(v);
+      return v > 0 && !view.myGuess ? `<button type="button" data-v="${plain(v)}" aria-label="Use ${text} as my guess">${text}</button>` : `<span>${text}</span>`;
+    }).join('');
   }
 
   // Parts of the question screen that change while people lock in.
   function askStatus(root) {
     const mine = view.myGuess;
+    padSums(root);
     root.querySelector('#guess').classList.toggle('hidden', !!mine);
     const wait = root.querySelector('#wait');
     wait.classList.toggle('hidden', !mine && view.players.length === 1);

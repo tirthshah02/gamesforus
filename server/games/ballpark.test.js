@@ -108,3 +108,17 @@ test('numbers read well', () => {
   assert.equal(times(1.453), '1.45×');
   assert.equal(times(38.2), '38×');
 });
+
+test('the notepad works out each line', () => {
+  const { notes } = require('../../public/games/ballpark-calc.js');
+  const check = (text, want) => assert.deepStrictEqual(notes(text).map(v => v && +v.toPrecision(10)), want, text);
+  check('people = 1.4 billion\ncups a day = 2\npeople × cups a day', [1.4e9, 2, 2.8e9]);
+  check('2 cups × 365 days\n× 10%\n\n/ 2', [730, 73, null, 36.5]);
+  check('Cups: 3\n5 cups x 2\nCUPS + 1', [3, 10, 4]);
+  check('10% of 1,400,000', [140000]);
+  check('3 cups/day × 365-day year', [1095]);
+  check('just thinking\nnote: ask Sam\n- 5kg bags', [null, null, 5]);
+  check('60x24\n5 × 2 =\n300m (a guess) / 2', [1440, 10, 1.5e8]);
+  check('3 or 4\n5 / 0\n(2 + 3', [null, null, 5]);
+  check('people = 10\npeople = people × 2\npeople / 4', [10, 20, 5]);
+});

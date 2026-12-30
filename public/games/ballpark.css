@@ -71,6 +71,20 @@ input::placeholder { color: #66749c; opacity: 1; }
 
 .bp-ask { padding: 2vh clamp(16px, 4vw, 56px) 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 28px clamp(28px, 6vw, 96px); align-items: center; max-width: 1360px; margin: auto; min-height: calc(100svh - 62px); }
 .bp-q { font-size: clamp(28px, 4.4vw, 64px); }
+.bp-pad { margin-top: 28px; max-width: 620px; }
+.bp-pad summary { width: max-content; padding: 8px 0; font-weight: 700; cursor: pointer; }
+.bp-paper { --line: 40px; display: flex; border-radius: 6px; overflow: hidden; background: repeating-linear-gradient(var(--chalk) 0 calc(var(--line) - 2px), #c9e7ff calc(var(--line) - 2px) var(--line)); }
+.bp-paper:focus-within { outline: 3px solid var(--navy); outline-offset: 3px; }
+#notes { flex: 1; min-width: 0; display: block; padding: 0 14px; border: 0; border-radius: 0; background: none; color: var(--navy); font: inherit; line-height: var(--line); white-space: pre; resize: none; overflow: auto hidden; scrollbar-width: none; outline: none; }
+#notes::placeholder { color: #66749c; opacity: 1; }
+#sums { flex: none; max-width: 48%; border-left: 2px solid var(--red); }
+#sums > * { display: block; width: 100%; height: var(--line); min-height: 0; padding: 0 14px; line-height: calc(var(--line) - 2px); text-align: right; font-weight: 700; white-space: nowrap; }
+#sums:not(:has(:not(:empty))) { display: none; }
+#sums button { background: none; color: var(--red-deep); box-shadow: none; border-radius: 0; text-decoration: underline; text-underline-offset: 4px; }
+#sums button:hover { background: #c9e7ff; }
+#sums button:active { transform: none; }
+#sums button:focus-visible { outline-offset: -3px; }
+#padHelp { margin-top: 8px; font-size: 16px; }
 .bp-board { container-type: inline-size; background: var(--navy); color: #fff; border-radius: 10px; padding: 18px 16px 12px; text-align: right; }
 .bp-board #plates { height: 74px; display: flex; align-items: center; justify-content: flex-end; }
 .bp-board .bp-plates { font-size: min(56px, calc(94cqw / (var(--n) * 1.0))); }
@@ -150,6 +164,7 @@ input::placeholder { color: #66749c; opacity: 1; }
   .bp-top { padding-block: 12px; }
   .bp-ask { grid-template-columns: minmax(0, 1fr); align-items: start; align-content: space-between; gap: 14px; padding: 4px 16px 16px; min-height: calc(100svh - 50px); }
   .bp-ask .bp-q { font-size: clamp(22px, 6.4vw, 34px); }
+  .bp-pad { margin-top: 4px; }
   .bp-board { padding: 10px 12px 8px; }
   .bp-board #plates { height: 54px; }
   .bp-board .bp-plates { font-size: min(42px, calc(94cqw / var(--n))); }
