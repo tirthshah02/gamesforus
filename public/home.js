@@ -11,9 +11,9 @@
     document.getElementById('code').addEventListener('input', () => { document.getElementById('joinError').textContent = ''; });
   }
 
-  // Deal the cards into even rows, about seven to a row at most. A card's --i only sets its place in the order.
+  // Deal the cards into even rows: one up to seven cards, two for any more. A card's --i only sets its place in the order.
   const slots = [...document.querySelectorAll('.slot')], place = s => parseFloat(s.style.getPropertyValue('--i'));
-  const rows = Math.ceil(slots.length / 7), per = Math.ceil(slots.length / rows);
+  const rows = slots.length > 7 ? 2 : 1, per = Math.ceil(slots.length / rows);
   document.documentElement.style.setProperty('--n', per);
   document.documentElement.style.setProperty('--rows', rows);
   slots.sort((a, b) => place(a) - place(b)).forEach((s, i) => {
