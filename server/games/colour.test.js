@@ -99,3 +99,22 @@ test('one player: each lock-in reveals straight away', () => {
     assert.equal(s.phase, i === g.ROUNDS - 1 ? 'done' : 'reveal');
   }
 });
+
+test('colours in a game never look alike', () => {
+  for (let n = 0; n < 200; n++) {
+    const used = [];
+    for (let i = 0; i < g.ROUNDS; i++) used.push(g.randomTarget(used));
+    used.forEach((c, i) => used.slice(0, i).forEach(d => assert.ok(g.distance(c, d) >= g.MIN_APART, `${c} ${d}`)));
+  }
+});
+
+test('names arrive with the finished round, not before', () => {
+  const s = live(setup());
+  g.guess(s, 'a', { h: 0, s: 100, l: 50 });
+  assert.ok(!JSON.stringify(g.viewFor(s, 'b')).includes('names'));
+  g.guess(s, 'b', { h: 0, s: 0, l: 100 });
+  const r = g.viewFor(s, 'b').rounds[0];
+  assert.equal(r.names[r.guesses.a], 'Red');
+  assert.equal(r.names[r.guesses.b], 'White');
+  assert.ok(r.names[r.target]);
+});

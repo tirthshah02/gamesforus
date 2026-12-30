@@ -39,7 +39,8 @@ window.GameUIs.colour = (() => {
   }
   const inkOnHex = hex => inkOn(hexToRgb(hex));
 
-  // A paint-chart name for any colour: "Dusty Teal", "Deep Indigo"…
+  // A rough name while you mix: "Dusty Teal", "Deep Indigo"… The reveal uses
+  // the server's proper names instead.
   const HUES = [[10, 'Red'], [20, 'Vermilion'], [38, 'Orange'], [48, 'Amber'], [62, 'Yellow'], [80, 'Chartreuse'],
     [150, 'Green'], [172, 'Jade'], [190, 'Teal'], [205, 'Cyan'], [222, 'Azure'], [248, 'Blue'], [266, 'Indigo'],
     [284, 'Violet'], [304, 'Purple'], [326, 'Magenta'], [346, 'Rose'], [360, 'Red']];
@@ -254,7 +255,7 @@ window.GameUIs.colour = (() => {
     const best = r.scores[sorted[0].id];
     const wrap = el('section', 'cr-split');
     const real = el('div', 'cr-real',
-      `<span class="cr-mono">The colour</span><strong class="cr-display">${colourName(r.target)}</strong><span class="cr-mono">${r.target.toUpperCase()}</span>`);
+      `<span class="cr-mono">The colour</span><strong class="cr-display${r.names[r.target].length > 16 ? ' cr-long' : ''}">${esc(r.names[r.target])}</strong><span class="cr-mono">${r.target.toUpperCase()}</span>`);
     real.style.background = r.target;
     real.style.color = inkOnHex(r.target);
     wrap.append(real);
@@ -263,7 +264,7 @@ window.GameUIs.colour = (() => {
       const g = r.guesses[p.id];
       const b = el('div', 'cr-band',
         `<span class="cr-who-band"><strong>${sorted.length === 1 ? 'You' : `${esc(p.name)}${p.id === room.me ? ' <small>(you)</small>' : ''}`}</strong>
-           <span class="cr-mono">${colourName(g)} · ${g.toUpperCase()}</span></span>
+           <span class="cr-mono">${esc(r.names[g])} · ${g.toUpperCase()}</span></span>
          ${sorted.length > 1 && r.scores[p.id] === best ? '<span class="cr-tag">Closest</span>' : ''}
          <b class="cr-score">${r.scores[p.id]}<small>%</small></b>`);
       b.style.background = g;
@@ -308,7 +309,7 @@ window.GameUIs.colour = (() => {
     const pal = el('div', 'cr-palette');
     v.rounds.forEach((r, i) => {
       const c = el('div', 'cr-pc',
-        `<i style="background:${r.target}"></i><i style="background:${r.guesses[room.me]}"></i>
+        `<i style="background:${r.target}" title="${esc(r.names[r.target])}"></i><i style="background:${r.guesses[room.me]}"></i>
          <span class="cr-mono">${pad(i + 1)}</span><b>${r.scores[room.me]}</b>`);
       c.style.animationDelay = `${i * 80}ms`;
       pal.append(c);

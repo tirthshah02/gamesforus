@@ -3,6 +3,8 @@
 // Guesses stay hidden until everyone has locked in; closer = more points.
 // Pure game logic. The target is only in the view while it is on show.
 
+const { nearestNames } = require('./colour-names');
+
 const ROUNDS = 5;
 const SHOW_MS = 5000;
 const EARLY_OK_MS = 500; // clocks and networks wobble; allow a lock-in this close to the hide
@@ -44,9 +46,19 @@ function score(hexGuess, hexTarget) {
   return Math.round(100 * Math.exp(-distance(hexGuess, hexTarget) / 35));
 }
 
-function randomTarget() {
+// Any colour at random, but never a lookalike of one already used this game.
+// If chance keeps landing close, take the most different one it found.
+const MIN_APART = 40; // ΔE
+function randomTarget(used = []) {
   const r = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
-  return hex(hslToRgb(r(0, 359), r(30, 95), r(25, 80)));
+  let best = null, bestGap = -1;
+  for (let i = 0; i < 200; i++) {
+    const c = hex(hslToRgb(r(0, 359), r(30, 95), r(25, 80)));
+    const gap = Math.min(Infinity, ...used.map(u => distance(c, u)));
+    if (gap >= MIN_APART) return c;
+    if (gap > bestGap) { best = c; bestGap = gap; }
+  }
+  return best;
 }
 
 // --- game -----------------------------------------------------------------
@@ -64,7 +76,7 @@ function createGame(players) {
 
 function go(game) {
   if (game.phase !== 'ready' && game.phase !== 'reveal') return game; // someone already pressed it
-  game.target = randomTarget();
+  game.target = randomTarget(game.rounds.map(r => r.target));
   game.showUntil = clock.now() + SHOW_MS;
   game.pending = {};
   game.phase = 'live';
@@ -91,7 +103,9 @@ function guess(game, playerId, hsl) {
       guesses[p.id] = game.pending[p.id].hex;
       scores[p.id] = score(guesses[p.id], game.target);
     }
-    game.rounds.push({ target: game.target, guesses, scores });
+    // Names go out only with the finished round, so they can't give the colour away.
+    const names = nearestNames([game.target, ...Object.values(guesses)], toLab, fromHex);
+    game.rounds.push({ target: game.target, guesses, scores, names });
     game.pending = {};
     game.target = null;
     game.phase = game.rounds.length >= ROUNDS ? 'done' : 'reveal';
@@ -147,6 +161,8 @@ module.exports = {
   hex,
   distance,
   score,
+  randomTarget,
+  MIN_APART,
   createGame,
   go,
   guess,
