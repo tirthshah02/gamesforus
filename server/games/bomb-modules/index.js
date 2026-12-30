@@ -5,10 +5,11 @@
 //
 // A module is:
 //   id, name
-//   generate(rng, bomb, siblings) → state   siblings: states of this type already on the bomb
+//   rules(rng) → book             This round's rules, written afresh every round. Plain data.
+//   generate(rng, bomb, siblings, book) → state   siblings: states of this type already on the bomb
 //   view(state)                   → what the Defuser may see. Never put the answer in it.
-//   press(state, input, bomb)     → 'solved', 'strike' or nothing. Bad input throws.
-//   manual                        → [{ title, blocks }], sent to the Expert only. A block is
+//   press(state, input, bomb, book) → 'solved', 'strike' or nothing. Bad input throws.
+//   manual(book)                  → [{ title, blocks }], sent to the Expert only. A block is
 //                                   { text }, { steps: [text] } or { columns: [[glyph id]] }.
 //
 // `bomb` is { serial, batteries, modules, strikes }.

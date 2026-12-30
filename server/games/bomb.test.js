@@ -15,10 +15,10 @@ const start = (level = 'easy') => {
 };
 // Every press that solves module i, in order.
 const solution = (s, i) => {
-  const { bomb, modules } = s.live, m = modules[i];
-  if (m.type === 'wires') return [wires.answer(m.state.wires, bomb)];
-  if (m.type === 'symbols') return symbols.answer(m.state.glyphs);
-  return [keypad.answer(m.state.model, bomb)];
+  const { bomb, modules, books } = s.live, m = modules[i], book = books[m.type];
+  if (m.type === 'wires') return [wires.answer(m.state.wires, bomb, book)];
+  if (m.type === 'symbols') return symbols.answer(m.state.glyphs, book);
+  return [keypad.answer(m.state.model, bomb, book)];
 };
 const solve = (s, i) => solution(s, i).forEach(input => act(s, 'a', 'press', { module: i, input }));
 const blunder = s => {
@@ -33,7 +33,7 @@ test('the same seed builds the same bomb', () => {
 
 test('bombs are well formed at every difficulty', () => {
   for (const [level, { modules: n }] of Object.entries(g.LEVELS)) for (let i = 0; i < 300; i++) {
-    const { bomb, modules } = g.makeBomb(`${level}${i}`, level);
+    const { bomb, modules, books } = g.makeBomb(`${level}${i}`, level);
     assert.match(bomb.serial, /^[A-Z0-9]{5}\d$/);
     assert.ok(bomb.serial.match(/\d/g).length >= 2);
     assert.ok(bomb.batteries >= 0 && bomb.batteries <= 4);
@@ -41,48 +41,99 @@ test('bombs are well formed at every difficulty', () => {
     assert.equal(new Set(modules.map(m => m.type)).size, 3);
     const models = modules.filter(m => m.type === 'keypad').map(m => m.state.model);
     assert.equal(new Set(models).size, models.length);
-    for (const m of models) assert.match(keypad.answer(m, bomb), /^\d{4}$/);
+    for (const m of models) assert.match(keypad.answer(m, bomb, books.keypad), /^\d{4}$/);
   }
 });
 
-test('wires: every rule in the manual comes up, and names a real wire', () => {
-  const seen = new Set();
-  for (let i = 0; i < 5000; i++) {
-    const { bomb, modules } = g.makeBomb(`w${i}`, 'easy');
-    const { wires: w } = modules.find(m => m.type === 'wires').state;
-    const rule = wires.RULES[w.length].find(r => r.when(w, bomb));
-    assert.ok(w[rule.cut(w)]);
-    seen.add(rule);
+const pages = i => g.manualFor(g.makeBomb(`page${i}`, 'easy').books);
+const linesOf = (manual, id) => manual.find(p => p.id === id).sections.flatMap(s => s.blocks.flatMap(b => b.steps || (b.columns || []).map(String)));
+
+test('every round has a new manual', () => {
+  for (let i = 0; i < 100; i++) for (const id of ['wires', 'symbols', 'keypad']) {
+    const a = linesOf(pages(i), id), b = linesOf(pages(i + 1), id);
+    assert.notDeepEqual(a, b);
+    assert.ok(a.filter((line, k) => line === b[k]).length <= a.length / 2, `${id} ${i}`);
   }
-  assert.equal(seen.size, 15);
+  // The same players, two rounds running.
+  const s = start(), before = g.viewFor(s, 'b').manual;
+  now = g.deadline(s); g.tick(s);
+  act(s, 'a', 'next'); act(s, 'a', 'go');
+  assert.notDeepEqual(g.viewFor(s, 'a').manual, before);
+});
+
+test('manual lines are finished sentences, with none repeated on a page', () => {
+  for (let i = 0; i < 300; i++) for (const id of ['wires', 'keypad']) for (const { title, blocks } of pages(i).find(p => p.id === id).sections) {
+    const steps = blocks.flatMap(b => b.steps || []);
+    assert.equal(new Set(steps).size, steps.length, title);
+    for (const t of steps) { assert.match(t, /^[A-Z0-9].*\.$/); assert.doesNotMatch(t, /undefined|null|NaN|true|false/); }
+  }
+});
+
+test('wires: whatever the rules, each comes up and names a real wire', () => {
+  const { rngFrom } = g;
+  for (let k = 0; k < 40; k++) {
+    const book = wires.rules(rngFrom(`rules${k}`)), rng = rngFrom(`panels${k}`), seen = new Set();
+    for (let i = 0; i < 3000; i++) {
+      const { wires: w } = wires.generate(rng), bomb = { serial: String(rng.int(10)), batteries: rng.int(5) };
+      assert.ok(w[wires.answer(w, bomb, book)]);
+      seen.add(wires.ruleFor(w, bomb, book));
+    }
+    assert.equal(seen.size, 15);
+  }
 });
 
 test('wires: worked examples', () => {
+  const book = { 4: [
+    { ask: ['none', 'blue'], casing: 'even', cut: ['nth', 1] },
+    { ask: ['many', 'red'], casing: null, cut: ['lastOf', 'red'] },
+    { ask: ['end', 0, 'white', 'black'], casing: null, cut: ['nth', 2] },
+    { ask: ['pair'], casing: null, cut: ['lower'] },
+    { ask: null, casing: null, cut: ['nth', 3] },
+  ], 5: [{ ask: null, cut: ['nth', 4] }], 6: [{ ask: null, cut: ['nth', 0] }] };
   const odd = { serial: 'AB3CD5' }, even = { serial: 'AB3CD4' };
-  assert.equal(wires.answer(['red', 'white', 'red', 'black'], even), 1);
-  assert.equal(wires.answer(['red', 'white', 'red', 'black'], odd), 2);
-  assert.equal(wires.answer(['white', 'red', 'blue', 'blue', 'black'], odd), 3);
-  assert.equal(wires.answer(['white', 'red', 'blue', 'blue', 'black'], even), 2);
-  assert.equal(wires.answer(['yellow', 'red', 'blue', 'blue', 'yellow', 'white'], odd), 2);
+  assert.equal(wires.answer(['red', 'white', 'red', 'black'], even, book), 1);
+  assert.equal(wires.answer(['red', 'white', 'red', 'black'], odd, book), 2);
+  assert.equal(wires.answer(['white', 'red', 'blue', 'yellow'], odd, book), 2);
+  assert.equal(wires.answer(['red', 'blue', 'blue', 'yellow'], odd, book), 2);
+  assert.equal(wires.answer(['red', 'blue', 'white', 'yellow'], odd, book), 3);
+  assert.deepEqual(wires.manual(book)[1].blocks[0].steps, [
+    'If there are no blue wires and the last digit of the serial number is even, cut the second wire.',
+    'If there are two or more red wires, cut the last red wire.',
+    'If the first wire is white or black, cut the third wire.',
+    'If two wires next to each other are the same colour, cut the lower one of the first such pair.',
+    'If none of these fit, cut the last wire.']);
 });
 
 test('symbols: four glyphs always settle on one column', () => {
-  const { COLUMNS } = symbols;
-  for (const c of COLUMNS) {
-    assert.equal(new Set(c).size, 7);
-    for (const id of c) assert.ok(GLYPHS[id], id);
-    for (const d of COLUMNS) if (c !== d) assert.ok(c.filter(x => d.includes(x)).length <= 3);
+  for (let k = 0; k < 200; k++) {
+    const columns = symbols.rules(g.rngFrom(`symbols${k}`));
+    for (const c of columns) {
+      assert.equal(new Set(c).size, 7);
+      for (const id of c) assert.ok(GLYPHS[id], id);
+      for (const d of columns) if (c !== d) assert.ok(c.filter(x => d.includes(x)).length <= 3);
+    }
+    assert.equal(new Set(columns.flat()).size, Object.keys(GLYPHS).length);
   }
-  assert.equal(new Set(COLUMNS.flat()).size, Object.keys(GLYPHS).length);
+  const columns = [['arrow', 'ladder', 'snake', 'moon', 'hourglass', 'star', 'omega']];
   const s = { glyphs: ['arrow', 'omega', 'moon', 'ladder'], pressed: [] };
-  assert.equal(symbols.press(s, 'omega'), 'strike');
-  for (const x of ['arrow', 'ladder', 'moon']) assert.equal(symbols.press(s, x), undefined);
-  assert.equal(symbols.press(s, 'omega'), 'solved');
+  assert.equal(symbols.press(s, 'omega', null, columns), 'strike');
+  for (const x of ['arrow', 'ladder', 'moon']) assert.equal(symbols.press(s, x, null, columns), undefined);
+  assert.equal(symbols.press(s, 'omega', null, columns), 'solved');
 });
 
 test('keypad: worked examples', () => {
-  const bomb = { serial: 'A7BCD8', batteries: 3, modules: 4 };
-  assert.deepEqual(['A', 'B', 'C', 'D'].map(m => keypad.answer(m, bomb)), ['7783', '4580', '2772', '7845']);
+  const bomb = { serial: 'A7BC28', batteries: 3, modules: 4 };
+  const book = {
+    A: [['plain', 'first'], ['plus', 'batteries', 'modules'], ['times'], ['sum']],
+    B: [['twice', 'highest', 1], ['under', 'lowest'], ['parity', true, 'modules', 6], ['bay', 3, 'last', 0]],
+  };
+  assert.equal(keypad.answer('A', bomb, book), '7727');
+  assert.equal(keypad.answer('B', bomb, book), '7768');
+  assert.deepEqual(keypad.manual(book)[2].blocks[0].steps, [
+    'Twice the highest digit in the serial number, plus 1.',
+    '9 minus the lowest digit in the serial number.',
+    'If the last digit of the serial number is odd, the number of modules. Otherwise, 6.',
+    'If there are three or more batteries, the last digit in the serial number. Otherwise, 0.']);
 });
 
 test('neither player is sent the other’s screen', () => {
@@ -100,6 +151,7 @@ test('neither player is sent the other’s screen', () => {
     assert.deepEqual(g.viewFor(s, 'b'), e);
     assert.ok(!JSON.stringify(e).includes(s.live.bomb.serial));
     assert.ok(!JSON.stringify([d, e]).includes(s.live.seed));
+    assert.deepEqual(Object.keys(d.bomb).sort(), ['batteries', 'endsIn', 'modules', 'serial', 'strikes']);
     assert.deepEqual(Object.keys(d.bomb.modules.find(m => m.type === 'keypad').view), ['model']);
     assert.throws(() => act(s, 'b', 'press', { module: 0, input: 0 }), /Only the Defuser/);
   }

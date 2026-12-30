@@ -181,7 +181,7 @@ window.GameUIs.bomb = (() => {
         ? `You’ll see the bomb. ${partner} has the only manual, so describe everything and do as you’re told.`
         : `You’ll have the manual. Only ${partner} can see the bomb, so ask what’s there and tell them what to do.`}</p>`);
     body.append(levels, button('Start the timer', () => send({ type: 'go' }), 'go'),
-      el('p', '', `Three strikes and it blows. Keep your screens hidden from each other. You swap roles next round.`));
+      el('p', '', `Three strikes and it blows. Keep your screens hidden from each other. You swap roles next round, and the bomb and the manual are new every time.`));
     page.append(bar(`Round ${v.round}`), body);
   }
 
