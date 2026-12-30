@@ -77,17 +77,15 @@ test('right guesses score and bring the next card; a banned hint voids it', () =
   assert.equal(s.log.length, 4);
 });
 
-test('skips run out, giving up does not, and each player keeps to their role', () => {
+test('skipping and giving up are unlimited, and each player keeps to their role', () => {
   const s = setup();
-  for (let i = 0; i < g.SKIPS; i++) act(s, 'a', 'skip');
-  assert.throws(() => act(s, 'a', 'skip'), /No skips/);
+  for (let i = 0; i < 10; i++) act(s, 'a', 'skip');
   for (let i = 0; i < 5; i++) act(s, 'b', 'pass');
-  assert.equal(s.log.length, g.SKIPS + 5);
+  assert.equal(s.log.length, 15);
   assert.throws(() => act(s, 'b', 'skip'));
   assert.throws(() => act(s, 'a', 'pass'));
   assert.throws(() => act(s, 'a', 'guess', { text: s.card.word }));
   assert.throws(() => act(s, 'b', 'hint', { text: 'x' }));
-  assert.throws(() => act(s, 'b', 'caught'));
 });
 
 test('rounds last a minute, roles swap, and time running out keeps the streak', () => {
@@ -114,17 +112,18 @@ test('rounds last a minute, roles swap, and time running out keeps the streak', 
   assert.equal(g.viewFor(s, 'a').score, 0);
 });
 
-test('on a call the guesser is the buzzer', () => {
+test('on a call either player can say a guess was right, once per card', () => {
   const s = setup({ mode: 'call' });
-  assert.throws(() => act(s, 'a', 'hint', { text: 'x' }));
-  assert.throws(() => act(s, 'a', 'caught'));
-  act(s, 'b', 'caught');
-  assert.equal(s.log[0].how, 'buzz');
-  right(s); right(s);
-  pass(s, g.ROUND_MS);
-  assert.throws(() => act(s, 'a', 'caught', { n: s.log[1].n }));
-  act(s, 'b', 'caught', { n: s.log[1].n });
+  now += 3000;
+  act(s, 'b', 'correct');
+  now += 400;
+  act(s, 'a', 'correct'); // the same card, pressed a moment later
   assert.equal(g.viewFor(s, 'a').score, 1);
+  now += 3000;
+  act(s, 'a', 'correct');
+  assert.equal(g.viewFor(s, 'a').score, 2);
+  assert.throws(() => act(s, 'a', 'hint', { text: 'x' }), /on your call/);
+  assert.throws(() => act(setup(), 'a', 'correct'), /Type the guess/);
 });
 
 test('no card comes up twice until the whole deck has been used, even across games', () => {

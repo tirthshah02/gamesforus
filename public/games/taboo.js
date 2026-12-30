@@ -126,8 +126,8 @@ window.GameUIs.taboo = (() => {
     const p = page(root, v);
     p.innerHTML = `<h1>${mine ? 'You’re describing' : 'You’re guessing'}</h1>
       <p class="tb-lede">${mine
-        ? `Get ${them} to say the word in the mouth. ${v.mode === 'call' ? 'Say' : 'Type'} anything except that word, any part of it, or the five on the tape.`
-        : `${them} will ${v.mode === 'call' ? 'describe a word on your call. If you hear it slip out, hit “You said it!”' : 'type you hints'}. Guess as often as you like.`}</p>
+        ? `Get ${them} to say the word in the mouth. ${v.mode === 'call' ? 'Say' : 'Type'} anything except that word, any part of it, or the five on the tape.${v.mode === 'call' ? ' If one slips out, skip the card.' : ''}`
+        : `${them} will ${v.mode === 'call' ? 'describe a word on your call. Say your guesses out loud, and either of you presses “Got it!” when you’re right' : 'type you hints'}. Guess as often as you like.`}</p>
       <div class="count" role="timer"></div>`;
     ui.clock = p.querySelector('.count');
   }
@@ -150,15 +150,11 @@ window.GameUIs.taboo = (() => {
 
     const tools = document.createElement('div');
     tools.className = 'tb-tools';
-    let skip = null;
-    if (!mine && call) {
-      const b = keep(button('You said it!', () => send('caught'), 'tb-buzzer'));
-      body.append(b);
-    }
+    if (call) body.append(keep(button('Got it!', () => send('correct'), 'tb-got')));
     if (!mine || !call) {
       const form = document.createElement('form');
       form.className = 'tb-form';
-      form.innerHTML = `<input maxlength="${mine ? 80 : 40}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-label="${mine ? 'Your hint' : 'Your guess'}" placeholder="${mine ? 'Type a hint' : 'Type a guess'}"><button>${mine ? 'Send' : 'Guess'}</button>`;
+      form.innerHTML = `<input maxlength="${mine ? 80 : 40}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-label="${mine ? 'Your hint' : 'Your guess'}" placeholder="${mine ? 'Type a hint' : call ? 'Or type a guess' : 'Type a guess'}"><button>${mine ? 'Send' : 'Guess'}</button>`;
       input = form.firstChild;
       keep(form.lastChild);
       form.onsubmit = async e => {
@@ -172,7 +168,7 @@ window.GameUIs.taboo = (() => {
       };
       body.append(form);
     }
-    if (mine) tools.append(skip = keep(button('', () => send('skip'), 'tb-plain')));
+    if (mine) tools.append(keep(button('Skip', () => send('skip'), 'tb-plain')));
     else tools.append(keep(button('Give up on this one', () => send('pass'), 'tb-plain')));
     body.append(tools);
 
@@ -191,14 +187,10 @@ window.GameUIs.taboo = (() => {
         root.firstChild.classList.toggle('buzzed', !!v.last && v.last.how === 'buzz');
         if (first && input && fine) input.focus({ preventScroll: true });
       }
-      if (skip) {
-        skip.textContent = v.skips ? `Skip (${v.skips} left)` : 'No skips left';
-        skip.disabled = !v.skips;
-      }
       const gone = !(room.players.find(p => p.id !== me) || { online: true }).online;
       const empty = gone ? `${esc(them.name)} has dropped off. They can come back with the same link.`
-        : mine ? (call ? `Describe it out loud. ${esc(them.name)}’s guesses show up here.` : '')
-        : call ? `${esc(them.name)} is describing. Listen up.` : `${esc(them.name)} is thinking of a hint.`;
+        : mine ? (call ? `Describe it out loud. When ${esc(them.name)} says the word, press “Got it!”` : '')
+        : call ? `${esc(them.name)} is describing. Say your guesses out loud, and press “Got it!” when you’re right.` : `${esc(them.name)} is thinking of a hint.`;
       const html = c.chat.map(l => `<li class="${l.kind} ${(l.kind === 'hint') === mine ? 'mine' : ''}">${esc(l.text)}${l.close ? ' <small>so close</small>' : ''}</li>`).join('')
         + ((gone || !c.chat.length) && empty ? `<li class="empty">${empty}</li>` : '');
       if (chat.dataset.html !== html) { chat.dataset.html = html; chat.innerHTML = html; chat.scrollTop = chat.scrollHeight; }
@@ -211,17 +203,14 @@ window.GameUIs.taboo = (() => {
   function recap(root, room) {
     const p = page(root, room.view);
     ui.update = room => {
-      const v = room.view, mine = v.describer === room.me, call = v.mode === 'call';
+      const v = room.view, mine = v.describer === room.me;
       const n = v.log.filter(c => c.how === 'got').length, over = v.round + 1 >= v.rounds;
       p.innerHTML = `<h1>${n ? `${words(n)} that round` : 'Nothing that round'}</h1>
         <p class="tb-nums"><span><b>${v.score}</b> so far</span><span><b>${v.best}</b> best streak</span></p>
         <div class="go"></div>
-        ${call ? `<p>${mine ? `${nameOf(room, other(room).id)} can check the banned words now, and take back any you said.` : 'Now you can see the banned words. Did you hear one?'}</p>` : ''}
-        <ul class="tb-log">${v.log.map(c => `<li><b>${esc(c.word)}</b><p>${c.banned.map(esc).join(', ')}</p>${
-          call && !mine && c.how === 'got' ? `<button type="button" class="tb-line" data-n="${c.n}">You said it!</button>` : `<span class="how">${HOW[c.how]}</span>`}</li>`).join('')}</ul>`;
+        <ul class="tb-log">${v.log.map(c => `<li><b>${esc(c.word)}</b><p>${c.banned.map(esc).join(', ')}</p><span class="how">${HOW[c.how]}</span></li>`).join('')}</ul>`;
       const go = button(over ? 'See the final score' : mine ? `Swap: ${other(room).name} describes` : 'Swap: you describe', () => latest.send({ type: 'next' }));
       p.querySelector('.go').append(go);
-      for (const b of p.querySelectorAll('[data-n]')) b.onclick = () => latest.send({ type: 'caught', n: +b.dataset.n });
     };
   }
 
@@ -242,7 +231,7 @@ window.GameUIs.taboo = (() => {
   // --- waiting room -------------------------------------------------------------
   const HELP = {
     type: 'The describer types hints, and the buzzer catches banned words by itself.',
-    call: 'Ring each other first. The describer talks, and the guesser has a “You said it!” button.',
+    call: 'Ring each other first. One describes, the other guesses out loud, and either of you presses “Got it!”',
   };
   function renderWaiting(root, room, { link, copy, copyCode, start }) {
     ui = null; heard = null;

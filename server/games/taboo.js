@@ -10,8 +10,8 @@ for (const c of CARDS) { learn(c.word); c.banned.forEach(learn); }
 
 const ROUND_MS = 60000;
 const LEAD_MS = 3000; // "get ready" before the first card
-const SKIPS = 3;
 const ROUNDS = [2, 4, 6, 8];
+const SETTLE_MS = 1200; // both players may press "Got it!" for the same card
 const HINT_MAX = 80;
 const GUESS_MAX = 40;
 const CHAT_MAX = 40;
@@ -34,7 +34,6 @@ function createGame(players, options) {
     rounds: ROUNDS.includes(o.rounds) ? o.rounds : 6,
     phase: 'ready', // ready → lead → play → recap → lead … → done
     round: 0,       // counts from 0
-    skips: SKIPS,
     deck: [],       // lasts for the whole session, so "Play again" brings new cards
     cardNo: 0,
     card: null,     // { n, word, banned, chat }
@@ -49,12 +48,11 @@ const isDescriber = (game, id) => describer(game) === id;
 function draw(game) {
   if (!game.deck.length) game.deck = shuffle([...CARDS]);
   const { word, banned } = game.deck.pop();
-  game.card = { n: ++game.cardNo, word, banned: shuffle([...banned]), chat: [] };
+  game.card = { n: ++game.cardNo, word, banned: shuffle([...banned]), chat: [], at: clock.now() };
 }
 
 function lead(game) {
   game.phase = 'lead';
-  game.skips = SKIPS;
   game.card = null;
   game.endsAt = clock.now() + LEAD_MS;
   return game;
@@ -111,8 +109,6 @@ function guess(game, playerId, { n, text }) {
 function skip(game, playerId, { n }) {
   if (!live(game, n)) return game;
   if (!isDescriber(game, playerId)) throw new Error('Only the describer can skip');
-  if (game.skips <= 0) throw new Error('No skips left this round');
-  game.skips--;
   finish(game, 'skip');
   draw(game);
   return game;
@@ -126,20 +122,13 @@ function pass(game, playerId, { n }) {
   return game;
 }
 
-// On a call nobody can check the hints but the guesser. They call the card in
-// play, or one from the round just gone, once they can see its banned words.
-function caught(game, playerId, { n }) {
-  if (game.mode !== 'call') throw new Error('The buzzer checks typed hints');
-  if (live(game, n)) {
-    if (isDescriber(game, playerId)) throw new Error('Only the guesser can call it');
-    finish(game, 'buzz');
-    draw(game);
-    return game;
-  }
-  if (game.phase !== 'recap') return game;
-  if (isDescriber(game, playerId)) throw new Error('Only the guesser can call it');
-  const c = game.log.find(c => c.n === n && c.round === game.round);
-  if (c && c.how === 'got') c.how = 'buzz';
+// On a call the guess is spoken, so either player can say it was right. If they
+// both press, the second press mustn't count for the card that just came up.
+function correct(game, playerId, { n }) {
+  if (game.mode !== 'call') throw new Error('Type the guess');
+  if (!live(game, n) || clock.now() - game.card.at < SETTLE_MS) return game;
+  finish(game, 'got');
+  draw(game);
   return game;
 }
 
@@ -184,7 +173,6 @@ function viewFor(game, playerId) {
     describer: describer(game),
     // Time left rather than a time of day: phone clocks disagree.
     left: game.endsAt == null ? null : Math.max(0, game.endsAt - clock.now()),
-    skips: game.skips,
     score: game.log.filter(c => c.how === 'got').length,
     run,
     best,
@@ -202,7 +190,6 @@ module.exports = {
   CARDS,
   ROUND_MS,
   LEAD_MS,
-  SKIPS,
   clock,
   createGame,
   viewFor,
@@ -216,7 +203,7 @@ module.exports = {
       case 'guess': return guess(game, playerId, action);
       case 'skip': return skip(game, playerId, action);
       case 'pass': return pass(game, playerId, action);
-      case 'caught': return caught(game, playerId, action);
+      case 'correct': return correct(game, playerId, action);
       case 'next': return next(game);
       case 'restart': return restart(game);
       default: throw new Error('Unknown action');
