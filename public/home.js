@@ -11,10 +11,16 @@
     document.getElementById('code').addEventListener('input', () => { document.getElementById('joinError').textContent = ''; });
   }
 
-  // Space the hand evenly however many cards it has. A card's --i only sets its place in the order.
+  // Deal the cards into even rows, about seven to a row at most. A card's --i only sets its place in the order.
   const slots = [...document.querySelectorAll('.slot')], place = s => parseFloat(s.style.getPropertyValue('--i'));
-  document.documentElement.style.setProperty('--n', slots.length);
-  slots.sort((a, b) => place(a) - place(b)).forEach((s, i) => s.style.setProperty('--i', (i - (slots.length - 1) / 2) * 1.02));
+  const rows = Math.ceil(slots.length / 7), per = Math.ceil(slots.length / rows);
+  document.documentElement.style.setProperty('--n', per);
+  document.documentElement.style.setProperty('--rows', rows);
+  slots.sort((a, b) => place(a) - place(b)).forEach((s, i) => {
+    const r = Math.floor(i / per), inRow = Math.min(per, slots.length - r * per);
+    s.style.setProperty('--r', r);
+    s.style.setProperty('--i', i % per - (inRow - 1) / 2);
+  });
 
   // Cards
   for (const lift of document.querySelectorAll('.lift')) {
