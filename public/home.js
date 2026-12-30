@@ -1,4 +1,4 @@
-// Homepage: stretchy title, card tilt and flip, room-code errors.
+// Homepage: cut-out title, card tilt and flip, room-code errors.
 (() => {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -45,85 +45,87 @@
     });
   }
 
-  // Title: letters share the box; the ones near the pointer take more of it.
-  const title = document.getElementById('title');
-  const FS = 200, GAP = 8;
+  // Title: every letter is a scrap of paper that keeps swapping typeface and colour.
+  const EVERY = 540; // ms between swaps
+  const FACES = ['Bungee', 'Shrikhand', 'Abril Fatface', 'Rubik Mono One', 'Chango', 'Alfa Slab One', 'Bowlby One', 'Bagel Fat One', 'Kablammo'];
+  const PAPERS = [['#eb2a14', '#fff'], ['#fff', '#eb2a14'], ['#2436ff', '#fff'], ['#ffbe0b', '#1d0b2e'], ['#1d0b2e', '#ffb0d8'], ['#0a6b45', '#ffbe0b'], ['#fff', '#2436ff'], ['#7ccbf0', '#1d0b2e']];
+  const TILT = [-5, 4, -3, 6, -4, 5, -6, 3, -4, 5, -3];
   const HEART = '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 100C18 74 0 56 0 30 0 12 12 0 27 0c10 0 18 5 23 14C55 5 63 0 73 0c15 0 27 12 27 30 0 26-18 44-50 70z"/></svg>';
+  const title = document.getElementById('title');
+  const ctx = document.createElement('canvas').getContext('2d');
+  const other = (now, list) => (now + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length;
 
-  function setup() {
-    const lines = [...title.querySelectorAll('.line')].map(line => {
-      const chars = [...line.textContent.trim()];
-      line.innerHTML = chars.map(c => c === '♥' ? HEART : `<i>${c}</i>`).join('');
-      return [...line.children].map(node => ({ node, heart: node.tagName !== 'I' }));
-    });
-    title.classList.add('ready');
-
-    // Letter widths at the font's narrowest, normal and widest settings.
-    for (const l of lines.flat()) {
-      if (l.heart) { l.w = [100, 100, 100]; continue; }
-      l.w = [50, 100, 150].map(s => { l.node.style.fontStretch = `${s}%`; return l.node.offsetWidth; });
+  function paint(cut, snap) {
+    const [bg, fg] = PAPERS[cut.paper], paper = document.createElement('span');
+    paper.className = snap ? 'paper snap' : 'paper';
+    paper.style.cssText = `--bg:${bg};--fg:${fg}`;
+    if (cut.char === '♥') paper.innerHTML = HEART;
+    else {
+      // Centre the letter's actual ink on the 172 x 200 paper, whatever the typeface.
+      const face = FACES[cut.face];
+      ctx.font = `200px "${face}"`;
+      const m = ctx.measureText(cut.char);
+      const w = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, h = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+      const base = 100 + (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2, s = Math.min(136 / w, 156 / h);
+      const x = 86 - (w / 2 - m.actualBoundingBoxLeft) * s, y = 100 - (base - m.actualBoundingBoxAscent + h / 2) * s;
+      paper.innerHTML = `<b style="font-family:'${face}';transform:translate(${x}px,${y}px) scale(${s})">${cut.char}</b>`;
     }
-    const ctx = document.createElement('canvas').getContext('2d');
-    ctx.font = `900 ${FS}px Anybody, "Arial Black", sans-serif`;
-    const m = ctx.measureText('E');
-    const cap = m.actualBoundingBoxAscent;
-    const capTop = (FS - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent - cap;
-
-    let W, H, box;
-    const size = () => { box = title.getBoundingClientRect(); W = box.width; H = box.height - (innerWidth > 760 ? 0 : 4); };
-    size();
-    addEventListener('resize', () => { size(); if (still) draw(); });
-
-    let target = null, lastMove = -1e9;
-    const at = { x: .5, y: .5, pull: 0 };
-    addEventListener('pointermove', e => {
-      target = { x: (e.clientX - box.left) / W, y: (e.clientY - box.top) / H };
-      lastMove = performance.now();
-    });
-
-    function draw() {
-      const rows = lines.map((_, r) => 1 + at.pull * .9 * Math.exp(-(((r + .5) / lines.length - at.y) ** 2) * 9));
-      const rowSum = rows.reduce((a, b) => a + b);
-      let y = 0;
-      lines.forEach((line, r) => {
-        const h = (H - GAP * (lines.length - 1)) * rows[r] / rowSum;
-        const weights = line.map((l, i) =>
-          l.w[1] ** .6 * (1 + at.pull * 2.4 * Math.exp(-(((i + .5) / line.length - at.x) ** 2) * 22)));
-        const sum = weights.reduce((a, b) => a + b);
-        const room = W - GAP * (line.length - 1);
-        let x = 0;
-        line.forEach((l, i) => {
-          const w = room * weights[i] / sum;
-          if (l.heart) l.node.style.transform = `translate(${x}px,${y}px) scale(${w / 100},${h / 100})`;
-          else {
-            // Use the font's own width axis first, then scale the remainder.
-            const sy = h / cap, want = w / sy, [a, b, c] = l.w;
-            const s = want < b ? 100 - 50 * (b - want) / (b - a || 1) : 100 + 50 * (want - b) / (c - b || 1);
-            const st = Math.min(150, Math.max(50, s));
-            const got = st < 100 ? a + (b - a) * (st - 50) / 50 : b + (c - b) * (st - 100) / 50;
-            l.node.style.fontStretch = `${st.toFixed(1)}%`;
-            l.node.style.transform = `translate(${x}px,${y}px) scale(${w / got},${sy}) translateY(${-capTop}px)`;
-          }
-          x += w + GAP;
-        });
-        y += h + GAP;
-      });
-    }
-
-    if (still) { draw(); return; }
-    (function frame(t) {
-      // With no pointer around, the bulge wanders by itself.
-      const idle = !target || t - lastMove > 2500;
-      const to = idle ? { x: .5 + .5 * Math.sin(t / 1900), y: .5 + .45 * Math.sin(t / 2700) } : target;
-      const k = idle ? .03 : .12;
-      at.x += (Math.min(1.1, Math.max(-.1, to.x)) - at.x) * k;
-      at.y += (Math.min(1.1, Math.max(-.1, to.y)) - at.y) * k;
-      at.pull += ((idle ? .6 : 1) - at.pull) * .05;
-      draw();
-      requestAnimationFrame(frame);
-    })(performance.now());
+    cut.el.replaceChildren(paper);
+  }
+  function swap(cut) {
+    cut.face = other(cut.face, FACES);
+    cut.paper = other(cut.paper, PAPERS);
+    paint(cut, !still);
   }
 
-  const font = document.fonts.load('900 200px Anybody', 'GAMESFORU').catch(() => {});
-  Promise.race([font, new Promise(r => setTimeout(r, 2500))]).then(setup);
+  function setup() {
+    const cuts = [...'GAMESFOR♥US'].map((char, k) => {
+      const el = document.createElement('span');
+      el.className = 'cut';
+      el.style.setProperty('--rot', `${TILT[k]}deg`);
+      const cut = { el, char, face: k * 4 % FACES.length, paper: k * 3 % PAPERS.length };
+      paint(cut);
+      el.addEventListener('pointerenter', () => swap(cut));
+      return cut;
+    });
+    const row = (...parts) => {
+      const r = document.createElement('span');
+      r.className = 'row';
+      parts.forEach((part, i) => {
+        if (i) r.append(Object.assign(document.createElement('span'), { className: 'gap' }));
+        r.append(...part.map(c => c.el));
+      });
+      return r;
+    };
+    const fit = Object.assign(document.createElement('span'), { className: 'fit' });
+    fit.setAttribute('aria-hidden', 'true');
+    title.replaceChildren(fit);
+    title.className = 'ready';
+
+    // One line where there's width for it, two on phones, scaled to fill the space.
+    let lines;
+    function layout() {
+      const W = title.clientWidth, H = title.clientHeight, n = W / H > 4 ? 1 : 2;
+      if (n !== lines) fit.replaceChildren(...n === 1
+        ? [row(cuts.slice(0, 5), cuts.slice(5, 8), cuts.slice(8, 9), cuts.slice(9))]
+        : [row(cuts.slice(0, 5)), row(cuts.slice(5))]);
+      lines = n;
+      const w = fit.offsetWidth, h = fit.offsetHeight, fy = H / (h + 20);
+      const sx = Math.min(W / w, fy * 1.3), sy = Math.min(fy, sx * 1.3);
+      fit.style.transform = `translate(${(W - w * sx) / 2}px,${(H - h * sy) / 2}px) scale(${sx},${sy})`;
+    }
+    layout();
+    addEventListener('resize', layout);
+
+    if (still) return;
+    let last;
+    setInterval(() => {
+      const rest = cuts.filter(c => c !== last);
+      swap(last = rest[Math.floor(Math.random() * rest.length)]);
+    }, EVERY);
+  }
+
+  title.className = 'wait';
+  const fonts = Promise.all(FACES.map(f => document.fonts.load(`200px "${f}"`, 'GAMESFORU').catch(() => {})));
+  Promise.race([fonts, new Promise(r => setTimeout(r, 2500))]).then(setup);
 })();
