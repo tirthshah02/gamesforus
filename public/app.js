@@ -9,6 +9,16 @@
   let room = null;
   const GAME_ID = document.body.dataset.game;
   const BASE = `/${GAME_ID}/`;
+  // Cards, words and so on this browser has had in this game, oldest first. The server
+  // reads it when we create or join a room, so a new room brings new ones.
+  const SEEN = `seen:${GAME_ID}`;
+  const seen = () => { try { const s = JSON.parse(store.get(SEEN)); return Array.isArray(s) ? s : []; } catch { return []; } };
+  function note(ids) {
+    const old = seen();
+    if (!ids.length || old.slice(-ids.length).join() === ids.join()) return;
+    const now = new Set(ids);
+    store.set(SEEN, JSON.stringify([...old.filter(id => !now.has(id)), ...ids].slice(-6000)));
+  }
   const roomUrl = code => `${BASE}?room=${code}`;
 
   $('name').value = store.get('name') || '';
@@ -40,7 +50,7 @@
 
   async function enterRoom(code, extra = {}) {
     const token = store.get(`token:${code}`);
-    const r = await call('join', { code, name: $('name').value, token, ...extra });
+    const r = await call('join', { code, name: $('name').value, token, seen: seen(), ...extra });
     if (!r.ok) {
       // We were in this room a moment ago: the server restarted, which ends every room.
       const gone = room && room.code === code && r.error === 'Room not found';
@@ -59,7 +69,7 @@
         b.className = cls;
         b.textContent = text;
         b.onclick = async () => {
-          const r = await call('create', { name: $('name').value, gameId: g.id, ...extra });
+          const r = await call('create', { name: $('name').value, gameId: g.id, seen: seen(), ...extra });
           if (r.ok) { store.set(`token:${r.code}`, r.token); history.replaceState(null, '', roomUrl(r.code)); }
         };
         $('gameList').append(b);
@@ -80,6 +90,7 @@
     if (r.gameId !== GAME_ID) { location.replace(`/${r.gameId}/?room=${r.code}`); return; }
     room = r;
     document.title = r.gameName;
+    if (r.seen) note(r.seen);
     if (!r.started) renderWaiting(r);
     else {
       show('game');

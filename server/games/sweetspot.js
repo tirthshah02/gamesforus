@@ -6,6 +6,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { Memory } = require('../memory');
 
 const CARDS = fs.readFileSync(path.join(__dirname, '..', 'content', 'sweetspot.txt'), 'utf8')
   .split('\n')
@@ -14,6 +15,8 @@ const CARDS = fs.readFileSync(path.join(__dirname, '..', 'content', 'sweetspot.t
     const [left, right] = line.split('|').map(s => s.trim());
     return { left, right };
   });
+
+const textOf = c => `${c.left}|${c.right}`;
 
 const TOGETHER_CARDS = 7; // each bullseye adds one more
 const TEAM_GOAL = 10;
@@ -29,16 +32,9 @@ function points(needle, target) {
   return band ? band[1] : 0;
 }
 
-function shuffle(a) {
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-function createGame(players) {
+function createGame(players, _options, memory = new Memory()) {
   return {
+    memory, // cards anyone here has already played
     players: players.map(p => ({ id: p.id, name: p.name })),
     teams: Object.fromEntries(players.map((p, i) => [p.id, i % 2])),
     mode: 'together',
@@ -78,7 +74,7 @@ function members(game, team) {
 }
 
 function draw(game) {
-  if (!game.deck.length) game.deck = shuffle([...CARDS]);
+  if (!game.deck.length) game.deck = game.memory.deck(CARDS, textOf);
   return game.deck.pop();
 }
 
@@ -167,6 +163,7 @@ function reveal(game) {
     game.scores[0] += r.points;
     if (r.points === 4) game.left++;
   }
+  game.memory.mark(textOf(r.cards[r.pick]));
   game.history.push({ ...r.cards[r.pick], clue: r.clue, giver: r.giver, team: r.team, points: r.points, target: r.target, needle: r.needle });
   game.phase = 'reveal';
 }
@@ -239,6 +236,7 @@ module.exports = {
   name: 'Sweet Spot',
   minPlayers: 2,
   maxPlayers: 10,
+  remembers: true,
   TOGETHER_CARDS,
   TEAM_GOAL,
   CARDS,

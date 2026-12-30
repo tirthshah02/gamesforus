@@ -6,6 +6,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { Memory } = require('../memory');
 const { randomInt } = require('crypto');
 
 const TURNS = 9;
@@ -48,22 +49,20 @@ const same = (a, b) => {
   return x === y || x + 's' === y || y + 's' === x || x + 'es' === y || y + 'es' === x;
 };
 
-function createGame(players, options) {
+function createGame(players, options, memory = new Memory()) {
   const asked = options && options.pack;
   const pack = Object.hasOwn(PACKS, asked) ? asked : DEFAULT_PACK;
-  const game = { players: players.map(p => ({ id: p.id, name: p.name })), pack, used: [], starter: randomInt(2) };
+  const game = { players: players.map(p => ({ id: p.id, name: p.name })), pack, memory, starter: randomInt(2) };
   return deal(game);
 }
 
 function deal(game) {
-  // Playing again in the same room brings new words until the pack runs low.
-  const all = PACKS[game.pack].words;
-  let fresh = all.filter(w => !game.used.includes(w));
-  if (fresh.length < SIZE) { game.used = []; fresh = all; }
+  // Words neither player has had before, then the ones they had longest ago.
+  const words = game.memory.deck(PACKS[game.pack].words).slice(-SIZE);
   const spots = shuffle(LAYOUT.flatMap(([a, b, n]) => Array.from({ length: n }, () => [a, b])));
   const [a, b] = game.players;
-  game.words = shuffle(fresh).slice(0, SIZE);
-  game.used.push(...game.words);
+  game.words = shuffle(words);
+  for (const w of game.words) game.memory.mark(w);
   game.keys = { [a.id]: spots.map(s => s[0]), [b.id]: spots.map(s => s[1]) };
   game.found = [];
   game.misses = { [a.id]: [], [b.id]: [] }; // words shown to be neutral on that player's key
@@ -173,6 +172,7 @@ module.exports = {
   name: 'Codenames Duet',
   minPlayers: 2,
   maxPlayers: 2,
+  remembers: true,
   PACKS, LAYOUT, TURNS,
   createGame,
   viewFor,

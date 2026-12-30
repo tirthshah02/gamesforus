@@ -5,6 +5,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { Memory } = require('../memory');
 const { CODE, LEVELS, DOTS, encode, timeline } = require('../../public/games/morse-code');
 
 const WORDS = { short: [], long: [], phrase: [] };
@@ -48,8 +49,9 @@ function hits(guess, answer) {
   return ok;
 }
 
-function createGame(players) {
+function createGame(players, _options, memory = new Memory()) {
   return {
+    memory, // words anyone here has already decoded
     players: players.map(p => ({ id: p.id, name: p.name })),
     // Levels live in each player's browser, which hands them over with `profile`.
     progress: Object.fromEntries(players.map(p => [p.id, { level: 0, recent: [], loaded: false }])),
@@ -93,7 +95,7 @@ function pickText(game, level) {
   const { kind, letters } = LEVELS[level];
   if (kind !== 'letter') {
     const fresh = WORDS[kind].filter(w => !game.used.includes(w) && [...lettersOf(w)].every(c => letters.includes(c)));
-    return any(fresh.length ? fresh : WORDS[kind]);
+    return game.memory.deck(fresh.length ? fresh : WORDS[kind]).pop();
   }
   const before = level ? LEVELS[level - 1].letters : '';
   const last = game.used[game.used.length - 1];
@@ -221,6 +223,7 @@ function finish(game) {
       round.unlocked[id] = p.level;
     }
   }
+  if (!sender && LEVELS[level].kind !== 'letter') game.memory.mark(text);
   game.rounds.push(round);
   game.live = null;
   game.phase = 'reveal';
@@ -286,6 +289,7 @@ module.exports = {
   name: 'Morse Decode',
   minPlayers: 2,
   maxPlayers: 2,
+  remembers: true,
   WORDS, CODE, LEVELS, ROUNDS, LEAD_MS, GRACE_MS, PAY,
   clock, hits, createGame, viewFor, deadline, tick,
   act(game, playerId, action) {

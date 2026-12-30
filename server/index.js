@@ -1,13 +1,15 @@
 // gamesforus server: rooms + realtime play over socket.io.
 // Each game module (server/games/*.js) exposes createGame / act / viewFor.
 // Optional: deadline + tick (a game with a clock), live (fast messages that skip
-// the whole-room update, such as pen strokes), presence (who is connected).
+// the whole-room update, such as pen strokes), presence (who is connected),
+// remembers (createGame gets the room's Memory, so new games bring new content).
 
 const path = require('path');
 const http = require('http');
 const crypto = require('crypto');
 const express = require('express');
 const { Server } = require('socket.io');
+const { Memory } = require('./memory');
 
 const GAMES = {
   leastcount: require('./games/leastcount'),
@@ -65,6 +67,7 @@ function publicRoom(room, playerId) {
     me: playerId,
     players: room.players.map(p => ({ id: p.id, name: p.name, online: p.sockets.size > 0 })),
     started: !!room.state,
+    seen: game.remembers ? room.memory.shown : undefined, // for this browser to note
     view: room.state ? game.viewFor(room.state, playerId) : null,
   };
 }
@@ -114,14 +117,15 @@ io.on('connection', socket => {
   };
 
   // A solo room starts at once with just its host, so nobody can join it.
-  socket.on('create', handle(({ name, gameId, solo }) => {
+  socket.on('create', handle(({ name, gameId, solo, seen }) => {
     const game = GAMES[gameId];
     if (!game) throw new Error('Unknown game');
     if (solo && !game.solo) throw new Error(`Need at least ${game.minPlayers} players`);
     const player = { id: crypto.randomUUID(), name: solo ? 'You' : cleanName(name), sockets: new Set() };
-    const room = { code: newCode(), gameId, hostId: player.id, players: [player], state: null, touched: Date.now() };
+    const room = { code: newCode(), gameId, hostId: player.id, players: [player], state: null, memory: new Memory(), touched: Date.now() };
+    if (game.remembers) room.memory.add(seen);
     if (solo) {
-      room.state = game.createGame([{ id: player.id, name: player.name }]);
+      room.state = game.createGame([{ id: player.id, name: player.name }], undefined, game.remembers ? room.memory : undefined);
       game.act(room.state, player.id, { type: 'deal' });
     }
     rooms.set(room.code, room);
@@ -129,7 +133,7 @@ io.on('connection', socket => {
     return { code: room.code, token: player.id };
   }));
 
-  socket.on('join', handle(({ code, name, token }) => {
+  socket.on('join', handle(({ code, name, token, seen }) => {
     const room = rooms.get(String(code || '').toUpperCase());
     if (!room) throw new Error('Room not found');
     room.touched = Date.now();
@@ -139,6 +143,7 @@ io.on('connection', socket => {
       if (room.players.length >= GAMES[room.gameId].maxPlayers) throw new Error('Room is full');
       player = { id: crypto.randomUUID(), name: cleanName(name), sockets: new Set() };
       room.players.push(player);
+      if (GAMES[room.gameId].remembers) room.memory.add(seen);
     }
     attach(room, player);
     return { code: room.code, token: player.id };
@@ -150,7 +155,7 @@ io.on('connection', socket => {
     const game = GAMES[room.gameId];
     if (player.id !== room.hostId) throw new Error('Only the host can start');
     if (room.players.length < (game.solo ? 1 : game.minPlayers)) throw new Error(`Need at least ${game.minPlayers} players`);
-    room.state = game.createGame(room.players.map(p => ({ id: p.id, name: p.name })), options);
+    room.state = game.createGame(room.players.map(p => ({ id: p.id, name: p.name })), options, game.remembers ? room.memory : undefined);
     game.act(room.state, player.id, { type: 'deal' });
     broadcast(room);
   }));

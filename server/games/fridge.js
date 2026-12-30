@@ -5,6 +5,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { Memory } = require('../memory');
 
 const WORDS = fs.readFileSync(path.join(__dirname, '..', 'content', 'fridge.txt'), 'utf8')
   .split('\n').map(s => s.trim()).filter(s => s && !s.startsWith('#'));
@@ -67,7 +68,7 @@ function cleanWords(text) {
     .slice(0, OWN_MAX);
 }
 
-function createGame(players, options) {
+function createGame(players, options, memory = new Memory()) {
   const o = options || {};
   const own = cleanWords(o.words);
   return {
@@ -77,6 +78,7 @@ function createGame(players, options) {
     seconds: SECONDS.includes(o.seconds) ? o.seconds : 80,
     own,
     ownDeck: [],
+    memory, // words anyone here has already drawn or guessed
     deck: [],
     phase: 'ready', // ready → choose → draw → reveal → choose … → done
     turnNo: -1,
@@ -97,7 +99,7 @@ function begin(game) {
 }
 
 function draw(game) {
-  if (!game.deck.length) game.deck = shuffle([...WORDS]);
+  if (!game.deck.length) game.deck = game.memory.deck(WORDS);
   return game.deck.pop();
 }
 
@@ -194,6 +196,7 @@ function reveal(game, ms = REVEAL_MS) {
   t.drawerPoints = Math.round(total / guessers);
   for (const p of game.players) p.score += p.id === t.drawer ? t.drawerPoints : t.got[p.id] || 0;
   if (t.ops.length) game.pictures.push({ word: t.word, by: t.drawer, got: Object.keys(t.got).length, ops: t.ops });
+  if (!game.own.includes(t.word)) game.memory.mark(t.word);
   say(game, { kind: 'word', text: t.word });
   game.phase = 'reveal';
   game.endsAt = Date.now() + ms;
@@ -308,6 +311,7 @@ module.exports = {
   name: 'Fridge Art',
   minPlayers: 2,
   maxPlayers: 10,
+  remembers: true,
   WORDS,
   WORD_MAX,
   squash,

@@ -4,6 +4,7 @@
 // word is never in the guesser's view until its card is finished.
 
 const { broken, check, learn } = require('./taboo-words');
+const { Memory } = require('../memory');
 
 const CARDS = require('../content/taboo.json');
 for (const c of CARDS) { learn(c.word); c.banned.forEach(learn); }
@@ -26,7 +27,7 @@ function shuffle(a) {
   return a;
 }
 
-function createGame(players, options) {
+function createGame(players, options, memory = new Memory()) {
   const o = options || {};
   return {
     players: players.map(p => ({ id: p.id, name: p.name })),
@@ -34,6 +35,7 @@ function createGame(players, options) {
     rounds: ROUNDS.includes(o.rounds) ? o.rounds : 6,
     phase: 'ready', // ready → lead → play → recap → lead … → done
     round: 0,       // counts from 0
+    memory,         // cards anyone here has already had
     deck: [],       // lasts for the whole session, so "Play again" brings new cards
     cardNo: 0,
     card: null,     // { n, word, banned, chat }
@@ -46,7 +48,7 @@ const describer = game => game.players[game.round % game.players.length].id;
 const isDescriber = (game, id) => describer(game) === id;
 
 function draw(game) {
-  if (!game.deck.length) game.deck = shuffle([...CARDS]);
+  if (!game.deck.length) game.deck = game.memory.deck(CARDS, c => c.word);
   const { word, banned } = game.deck.pop();
   game.card = { n: ++game.cardNo, word, banned: shuffle([...banned]), chat: [], at: clock.now() };
 }
@@ -61,6 +63,7 @@ function lead(game) {
 // how: got | skip | pass | buzz | time
 function finish(game, how, said = null) {
   const { n, word, banned } = game.card;
+  game.memory.mark(word);
   game.log.push({ n, round: game.round, word, banned, by: describer(game), how, said });
   game.card = null;
 }
@@ -187,6 +190,7 @@ module.exports = {
   name: 'Taboo',
   minPlayers: 2,
   maxPlayers: 2,
+  remembers: true,
   CARDS,
   ROUND_MS,
   LEAD_MS,
