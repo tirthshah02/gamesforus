@@ -15,7 +15,7 @@ window.GameUIs.colour = (() => {
 
   // --- colour helpers ---------------------------------------------------
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const rand = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
+  const START = { h: 0, s: 50, l: 100 }; // every guess starts white; the colour comes in as Light comes down
   const css = ({ h, s, l }) => `hsl(${h} ${s}% ${l}%)`;
 
   function hslToRgb({ h, s, l }) {
@@ -46,6 +46,7 @@ window.GameUIs.colour = (() => {
     [284, 'Violet'], [304, 'Purple'], [326, 'Magenta'], [346, 'Rose'], [360, 'Red']];
   function colourName(hex) {
     const { h, s, l } = hexToHsl(hex);
+    if (l > 98) return 'White';
     if (s < 10) return l < 20 ? 'Charcoal' : l > 85 ? 'Chalk' : l < 50 ? 'Slate' : 'Stone';
     let name = HUES.find(([max]) => h < max)[1];
     if (name === 'Orange' && l < 40) name = 'Rust';
@@ -94,7 +95,7 @@ window.GameUIs.colour = (() => {
     const locked = phase === 'guess' && !!v.myGuess;
 
     if (v.roundNo !== draftRound) { draft = null; draftRound = v.roundNo; }
-    if (!draft) draft = v.myGuess ? { ...v.myGuess } : { h: rand(0, 359), s: rand(30, 60), l: rand(42, 58) };
+    if (!draft) draft = v.myGuess ? { ...v.myGuess } : { ...START };
 
     const k = [v.roundNo, phase, locked, v.rounds.length].join('|');
     if (k === key && root.querySelector('.cr')) {
@@ -217,12 +218,15 @@ window.GameUIs.colour = (() => {
       const rgb = hslToRgb(draft);
       paintScreen(page, css(draft), inkOn(rgb));
       name.textContent = colourName('#' + rgb.map(x => x.toString(16).padStart(2, '0')).join(''));
-      const hues = [0, 60, 120, 180, 240, 300, 360].map(x => `hsl(${x} ${s}% ${l}%)`).join(',');
+      // Near white or black every hue looks the same, so these two sliders
+      // keep showing colour to aim for.
+      const tl = Math.min(80, Math.max(20, l));
+      const hues = [0, 60, 120, 180, 240, 300, 360].map(x => `hsl(${x} ${s}% ${tl}%)`).join(',');
       inputs.h.style.setProperty('--track', `linear-gradient(to right, ${hues})`);
-      inputs.s.style.setProperty('--track', `linear-gradient(to right, hsl(${h} 0% ${l}%), hsl(${h} 100% ${l}%))`);
+      inputs.s.style.setProperty('--track', `linear-gradient(to right, hsl(${h} 0% ${tl}%), hsl(${h} 100% ${tl}%))`);
       inputs.l.style.setProperty('--track', `linear-gradient(to right, #000, hsl(${h} ${s}% 50%), #fff)`);
       for (const k in inputs) {
-        inputs[k].style.setProperty('--thumb', css(draft));
+        inputs[k].style.setProperty('--thumb', css(k === 'l' ? draft : { h, s, l: tl }));
         outs[k].textContent = draft[k] + outs[k].dataset.unit;
       }
     }
