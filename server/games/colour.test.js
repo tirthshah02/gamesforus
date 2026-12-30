@@ -90,3 +90,12 @@ test('rejects nonsense colours', () => {
   assert.throws(() => g.guess(s, 'a', { h: 'x', s: 5, l: 50 }), /not a colour/);
   assert.throws(() => g.guess(s, 'z', { h: 1, s: 5, l: 50 }), /not in this game/);
 });
+
+test('one player: each lock-in reveals straight away', () => {
+  const s = g.createGame([{ id: 'a', name: 'A' }]);
+  for (let i = 0; i < g.ROUNDS; i++) {
+    live(s);
+    g.guess(s, 'a', { h: 0, s: 0, l: 50 });
+    assert.equal(s.phase, i === g.ROUNDS - 1 ? 'done' : 'reveal');
+  }
+});

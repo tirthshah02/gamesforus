@@ -142,6 +142,7 @@ module.exports = {
   id: 'tiles',
   name: 'Tile for Tile',
   minPlayers: 2,
+  solo: true, // the lobby also offers "Play by yourself"
   maxPlayers: 8,
   LEVELS,
   LEAD_MS,

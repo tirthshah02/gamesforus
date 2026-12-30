@@ -141,11 +141,11 @@ window.GameUIs.colour = (() => {
     stage.append(el('div', 'cr-chip',
       `<div class="cr-chip-top"><span>?</span></div>
        <div class="cr-chip-label"><span class="cr-mono">No. ${pad(v.rounds.length + 1)} / ${pad(v.total)}</span><strong>Ready?</strong></div>`));
-    stage.append(el('p', 'cr-lede', `A colour appears for <b>${v.showMs / 1000} seconds</b>, for everyone at once. Then it’s gone, and you make it again from memory.`));
+    stage.append(el('p', 'cr-lede', `A colour appears for <b>${v.showMs / 1000} seconds</b>${v.players.length > 1 ? ', for everyone at once' : ''}. Then it’s gone, and you make it again from memory.`));
     const b = el('button', 'cr-btn', 'Show the colour');
     b.onclick = () => send({ type: 'go' });
     stage.append(b);
-    stage.append(el('p', 'cr-who', v.players.map(p => `<span class="cr-pill">${esc(p.name)}${p.id === room.me ? '<i>you</i>' : ''}</span>`).join('')));
+    if (v.players.length > 1) stage.append(el('p', 'cr-who', v.players.map(p => `<span class="cr-pill">${esc(p.name)}${p.id === room.me ? '<i>you</i>' : ''}</span>`).join('')));
     page.append(stage);
   }
 
@@ -262,9 +262,9 @@ window.GameUIs.colour = (() => {
     sorted.forEach((p, i) => {
       const g = r.guesses[p.id];
       const b = el('div', 'cr-band',
-        `<span class="cr-who-band"><strong>${esc(p.name)}${p.id === room.me ? ' <small>(you)</small>' : ''}</strong>
+        `<span class="cr-who-band"><strong>${sorted.length === 1 ? 'You' : `${esc(p.name)}${p.id === room.me ? ' <small>(you)</small>' : ''}`}</strong>
            <span class="cr-mono">${colourName(g)} · ${g.toUpperCase()}</span></span>
-         ${r.scores[p.id] === best ? '<span class="cr-tag">Closest</span>' : ''}
+         ${sorted.length > 1 && r.scores[p.id] === best ? '<span class="cr-tag">Closest</span>' : ''}
          <b class="cr-score">${r.scores[p.id]}<small>%</small></b>`);
       b.style.background = g;
       b.style.color = inkOnHex(g);
@@ -296,12 +296,13 @@ window.GameUIs.colour = (() => {
     const winners = ranked.filter(p => v.totals[p.id] === top);
     const iWon = winners.some(p => p.id === room.me);
     const names = winners.map(p => p.id === room.me ? 'You' : esc(p.name));
-    const headline = winners.length > 1 ? `${names.join(' & ')} tie.` : `${names[0]} win${iWon ? '' : 's'}.`;
+    const solo = v.players.length === 1;
+    const headline = solo ? `${top} points.` : winners.length > 1 ? `${names.join(' & ')} tie.` : `${names[0]} win${iWon ? '' : 's'}.`;
 
     const stage = el('section', 'cr-stage cr-final');
     stage.append(el('p', 'cr-mono cr-say', `${v.total} colours later`));
     stage.append(el('h1', 'cr-display cr-headline', headline));
-    stage.append(el('p', 'cr-lede', `${top} points out of ${v.total * 100}.`));
+    stage.append(el('p', 'cr-lede', solo ? `Out of ${v.total * 100}.` : `${top} points out of ${v.total * 100}.`));
 
     // My palette: each real colour over my guess for it.
     const pal = el('div', 'cr-palette');
@@ -323,7 +324,7 @@ window.GameUIs.colour = (() => {
         <span class="cr-swatches">${v.rounds.map(r => `<i style="background:${r.guesses[p.id]}" title="${r.scores[p.id]}"></i>`).join('')}</span>
         <b>${v.totals[p.id]}</b>
       </li>`).join('');
-    stage.append(list);
+    if (!solo) stage.append(list);
 
     const again = el('button', 'cr-btn', 'Play again');
     again.onclick = () => send({ type: 'restart' });

@@ -138,6 +138,7 @@ module.exports = {
   id: 'colour',
   name: 'Colour Recall',
   minPlayers: 2,
+  solo: true, // the lobby also offers "Play by yourself"
   maxPlayers: 8,
   ROUNDS,
   SHOW_MS,

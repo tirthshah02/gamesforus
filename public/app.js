@@ -17,21 +17,35 @@
   function show(id) {
     for (const s of ['lobby', 'waiting', 'game']) $(s).classList.toggle('hidden', s !== id);
   }
-  function toast(msg) {
+  function toast(msg, ms = 3000) {
     const t = $('toast');
     t.textContent = msg;
     t.classList.remove('hidden');
     clearTimeout(toast.timer);
-    toast.timer = setTimeout(() => t.classList.add('hidden'), 3000);
+    if (ms) toast.timer = setTimeout(() => t.classList.add('hidden'), ms);
   }
+  const LOST = 'Connection lost. Reconnecting…';
+  let lostTimer = null;
   function call(event, payload) {
-    return new Promise(res => socket.emit(event, payload, r => { if (!r.ok) toast(r.error); res(r); }));
+    // Moves made while offline would arrive before we've rejoined the room, so don't queue them.
+    const inRoom = event !== 'create' && event !== 'join';
+    if (inRoom && !socket.connected) { toast(LOST, 0); return Promise.resolve({ ok: false, error: LOST }); }
+    return new Promise(res => {
+      const done = r => { if (!r.ok) toast(r.error); res(r); };
+      // Always answer, even if the connection drops first, so a button never stays stuck.
+      if (inRoom) socket.timeout(10000).emit(event, payload, (err, r) => done(err ? { ok: false, error: 'That didn’t go through. Try again.' } : r));
+      else socket.emit(event, payload, done);
+    });
   }
 
   async function enterRoom(code, extra = {}) {
     const token = store.get(`token:${code}`);
     const r = await call('join', { code, name: $('name').value, token, ...extra });
-    if (!r.ok) { $('lobbyError').textContent = r.error; history.replaceState(null, '', BASE); show('lobby'); return; }
+    if (!r.ok) {
+      // We were in this room a moment ago: the server restarted, which ends every room.
+      const gone = room && room.code === code && r.error === 'Room not found';
+      if (gone) { room = null; $('toast').classList.add('hidden'); }
+      $('lobbyError').textContent = gone ? 'The site just restarted, which closed your room. Create a new one to carry on.' : r.error; history.replaceState(null, '', BASE); show('lobby'); return; }
     store.set(`token:${r.code}`, r.token);
     history.replaceState(null, '', roomUrl(r.code));
   }
@@ -40,14 +54,18 @@
   fetch('/api/games').then(r => r.json()).then(games => {
     $('gameList').innerHTML = '';
     for (const g of games.filter(g => g.id === GAME_ID)) {
-      const b = document.createElement('button');
-      b.className = 'game-card';
-      b.textContent = 'Create room';
-      b.onclick = async () => {
-        const r = await call('create', { name: $('name').value, gameId: g.id });
-        if (r.ok) { store.set(`token:${r.code}`, r.token); history.replaceState(null, '', roomUrl(r.code)); }
+      const add = (text, cls, extra) => {
+        const b = document.createElement('button');
+        b.className = cls;
+        b.textContent = text;
+        b.onclick = async () => {
+          const r = await call('create', { name: $('name').value, gameId: g.id, ...extra });
+          if (r.ok) { store.set(`token:${r.code}`, r.token); history.replaceState(null, '', roomUrl(r.code)); }
+        };
+        $('gameList').append(b);
       };
-      $('gameList').append(b);
+      add('Create room', 'game-card');
+      if (g.solo) add('Play by yourself', 'game-card plain', { solo: true });
     }
   });
   $('joinForm').addEventListener('submit', e => {
@@ -121,7 +139,12 @@
   }
 
   // Re-attach to the room after a reconnect (wifi blip, server restart, phone sleep).
+  socket.on('disconnect', () => {
+    if (room) lostTimer = setTimeout(() => toast(LOST, 0), 1200); // ignore the briefest blips
+  });
   socket.on('connect', () => {
+    clearTimeout(lostTimer);
+    if ($('toast').textContent === LOST) $('toast').classList.add('hidden');
     if (!room) { boot(); return; }
     const ui = window.GameUIs[GAME_ID];
     if (ui.reconnect) ui.reconnect();

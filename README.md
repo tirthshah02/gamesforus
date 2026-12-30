@@ -18,11 +18,11 @@ The homepage (`/`) lists the games; each game has its own page at `/<id>/`. Open
 
 - **Same Word**: everyone writes a word at the same time, then the words are revealed. If they differ, each player thinks of a word that links the words just shown, and you go again until everyone writes the same word. A word that's already been said can't be used again. Matching ignores case, spaces, hyphens, accents and a plural "s" (`T-Shirt` = `tshirt`, `ball` = `balls`).
 
-- **Colour Recall**: a colour shows for 5 seconds, for everyone at once, then hides. Each player rebuilds it from memory with hue, colour and light sliders and locks in; guesses are revealed when everyone has. Each guess scores 0–100 by how close it looks (CIE76 ΔE in Lab, `score()` in `server/games/colour.js`). Five colours a game; highest total wins.
+- **Colour Recall**: a colour shows for 5 seconds, for everyone at once, then hides. Each player rebuilds it from memory with hue, colour and light sliders and locks in; guesses are revealed when everyone has. Each guess scores 0–100 by how close it looks (CIE76 ΔE in Lab, `score()` in `server/games/colour.js`). Five colours a game; highest total wins. Can also be played alone.
 
 - **Sweet Spot**: a target hides on a dial between two opposites (say Freezing and Boiling). One player sees it and gives a clue; the others turn the dial, live for everyone, and lock in. Landing in the bands scores 4, 3 or 2. Two or three players play together: seven cards, plus one for each bullseye. With four or more you can split into teams: first to 10, the other team can win a point by picking which side of the needle the target is on, and a bullseye that leaves you behind earns another go. Cards are in `server/content/sweetspot.txt`.
 
-- **Tile for Tile**: a wall of tiles, each with a symbol and a colour, shows for a few seconds, then the tiles fall off. Each player puts them back from memory and locks in; walls are revealed when everyone has. A tile scores half for its symbol and half for its colour, only in the right place, and each wall is marked out of 100. Five walls a game, from 4 tiles on 3×3 to 11 on 5×5 (`LEVELS` in `server/games/tiles.js`); highest total wins.
+- **Tile for Tile**: a wall of tiles, each with a symbol and a colour, shows for a few seconds, then the tiles fall off. Each player puts them back from memory and locks in; walls are revealed when everyone has. A tile scores half for its symbol and half for its colour, only in the right place, and each wall is marked out of 100. Five walls a game, from 4 tiles on 3×3 to 11 on 5×5 (`LEVELS` in `server/games/tiles.js`); highest total wins. Can also be played alone.
 
 - **Prime Suspect**: a murder mystery on a grid, in the style of Murdoku. Everyone gives one true clue about where they were. Put one person in every row and column; the one alone in a room with the victim is the killer. Play one shared map together (or solo), or race with a map each. Cases are generated on the spot, 5×5 to 8×8, and only used if a solver reaches the single answer by elimination (`server/games/suspect-cases.js`), so there's no list of cases to top up.
 
@@ -40,7 +40,7 @@ The homepage (`/`) lists the games; each game has its own page at `/<id>/`. Open
 
 ## Adding a game
 
-1. Create `server/games/<id>.js` exporting `id, name, minPlayers, maxPlayers, createGame, act, viewFor`. A game with a clock also exports `deadline` and `tick`; one with fast messages, such as pen strokes, exports `live`.
+1. Create `server/games/<id>.js` exporting `id, name, minPlayers, maxPlayers, createGame, act, viewFor`. A game with a clock also exports `deadline` and `tick`; one with fast messages, such as pen strokes, exports `live`; `solo: true` adds a "Play by yourself" button to a game that otherwise needs two.
 2. Register it in `GAMES` in `server/index.js`.
 3. Create `public/games/<id>.js` defining `window.GameUIs[<id>].render(root, room, send)`.
 4. Copy `public/leastcount/index.html` to `public/<id>/index.html`, set `data-game="<id>"` on `<body>`, swap the title and the game script tag.

@@ -33,7 +33,7 @@ app.get('/', (req, res, next) => {
 });
 app.use(express.static(path.join(__dirname, '..', 'public')));
 app.get('/api/games', (_req, res) => {
-  res.json(Object.values(GAMES).map(g => ({ id: g.id, name: g.name, minPlayers: g.minPlayers, maxPlayers: g.maxPlayers })));
+  res.json(Object.values(GAMES).map(g => ({ id: g.id, name: g.name, minPlayers: g.minPlayers, maxPlayers: g.maxPlayers, solo: !!g.solo })));
 });
 app.get('/healthz', (_req, res) => res.send('ok'));
 
@@ -110,10 +110,17 @@ io.on('connection', socket => {
     catch (e) { ack({ ok: false, error: e.message }); }
   };
 
-  socket.on('create', handle(({ name, gameId }) => {
-    if (!GAMES[gameId]) throw new Error('Unknown game');
-    const player = { id: crypto.randomUUID(), name: cleanName(name), sockets: new Set() };
+  // A solo room starts at once with just its host, so nobody can join it.
+  socket.on('create', handle(({ name, gameId, solo }) => {
+    const game = GAMES[gameId];
+    if (!game) throw new Error('Unknown game');
+    if (solo && !game.solo) throw new Error(`Need at least ${game.minPlayers} players`);
+    const player = { id: crypto.randomUUID(), name: solo ? 'You' : cleanName(name), sockets: new Set() };
     const room = { code: newCode(), gameId, hostId: player.id, players: [player], state: null, touched: Date.now() };
+    if (solo) {
+      room.state = game.createGame([{ id: player.id, name: player.name }]);
+      game.act(room.state, player.id, { type: 'deal' });
+    }
     rooms.set(room.code, room);
     attach(room, player);
     return { code: room.code, token: player.id };

@@ -153,7 +153,7 @@ window.GameUIs.tiles = (() => {
     const { size, count, showMs } = room.view.next;
     split(page, wall(size, Array(size * size).fill(null), 'An empty wall'),
       el('h1', 'big', 'Ready?'),
-      el('p', 'lede', `${count} tiles go up for ${showMs / 1000} seconds, for everyone at once. Then they fall off, and you put them back.`),
+      el('p', 'lede', `${count} tiles go up for ${showMs / 1000} seconds${room.view.players.length > 1 ? ', for everyone at once' : ''}. Then they fall off, and you put them back.`),
       el('p', 'lede', 'Each tile scores half for its symbol and half for its colour, if it’s in the right place. There are five walls, and they get bigger.'),
       button('Show the wall', () => send({ type: 'go' })));
   }
@@ -286,7 +286,7 @@ window.GameUIs.tiles = (() => {
     foot.append(
       el('p', 'key', '<span class="mark">½</span> symbol or colour right <span class="mark">×</span> wrong <span class="missed"></span> missed'),
       el('p', 'sofar', 'Total so far: ' + [...v.players].sort((a, b) => v.totals[b.id] - v.totals[a.id])
-        .map(p => `${p.id === room.me ? 'you' : esc(p.name)} <b>${v.totals[p.id]}</b>`).join(', ')),
+        .map(p => `${v.players.length === 1 ? '' : p.id === room.me ? 'you' : esc(p.name)} <b>${v.totals[p.id]}</b>`).join(', ')),
       button(v.rounds.length === v.total - 1 ? 'Last wall' : 'Next wall', () => send({ type: 'go' })));
     page.append(foot);
   }
@@ -298,7 +298,7 @@ window.GameUIs.tiles = (() => {
     const winners = ranked.filter(p => v.totals[p.id] === top);
     const names = winners.map(p => p.id === room.me ? 'You' : esc(p.name));
     const end = el('div', 'end');
-    end.append(el('h1', 'big', winners.length > 1 ? `${names.join(' and ')} tie` : `${names[0]} ${winners[0].id === room.me ? 'win' : 'wins'}`));
+    end.append(el('h1', 'big', v.players.length === 1 ? `${top} out of ${v.total * 100}` : winners.length > 1 ? `${names.join(' and ')} tie` : `${names[0]} ${winners[0].id === room.me ? 'win' : 'wins'}`));
     const scroll = el('div', 'scroll');
     scroll.innerHTML = `<table>
       <thead><tr><th><span class="sr">Player</span></th>${v.rounds.map((r, i) => `<th aria-label="Wall ${i + 1}">${wall(r.size, r.target, '').outerHTML}</th>`).join('')}<th>Total</th></tr></thead>

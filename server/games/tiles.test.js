@@ -97,3 +97,13 @@ test('rejects nonsense walls and too many tiles', () => {
   assert.throws(() => g.guess(s, 'a', blank(s).fill(1)), /Only 4 tiles/);
   assert.throws(() => g.guess(s, 'z', blank(s)), /not in this game/);
 });
+
+test('one player: each lock-in reveals straight away', () => {
+  const s = g.createGame([{ id: 'a', name: 'A' }]);
+  g.LEVELS.forEach((_, i) => {
+    live(s);
+    g.guess(s, 'a', s.wall.target);
+    assert.equal(s.phase, i === g.LEVELS.length - 1 ? 'done' : 'reveal');
+  });
+  assert.equal(g.viewFor(s, 'a').totals.a, 100 * g.LEVELS.length);
+});
